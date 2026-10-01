@@ -3,6 +3,7 @@ package org.example.repository;
 import jakarta.persistence.EntityManager;
 import org.example.config.JpaConfig;
 import org.example.model.Animal;
+import org.example.model.StatusAnimal;
 
 public class AnimalRepository {
 
@@ -23,10 +24,11 @@ public class AnimalRepository {
     public Animal buscarPorNome(String nome) {
         return entityManager
                 .createQuery(
-                        "SELECT a FROM Animal a WHERE a.nome = :nome",
+                        "SELECT a FROM Animal a WHERE a.nome = :nome AND a.status = :status",
                         Animal.class
                 )
                 .setParameter("nome", nome)
+                .setParameter("status", StatusAnimal.ATIVO)
                 .getResultStream()
                 .findFirst()
                 .orElse(null);
@@ -35,10 +37,11 @@ public class AnimalRepository {
     public Animal buscarPorBrinco(String brinco) {
         return entityManager
                 .createQuery(
-                        "SELECT a FROM Animal a WHERE a.brinco = :brinco",
+                        "SELECT a FROM Animal a WHERE a.brinco = :brinco AND a.status = :status",
                         Animal.class
                 )
                 .setParameter("brinco", brinco)
+                .setParameter("status", StatusAnimal.ATIVO)
                 .getResultStream()
                 .findFirst()
                 .orElse(null);

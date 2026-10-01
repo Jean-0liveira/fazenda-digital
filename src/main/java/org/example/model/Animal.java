@@ -17,10 +17,10 @@ public class Animal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String nome;
 
-    @Column(unique = true)
+    @Column
     private String brinco;
 
     @Enumerated(EnumType.STRING)
@@ -31,6 +31,7 @@ public class Animal {
     @Column(nullable = false)
     private Sexo sexo;
 
+    @Column(name = "data_nascimento")
     private LocalDate dataNascimento;
 
     @Enumerated(EnumType.STRING)
