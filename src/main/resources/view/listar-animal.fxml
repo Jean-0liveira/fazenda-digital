@@ -2,9 +2,12 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
@@ -12,38 +15,62 @@
       spacing="15">
 
     <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
+        <Insets top="20"
+                right="20"
+                bottom="20"
+                left="20"/>
     </padding>
 
     <Label text="Animais cadastrados"/>
 
+    <HBox spacing="10">
+
+        <Label text="Pesquisar por nome ou brinco:"/>
+
+        <TextField fx:id="campoBusca"
+                   promptText="Digite o nome ou brinco"
+                   prefWidth="250"/>
+
+    </HBox>
+
+    <CheckBox fx:id="mostrarNaoAtivos"
+              text="Mostrar não ativos"/>
+
     <Button text="+ Adicionar Animal"
             onAction="#abrirCadastro"/>
 
-    <TableView fx:id="tabelaAnimais">
+    <TableView fx:id="tabelaAnimais"
+               VBox.vgrow="ALWAYS">
 
         <columns>
 
             <TableColumn fx:id="colunaNome"
-                         text="Nome"/>
+                         text="Nome"
+                         prefWidth="120"/>
 
             <TableColumn fx:id="colunaBrinco"
-                         text="Brinco"/>
+                         text="Brinco"
+                         prefWidth="90"/>
 
             <TableColumn fx:id="colunaCategoria"
-                         text="Categoria"/>
+                         text="Categoria"
+                         prefWidth="100"/>
 
             <TableColumn fx:id="colunaSexo"
-                         text="Sexo"/>
+                         text="Sexo"
+                         prefWidth="80"/>
 
             <TableColumn fx:id="colunaNascimento"
-                         text="Nascimento"/>
+                         text="Nascimento"
+                         prefWidth="110"/>
 
             <TableColumn fx:id="colunaStatus"
-                         text="Status"/>
+                         text="Status"
+                         prefWidth="100"/>
 
             <TableColumn fx:id="colunaAcoes"
-                         text="Ações"/>
+                         text="Ações"
+                         prefWidth="300"/>
 
         </columns>
 

@@ -1,7 +1,6 @@
 package org.example.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -32,7 +31,8 @@ public class AnimalController {
     @FXML
     private Label mensagem;
 
-    private final AnimalService animalService = new AnimalService();
+    private final AnimalService animalService =
+            new AnimalService();
 
     private Animal animalEmEdicao;
 
@@ -40,11 +40,17 @@ public class AnimalController {
     public void initialize() {
 
         if (campoCategoria != null) {
-            campoCategoria.getItems().addAll(Categoria.values());
+
+            campoCategoria
+                    .getItems()
+                    .addAll(Categoria.values());
         }
 
         if (campoSexo != null) {
-            campoSexo.getItems().addAll(Sexo.values());
+
+            campoSexo
+                    .getItems()
+                    .addAll(Sexo.values());
         }
     }
 
@@ -53,30 +59,53 @@ public class AnimalController {
 
         Animal animal = new Animal();
 
-        animal.setNome(campoNome.getText());
-        animal.setBrinco(campoBrinco.getText());
-        animal.setCategoria(campoCategoria.getValue());
-        animal.setSexo(campoSexo.getValue());
-        animal.setDataNascimento(campoDataNascimento.getValue());
+        animal.setNome(
+                campoNome.getText()
+        );
+
+        animal.setBrinco(
+                campoBrinco.getText()
+        );
+
+        animal.setCategoria(
+                campoCategoria.getValue()
+        );
+
+        animal.setSexo(
+                campoSexo.getValue()
+        );
+
+        animal.setDataNascimento(
+                campoDataNascimento.getValue()
+        );
 
         try {
 
-            animalService.cadastrar(animal);
+            animalService.cadastrar(
+                    animal
+            );
 
-            mensagem.setText("Animal cadastrado com sucesso!");
+            mensagem.setText(
+                    "Animal cadastrado com sucesso!"
+            );
 
         } catch (IllegalArgumentException e) {
 
-            mensagem.setText(e.getMessage());
-
+            mensagem.setText(
+                    e.getMessage()
+            );
         }
     }
 
-    public void carregarAnimal(Animal animal) {
+    public void carregarAnimal(
+            Animal animal
+    ) {
 
         this.animalEmEdicao = animal;
 
-        campoNome.setText(animal.getNome());
+        campoNome.setText(
+                animal.getNome()
+        );
 
         campoBrinco.setText(
                 animal.getBrinco() != null
@@ -84,34 +113,57 @@ public class AnimalController {
                         : ""
         );
 
-        campoCategoria.setValue(animal.getCategoria());
+        campoCategoria.setValue(
+                animal.getCategoria()
+        );
     }
 
     @FXML
     private void editarAnimal() {
 
         if (animalEmEdicao == null) {
-            mensagem.setText("Nenhum animal selecionado.");
+
+            mensagem.setText(
+                    "Nenhum animal selecionado."
+            );
+
             return;
         }
 
-        animalEmEdicao.setNome(campoNome.getText());
-        animalEmEdicao.setBrinco(campoBrinco.getText());
-        animalEmEdicao.setCategoria(campoCategoria.getValue());
+        animalEmEdicao.setNome(
+                campoNome.getText()
+        );
+
+        animalEmEdicao.setBrinco(
+                campoBrinco.getText()
+        );
+
+        animalEmEdicao.setCategoria(
+                campoCategoria.getValue()
+        );
 
         try {
 
-            animalService.editar(animalEmEdicao);
+            animalService.editar(
+                    animalEmEdicao
+            );
 
-            mensagem.setText("Animal atualizado com sucesso!");
+            mensagem.setText(
+                    "Animal atualizado com sucesso!"
+            );
 
-            Stage stage = (Stage) mensagem.getScene().getWindow();
+            Stage stage =
+                    (Stage) mensagem
+                            .getScene()
+                            .getWindow();
+
             stage.close();
 
         } catch (IllegalArgumentException e) {
 
-            mensagem.setText(e.getMessage());
-
+            mensagem.setText(
+                    e.getMessage()
+            );
         }
     }
 }

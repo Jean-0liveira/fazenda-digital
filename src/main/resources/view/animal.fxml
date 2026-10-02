@@ -14,12 +14,16 @@
       spacing="15">
 
     <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
+        <Insets top="20"
+                right="20"
+                bottom="20"
+                left="20"/>
     </padding>
 
     <Label text="Cadastro de Animal"/>
 
-    <GridPane hgap="10" vgap="10">
+    <GridPane hgap="10"
+              vgap="10">
 
         <Label text="Nome:"
                GridPane.columnIndex="0"

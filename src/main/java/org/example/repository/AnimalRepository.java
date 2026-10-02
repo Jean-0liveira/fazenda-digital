@@ -62,30 +62,6 @@ public class AnimalRepository {
                 .orElse(null);
     }
 
-    public Animal buscarPorNomeExcetoId(
-            String nome,
-            Long id
-    ) {
-
-        return entityManager
-                .createQuery(
-                        "SELECT a FROM Animal a " +
-                                "WHERE a.nome = :nome " +
-                                "AND a.status = :status " +
-                                "AND a.id <> :id",
-                        Animal.class
-                )
-                .setParameter("nome", nome)
-                .setParameter(
-                        "status",
-                        StatusAnimal.ATIVO
-                )
-                .setParameter("id", id)
-                .getResultStream()
-                .findFirst()
-                .orElse(null);
-    }
-
     public Animal buscarPorBrinco(String brinco) {
 
         return entityManager
@@ -161,7 +137,6 @@ public class AnimalRepository {
             );
 
             if (animal == null) {
-
                 throw new IllegalArgumentException(
                         "Animal não encontrado."
                 );
@@ -181,16 +156,56 @@ public class AnimalRepository {
         }
     }
 
-    public List<Animal> listarTodos() {
+    public List<Animal> listar(
+            String busca,
+            boolean mostrarNaoAtivos
+    ) {
 
-        EntityManager em = JpaConfig.getEntityManager();
+        EntityManager em =
+                JpaConfig.getEntityManager();
 
         try {
 
-            return em.createQuery(
-                    "SELECT a FROM Animal a",
+            String textoBusca =
+                    busca == null
+                            ? ""
+                            : busca.trim();
+
+            String jpql =
+                    "SELECT a FROM Animal a " +
+                            "WHERE (" +
+                            "LOWER(a.nome) LIKE LOWER(:busca) " +
+                            "OR LOWER(COALESCE(a.brinco, '')) " +
+                            "LIKE LOWER(:busca)" +
+                            ")";
+
+            if (!mostrarNaoAtivos) {
+
+                jpql +=
+                        " AND a.status = :statusAtivo";
+            }
+
+            jpql += " ORDER BY a.nome";
+
+            var query = em.createQuery(
+                    jpql,
                     Animal.class
-            ).getResultList();
+            );
+
+            query.setParameter(
+                    "busca",
+                    "%" + textoBusca + "%"
+            );
+
+            if (!mostrarNaoAtivos) {
+
+                query.setParameter(
+                        "statusAtivo",
+                        StatusAnimal.ATIVO
+                );
+            }
+
+            return query.getResultList();
 
         } finally {
 

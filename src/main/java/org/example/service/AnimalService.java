@@ -11,14 +11,17 @@ public class AnimalService {
     private final AnimalRepository animalRepository;
 
     public AnimalService() {
-        this.animalRepository = new AnimalRepository();
+        this.animalRepository =
+                new AnimalRepository();
     }
 
     public void cadastrar(Animal animal) {
 
         normalizarBrinco(animal);
 
-        if (animalRepository.buscarPorNome(animal.getNome()) != null) {
+        if (animalRepository.buscarPorNome(
+                animal.getNome()
+        ) != null) {
 
             throw new IllegalArgumentException(
                     "Já existe um animal ativo com esse nome."
@@ -35,7 +38,9 @@ public class AnimalService {
             );
         }
 
-        animal.setStatus(StatusAnimal.ATIVO);
+        animal.setStatus(
+                StatusAnimal.ATIVO
+        );
 
         animalRepository.salvar(animal);
     }
@@ -44,20 +49,13 @@ public class AnimalService {
 
         normalizarBrinco(animal);
 
-        Animal outroAnimalComMesmoNome =
-                animalRepository.buscarPorNomeExcetoId(
-                        animal.getNome(),
-                        animal.getId()
-                );
 
-        if (outroAnimalComMesmoNome != null) {
-
-            throw new IllegalArgumentException(
-                    "Já existe outro animal ativo com esse nome."
-            );
+        if (animal.getStatus() != StatusAnimal.ATIVO) {
+            animal.setBrinco(null);
         }
 
-        if (animal.getBrinco() != null) {
+        if (animal.getStatus() == StatusAnimal.ATIVO &&
+                animal.getBrinco() != null) {
 
             Animal outroAnimal =
                     animalRepository.buscarPorBrincoExcetoId(
@@ -81,6 +79,14 @@ public class AnimalService {
             StatusAnimal novoStatus
     ) {
 
+        if (animal == null ||
+                animal.getId() == null) {
+
+            throw new IllegalArgumentException(
+                    "Animal inválido."
+            );
+        }
+
         if (novoStatus == null) {
 
             throw new IllegalArgumentException(
@@ -90,7 +96,8 @@ public class AnimalService {
 
         animal.setStatus(novoStatus);
 
-        if (novoStatus == StatusAnimal.INATIVO) {
+
+        if (novoStatus != StatusAnimal.ATIVO) {
             animal.setBrinco(null);
         }
 
@@ -107,7 +114,9 @@ public class AnimalService {
             );
         }
 
-        animalRepository.excluir(animal.getId());
+        animalRepository.excluir(
+                animal.getId()
+        );
     }
 
     public Animal buscarPorId(Long id) {
@@ -115,12 +124,20 @@ public class AnimalService {
         return animalRepository.buscarPorId(id);
     }
 
-    public List<Animal> listarTodos() {
+    public List<Animal> listar(
+            String busca,
+            boolean mostrarNaoAtivos
+    ) {
 
-        return animalRepository.listarTodos();
+        return animalRepository.listar(
+                busca,
+                mostrarNaoAtivos
+        );
     }
 
-    private void normalizarBrinco(Animal animal) {
+    private void normalizarBrinco(
+            Animal animal
+    ) {
 
         if (animal.getBrinco() != null &&
                 animal.getBrinco().isBlank()) {
