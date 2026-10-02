@@ -4,6 +4,8 @@ import org.example.model.Animal;
 import org.example.model.StatusAnimal;
 import org.example.repository.AnimalRepository;
 
+import java.util.List;
+
 public class AnimalService {
 
     private final AnimalRepository animalRepository;
@@ -23,6 +25,7 @@ public class AnimalService {
         }
 
         if (animal.getBrinco() != null &&
+                !animal.getBrinco().isBlank() &&
                 animalRepository.buscarPorBrinco(animal.getBrinco()) != null) {
 
             throw new IllegalArgumentException(
@@ -72,5 +75,8 @@ public class AnimalService {
 
             animal.setBrinco(null);
         }
+    }
+    public List<Animal> listarTodos() {
+        return animalRepository.listarTodos();
     }
 }
