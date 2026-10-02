@@ -14,34 +14,57 @@
       spacing="15">
 
     <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
+        <Insets top="20"
+                right="20"
+                bottom="20"
+                left="20"/>
     </padding>
 
     <Label text="Cadastro de Animal"/>
 
-    <GridPane hgap="10" vgap="10">
+    <GridPane hgap="10"
+              vgap="10">
 
-        <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label text="Nome:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="0"/>
+
         <TextField fx:id="campoNome"
                    GridPane.columnIndex="1"
                    GridPane.rowIndex="0"/>
 
-        <Label text="Brinco:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+        <Label text="Brinco:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="1"/>
+
         <TextField fx:id="campoBrinco"
                    GridPane.columnIndex="1"
                    GridPane.rowIndex="1"/>
 
-        <Label text="Categoria:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+
+        <Label text="Categoria:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="2"/>
+
         <ComboBox fx:id="campoCategoria"
                   GridPane.columnIndex="1"
                   GridPane.rowIndex="2"/>
 
-        <Label text="Sexo:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+
+        <Label text="Sexo:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="3"/>
+
         <ComboBox fx:id="campoSexo"
                   GridPane.columnIndex="1"
                   GridPane.rowIndex="3"/>
 
-        <Label text="Data de nascimento:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+
+        <Label text="Data de nascimento:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="4"/>
+
         <DatePicker fx:id="campoDataNascimento"
                     GridPane.columnIndex="1"
                     GridPane.rowIndex="4"/>
