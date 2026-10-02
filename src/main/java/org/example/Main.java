@@ -11,7 +11,7 @@ public class Main extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-                Main.class.getResource("/view/animal.fxml")
+                getClass().getResource("/view/listar-animal.fxml")
         );
 
         Scene scene = new Scene(loader.load());

@@ -5,6 +5,8 @@ import org.example.config.JpaConfig;
 import org.example.model.Animal;
 import org.example.model.StatusAnimal;
 
+import java.util.List;
+
 public class AnimalRepository {
 
     private final EntityManager entityManager;
@@ -46,5 +48,19 @@ public class AnimalRepository {
                 .findFirst()
                 .orElse(null);
     }
+
+    public List<Animal> listarTodos() {
+        EntityManager em = JpaConfig.getEntityManager();
+
+        try {
+            return em.createQuery(
+                    "SELECT a FROM Animal a",
+                    Animal.class
+            ).getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
 
 }

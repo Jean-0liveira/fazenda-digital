@@ -4,6 +4,8 @@ import org.example.model.Animal;
 import org.example.model.StatusAnimal;
 import org.example.repository.AnimalRepository;
 
+import java.util.List;
+
 public class AnimalService {
 
     private final AnimalRepository animalRepository;
@@ -35,4 +37,7 @@ public class AnimalService {
     }
 
 
+    public List<Animal> listarTodos() {
+        return animalRepository.listarTodos();
+    }
 }
