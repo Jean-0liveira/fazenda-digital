@@ -42,6 +42,9 @@
             <TableColumn fx:id="colunaStatus"
                          text="Status"/>
 
+            <TableColumn fx:id="colunaAcoes"
+                         text="Ações"/>
+
         </columns>
 
     </TableView>

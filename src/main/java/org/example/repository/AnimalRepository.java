@@ -16,6 +16,7 @@ public class AnimalRepository {
     }
 
     public void salvar(Animal animal) {
+
         entityManager.getTransaction().begin();
 
         try {
@@ -36,7 +37,10 @@ public class AnimalRepository {
 
     public Animal buscarPorId(Long id) {
 
-        return entityManager.find(Animal.class, id);
+        return entityManager.find(
+                Animal.class,
+                id
+        );
     }
 
     public Animal buscarPorNome(String nome) {
@@ -49,7 +53,34 @@ public class AnimalRepository {
                         Animal.class
                 )
                 .setParameter("nome", nome)
-                .setParameter("status", StatusAnimal.ATIVO)
+                .setParameter(
+                        "status",
+                        StatusAnimal.ATIVO
+                )
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
+    }
+
+    public Animal buscarPorNomeExcetoId(
+            String nome,
+            Long id
+    ) {
+
+        return entityManager
+                .createQuery(
+                        "SELECT a FROM Animal a " +
+                                "WHERE a.nome = :nome " +
+                                "AND a.status = :status " +
+                                "AND a.id <> :id",
+                        Animal.class
+                )
+                .setParameter("nome", nome)
+                .setParameter(
+                        "status",
+                        StatusAnimal.ATIVO
+                )
+                .setParameter("id", id)
                 .getResultStream()
                 .findFirst()
                 .orElse(null);
@@ -65,13 +96,19 @@ public class AnimalRepository {
                         Animal.class
                 )
                 .setParameter("brinco", brinco)
-                .setParameter("status", StatusAnimal.ATIVO)
+                .setParameter(
+                        "status",
+                        StatusAnimal.ATIVO
+                )
                 .getResultStream()
                 .findFirst()
                 .orElse(null);
     }
 
-    public Animal buscarPorBrincoExcetoId(String brinco, Long id) {
+    public Animal buscarPorBrincoExcetoId(
+            String brinco,
+            Long id
+    ) {
 
         return entityManager
                 .createQuery(
@@ -82,7 +119,10 @@ public class AnimalRepository {
                         Animal.class
                 )
                 .setParameter("brinco", brinco)
-                .setParameter("status", StatusAnimal.ATIVO)
+                .setParameter(
+                        "status",
+                        StatusAnimal.ATIVO
+                )
                 .setParameter("id", id)
                 .getResultStream()
                 .findFirst()
@@ -108,18 +148,53 @@ public class AnimalRepository {
             throw e;
         }
     }
+
+    public void excluir(Long id) {
+
+        entityManager.getTransaction().begin();
+
+        try {
+
+            Animal animal = entityManager.find(
+                    Animal.class,
+                    id
+            );
+
+            if (animal == null) {
+
+                throw new IllegalArgumentException(
+                        "Animal não encontrado."
+                );
+            }
+
+            entityManager.remove(animal);
+
+            entityManager.getTransaction().commit();
+
+        } catch (Exception e) {
+
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+
+            throw e;
+        }
+    }
+
     public List<Animal> listarTodos() {
+
         EntityManager em = JpaConfig.getEntityManager();
 
         try {
+
             return em.createQuery(
                     "SELECT a FROM Animal a",
                     Animal.class
             ).getResultList();
+
         } finally {
+
             em.close();
         }
     }
-
-
 }

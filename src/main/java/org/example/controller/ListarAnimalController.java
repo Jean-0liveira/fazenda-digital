@@ -1,17 +1,27 @@
 package org.example.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
-import org.example.model.Animal;
-import org.example.service.AnimalService;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import org.example.model.Animal;
+import org.example.model.StatusAnimal;
+import org.example.service.AnimalService;
+
+import java.util.Optional;
 
 public class ListarAnimalController {
 
@@ -35,6 +45,9 @@ public class ListarAnimalController {
 
     @FXML
     private TableColumn<Animal, String> colunaStatus;
+
+    @FXML
+    private TableColumn<Animal, Void> colunaAcoes;
 
     private final AnimalService animalService = new AnimalService();
 
@@ -65,34 +78,273 @@ public class ListarAnimalController {
                 new PropertyValueFactory<>("status")
         );
 
+        configurarColunaAcoes();
+
+        carregarAnimais();
+    }
+
+    private void carregarAnimais() {
+
+        tabelaAnimais.getItems().clear();
+
         tabelaAnimais.getItems().addAll(
                 animalService.listarTodos()
         );
     }
 
+    private void configurarColunaAcoes() {
+
+        colunaAcoes.setCellFactory(param -> new TableCell<>() {
+
+            private final Button botaoEditar =
+                    new Button("Editar");
+
+            private final Button botaoRemover =
+                    new Button("Remover");
+
+            private final ComboBox<StatusAnimal> comboStatus =
+                    new ComboBox<>();
+
+            private final Region espaco =
+                    new Region();
+
+            private final HBox container =
+                    new HBox(8);
+
+            {
+                comboStatus.getItems().addAll(
+                        StatusAnimal.values()
+                );
+
+                HBox.setHgrow(espaco, Priority.ALWAYS);
+
+                container.getChildren().addAll(
+                        botaoEditar,
+                        botaoRemover,
+                        comboStatus
+                );
+
+                botaoEditar.setOnAction(event -> {
+
+                    Animal animal = getTableView()
+                            .getItems()
+                            .get(getIndex());
+
+                    abrirEdicao(animal);
+                });
+
+                botaoRemover.setOnAction(event -> {
+
+                    Animal animal = getTableView()
+                            .getItems()
+                            .get(getIndex());
+
+                    removerAnimal(animal);
+                });
+
+                comboStatus.setOnAction(event -> {
+
+                    Animal animal = getTableView()
+                            .getItems()
+                            .get(getIndex());
+
+                    StatusAnimal novoStatus =
+                            comboStatus.getValue();
+
+                    alterarStatus(animal, novoStatus);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+
+                super.updateItem(item, empty);
+
+                if (empty) {
+
+                    setGraphic(null);
+
+                } else {
+
+                    Animal animal = getTableView()
+                            .getItems()
+                            .get(getIndex());
+
+                    comboStatus.setValue(animal.getStatus());
+
+                    setGraphic(container);
+                }
+            }
+        });
+    }
+
+    private void abrirEdicao(Animal animal) {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/view/animal-edicao.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            AnimalController controller =
+                    loader.getController();
+
+            controller.carregarAnimal(animal);
+
+            Stage stage = new Stage();
+
+            stage.setTitle("Editar Animal");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+
+            stage.showAndWait();
+
+            carregarAnimais();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    private void removerAnimal(Animal animal) {
+
+        Alert confirmacao = new Alert(
+                Alert.AlertType.CONFIRMATION
+        );
+
+        confirmacao.setTitle("Remover animal");
+        confirmacao.setHeaderText(
+                "Remover o animal " + animal.getNome() + "?"
+        );
+        confirmacao.setContentText(
+                "Essa ação excluirá o animal definitivamente do banco de dados."
+        );
+
+        Optional<ButtonType> resultado =
+                confirmacao.showAndWait();
+
+        if (resultado.isPresent() &&
+                resultado.get() == ButtonType.OK) {
+
+            try {
+
+                animalService.excluir(animal);
+
+                carregarAnimais();
+
+            } catch (IllegalArgumentException e) {
+
+                mostrarErro(e.getMessage());
+            }
+        }
+    }
+
+    private void alterarStatus(
+            Animal animal,
+            StatusAnimal novoStatus
+    ) {
+
+        StatusAnimal statusAnterior =
+                animal.getStatus();
+
+        if (statusAnterior == novoStatus) {
+            return;
+        }
+
+        Alert confirmacao = new Alert(
+                Alert.AlertType.CONFIRMATION
+        );
+
+        confirmacao.setTitle("Alterar status");
+
+        confirmacao.setHeaderText(
+                "Alterar o status de " +
+                        animal.getNome() +
+                        "?"
+        );
+
+        confirmacao.setContentText(
+                "O status será alterado de " +
+                        statusAnterior +
+                        " para " +
+                        novoStatus +
+                        "."
+        );
+
+        Optional<ButtonType> resultado =
+                confirmacao.showAndWait();
+
+        if (resultado.isPresent() &&
+                resultado.get() == ButtonType.OK) {
+
+            try {
+
+                animalService.alterarStatus(
+                        animal,
+                        novoStatus
+                );
+
+                carregarAnimais();
+
+            } catch (IllegalArgumentException e) {
+
+                mostrarErro(e.getMessage());
+
+                carregarAnimais();
+            }
+
+        } else {
+
+            carregarAnimais();
+        }
+    }
+
+    private void mostrarErro(String mensagem) {
+
+        Alert alerta = new Alert(
+                Alert.AlertType.ERROR
+        );
+
+        alerta.setTitle("Erro");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensagem);
+
+        alerta.showAndWait();
+    }
+
     @FXML
     private void abrirCadastro() {
+
         try {
+
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/view/animal.fxml")
+                    getClass().getResource(
+                            "/view/animal.fxml"
+                    )
             );
 
             Parent root = loader.load();
 
             Stage stage = new Stage();
+
             stage.setTitle("Cadastrar Animal");
             stage.setScene(new Scene(root));
 
-            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initModality(
+                    Modality.APPLICATION_MODAL
+            );
 
             stage.showAndWait();
 
-            tabelaAnimais.getItems().clear();
-            tabelaAnimais.getItems().addAll(
-                    animalService.listarTodos()
-            );
+            carregarAnimais();
 
         } catch (Exception e) {
+
             e.printStackTrace();
         }
     }
