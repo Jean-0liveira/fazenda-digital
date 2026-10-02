@@ -14,6 +14,8 @@ public class AnimalService {
 
     public void cadastrar(Animal animal) {
 
+        normalizarBrinco(animal);
+
         if (animalRepository.buscarPorNome(animal.getNome()) != null) {
             throw new IllegalArgumentException(
                     "Já existe um animal ativo com esse nome."
@@ -21,7 +23,6 @@ public class AnimalService {
         }
 
         if (animal.getBrinco() != null &&
-                !animal.getBrinco().isBlank() &&
                 animalRepository.buscarPorBrinco(animal.getBrinco()) != null) {
 
             throw new IllegalArgumentException(
@@ -34,5 +35,42 @@ public class AnimalService {
         animalRepository.salvar(animal);
     }
 
+    public void editar(Animal animal) {
 
+        normalizarBrinco(animal);
+
+        if (animal.getStatus() == StatusAnimal.INATIVO) {
+            animal.setBrinco(null);
+        }
+
+        if (animal.getBrinco() != null) {
+
+            Animal outroAnimal =
+                    animalRepository.buscarPorBrincoExcetoId(
+                            animal.getBrinco(),
+                            animal.getId()
+                    );
+
+            if (outroAnimal != null) {
+                throw new IllegalArgumentException(
+                        "Já existe outro animal ativo com esse brinco."
+                );
+            }
+        }
+
+        animalRepository.atualizar(animal);
+    }
+
+    public Animal buscarPorId(Long id) {
+        return animalRepository.buscarPorId(id);
+    }
+
+    private void normalizarBrinco(Animal animal) {
+
+        if (animal.getBrinco() != null &&
+                animal.getBrinco().isBlank()) {
+
+            animal.setBrinco(null);
+        }
+    }
 }

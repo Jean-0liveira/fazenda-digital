@@ -14,17 +14,37 @@ public class AnimalRepository {
     }
 
     public void salvar(Animal animal) {
+
         entityManager.getTransaction().begin();
 
-        entityManager.persist(animal);
+        try {
 
-        entityManager.getTransaction().commit();
+            entityManager.persist(animal);
+
+            entityManager.getTransaction().commit();
+
+        } catch (Exception e) {
+
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+
+            throw e;
+        }
+    }
+
+    public Animal buscarPorId(Long id) {
+
+        return entityManager.find(Animal.class, id);
     }
 
     public Animal buscarPorNome(String nome) {
+
         return entityManager
                 .createQuery(
-                        "SELECT a FROM Animal a WHERE a.nome = :nome AND a.status = :status",
+                        "SELECT a FROM Animal a " +
+                                "WHERE a.nome = :nome " +
+                                "AND a.status = :status",
                         Animal.class
                 )
                 .setParameter("nome", nome)
@@ -35,9 +55,12 @@ public class AnimalRepository {
     }
 
     public Animal buscarPorBrinco(String brinco) {
+
         return entityManager
                 .createQuery(
-                        "SELECT a FROM Animal a WHERE a.brinco = :brinco AND a.status = :status",
+                        "SELECT a FROM Animal a " +
+                                "WHERE a.brinco = :brinco " +
+                                "AND a.status = :status",
                         Animal.class
                 )
                 .setParameter("brinco", brinco)
@@ -47,4 +70,41 @@ public class AnimalRepository {
                 .orElse(null);
     }
 
+    public Animal buscarPorBrincoExcetoId(String brinco, Long id) {
+
+        return entityManager
+                .createQuery(
+                        "SELECT a FROM Animal a " +
+                                "WHERE a.brinco = :brinco " +
+                                "AND a.status = :status " +
+                                "AND a.id <> :id",
+                        Animal.class
+                )
+                .setParameter("brinco", brinco)
+                .setParameter("status", StatusAnimal.ATIVO)
+                .setParameter("id", id)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void atualizar(Animal animal) {
+
+        entityManager.getTransaction().begin();
+
+        try {
+
+            entityManager.merge(animal);
+
+            entityManager.getTransaction().commit();
+
+        } catch (Exception e) {
+
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+
+            throw e;
+        }
+    }
 }

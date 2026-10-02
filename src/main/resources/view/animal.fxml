@@ -51,6 +51,9 @@
     <Button text="Cadastrar"
             onAction="#cadastrarAnimal"/>
 
+    <Button text="Testar edição"
+            onAction="#abrirEdicao"/>
+
     <Label fx:id="mensagem"/>
 
 </VBox>
