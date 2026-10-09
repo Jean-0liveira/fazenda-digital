@@ -126,32 +126,26 @@ public class AnimalRepository {
     }
 
     public void excluir(Long id) {
-
         entityManager.getTransaction().begin();
 
         try {
-
-            Animal animal = entityManager.find(
-                    Animal.class,
-                    id
-            );
+            Animal animal = entityManager.find(Animal.class, id);
 
             if (animal == null) {
-                throw new IllegalArgumentException(
-                        "Animal não encontrado."
-                );
+                throw new IllegalArgumentException("Animal não encontrado.");
             }
 
-            entityManager.remove(animal);
+            // O SEGREDO ESTÁ AQUI: Se o JPA achar que a entidade está detached,
+            // nós fazemos o merge() para a reconectar antes de remover.
+            Animal animalGerenciado = entityManager.contains(animal) ? animal : entityManager.merge(animal);
+
+            entityManager.remove(animalGerenciado);
 
             entityManager.getTransaction().commit();
-
         } catch (Exception e) {
-
             if (entityManager.getTransaction().isActive()) {
                 entityManager.getTransaction().rollback();
             }
-
             throw e;
         }
     }
@@ -161,55 +155,29 @@ public class AnimalRepository {
             boolean mostrarNaoAtivos
     ) {
 
-        EntityManager em =
-                JpaConfig.getEntityManager();
+        String textoBusca = busca == null ? "" : busca.trim();
 
-        try {
+        String jpql = "SELECT a FROM Animal a " +
+                "WHERE (LOWER(a.nome) LIKE LOWER(:busca) " +
+                "OR LOWER(a.brinco) LIKE LOWER(:busca))";
 
-            String textoBusca =
-                    busca == null
-                            ? ""
-                            : busca.trim();
-
-            String jpql =
-                    "SELECT a FROM Animal a " +
-                            "WHERE (" +
-                            "LOWER(a.nome) LIKE LOWER(:busca) " +
-                            "OR LOWER(COALESCE(a.brinco, '')) " +
-                            "LIKE LOWER(:busca)" +
-                            ")";
-
-            if (!mostrarNaoAtivos) {
-
-                jpql +=
-                        " AND a.status = :statusAtivo";
-            }
-
-            jpql += " ORDER BY a.nome";
-
-            var query = em.createQuery(
-                    jpql,
-                    Animal.class
-            );
-
-            query.setParameter(
-                    "busca",
-                    "%" + textoBusca + "%"
-            );
-
-            if (!mostrarNaoAtivos) {
-
-                query.setParameter(
-                        "statusAtivo",
-                        StatusAnimal.ATIVO
-                );
-            }
-
-            return query.getResultList();
-
-        } finally {
-
-            em.close();
+        if (!mostrarNaoAtivos) {
+            jpql += " AND a.status = :statusAtivo";
         }
+
+        jpql += " ORDER BY a.nome";
+
+        var query = this.entityManager.createQuery(
+                jpql,
+                Animal.class
+        );
+
+        query.setParameter("busca", "%" + textoBusca + "%");
+
+        if (!mostrarNaoAtivos) {
+            query.setParameter("statusAtivo", StatusAnimal.ATIVO);
+        }
+
+        return query.getResultList();
     }
 }
