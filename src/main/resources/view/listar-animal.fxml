@@ -40,7 +40,7 @@
     </left>
 
     <center>
-        <VBox spacing="20" style="-fx-background-color: #FFFFFF;">
+        <VBox spacing="20" style="-fx-background-color: #FFFFFF;" BorderPane.alignment="CENTER">
             <padding>
                 <Insets top="40" right="40" bottom="40" left="40"/>
             </padding>
@@ -59,21 +59,26 @@
 
                 <Region HBox.hgrow="ALWAYS"/>
 
-                <Button text="+ Cadastrar animal" onAction="#abrirCadastro" styleClass="botao-principal"/>
+                <Button text="+ Cadastrar animal"
+                        onAction="#abrirCadastro"
+                        styleClass="botao-principal"/>
             </HBox>
 
-            <TableView fx:id="tabelaAnimais" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tabelaAnimais"
+                       VBox.vgrow="ALWAYS"
+                       maxWidth="1.7976931348623157E308">
                 <columns>
-                    <TableColumn fx:id="colunaNome" text="Nome" prefWidth="150" reorderable="false" resizable="false"/>
-                    <TableColumn fx:id="colunaBrinco" text="Brinco" prefWidth="100" reorderable="false" resizable="false"/>
-                    <TableColumn fx:id="colunaCategoria" text="Categoria" prefWidth="120" reorderable="false" resizable="false"/>
-                    <TableColumn fx:id="colunaSexo" text="Sexo" prefWidth="100" reorderable="false" resizable="false"/>
-                    <TableColumn fx:id="colunaNascimento" text="Nascimento" prefWidth="120" reorderable="false" resizable="false"/>
-                    <TableColumn fx:id="colunaStatus" text="Status" prefWidth="100" reorderable="false" resizable="false"/>
-                    <TableColumn fx:id="colunaAcoes" text="Ações" prefWidth="320" reorderable="false" resizable="false"/>
+                    <TableColumn fx:id="colunaNome" text="Nome" prefWidth="150" minWidth="100" reorderable="false"/>
+                    <TableColumn fx:id="colunaBrinco" text="Brinco" prefWidth="100" minWidth="80" reorderable="false"/>
+                    <TableColumn fx:id="colunaCategoria" text="Categoria" prefWidth="120" minWidth="100" reorderable="false"/>
+                    <TableColumn fx:id="colunaSexo" text="Sexo" prefWidth="100" minWidth="80" reorderable="false"/>
+                    <TableColumn fx:id="colunaNascimento" text="Nascimento" prefWidth="120" minWidth="100" reorderable="false"/>
+                    <TableColumn fx:id="colunaStatus" text="Status" prefWidth="100" minWidth="80" reorderable="false"/>
+                    <TableColumn fx:id="colunaAcoes" text="Ações" prefWidth="110" minWidth="100" reorderable="false"/>
                 </columns>
+
                 <columnResizePolicy>
-                    <TableView fx:constant="UNCONSTRAINED_RESIZE_POLICY"/>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
                 </columnResizePolicy>
             </TableView>
         </VBox>
