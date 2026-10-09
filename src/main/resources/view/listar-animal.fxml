@@ -7,73 +7,76 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.example.controller.ListarAnimalController"
-      spacing="15">
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.ListarAnimalController"
+            stylesheets="@/css/style.css">
 
-    <padding>
-        <Insets top="20"
-                right="20"
-                bottom="20"
-                left="20"/>
-    </padding>
+    <left>
+        <VBox styleClass="menu-lateral" prefWidth="260" spacing="5">
+            <padding>
+                <Insets top="30" right="15" bottom="30" left="15"/>
+            </padding>
 
-    <Label text="Animais cadastrados"/>
+            <VBox spacing="2">
+                <padding>
+                    <Insets bottom="40" left="10"/>
+                </padding>
+                <Label text="🌾 Fazenda Digital" styleClass="logo-titulo"/>
+                <Label text="Gestão simples para o seu rebanho" styleClass="logo-subtitulo"/>
+            </VBox>
 
-    <HBox spacing="10">
+            <Button text="🏠 Início" styleClass="botao-menu" maxWidth="1.7976931348623157E308"/>
+            <Button text="🐄 Rebanho" styleClass="botao-menu, menu-ativo" maxWidth="1.7976931348623157E308"/>
+            <Button text="⚥ Reprodução" styleClass="botao-menu" maxWidth="1.7976931348623157E308"/>
+            <Button text="🥛 Leite" styleClass="botao-menu" maxWidth="1.7976931348623157E308"/>
+            <Button text="💲 Financeiro" styleClass="botao-menu" maxWidth="1.7976931348623157E308"/>
+            <Button text="📊 Relatórios" styleClass="botao-menu" maxWidth="1.7976931348623157E308"/>
+        </VBox>
+    </left>
 
-        <Label text="Pesquisar por nome ou brinco:"/>
+    <center>
+        <VBox spacing="20" style="-fx-background-color: #FFFFFF;">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
 
-        <TextField fx:id="campoBusca"
-                   promptText="Digite o nome ou brinco"
-                   prefWidth="250"/>
+            <VBox spacing="4">
+                <Label text="Rebanho" styleClass="titulo-pagina"/>
+                <Label text="Gerencie os animais da sua propriedade" styleClass="subtitulo-pagina"/>
+            </VBox>
 
-    </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <TextField fx:id="campoBusca"
+                           promptText="🔍 Buscar por nome ou brinco..."
+                           prefWidth="350"/>
 
-    <CheckBox fx:id="mostrarNaoAtivos"
-              text="Mostrar não ativos"/>
+                <CheckBox fx:id="mostrarNaoAtivos" text="Mostrar não ativos"/>
 
-    <Button text="+ Adicionar Animal"
-            onAction="#abrirCadastro"/>
+                <Region HBox.hgrow="ALWAYS"/>
 
-    <TableView fx:id="tabelaAnimais"
-               VBox.vgrow="ALWAYS">
+                <Button text="+ Cadastrar animal" onAction="#abrirCadastro" styleClass="botao-principal"/>
+            </HBox>
 
-        <columns>
+            <TableView fx:id="tabelaAnimais" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colunaNome" text="Nome" prefWidth="150" reorderable="false" resizable="false"/>
+                    <TableColumn fx:id="colunaBrinco" text="Brinco" prefWidth="100" reorderable="false" resizable="false"/>
+                    <TableColumn fx:id="colunaCategoria" text="Categoria" prefWidth="120" reorderable="false" resizable="false"/>
+                    <TableColumn fx:id="colunaSexo" text="Sexo" prefWidth="100" reorderable="false" resizable="false"/>
+                    <TableColumn fx:id="colunaNascimento" text="Nascimento" prefWidth="120" reorderable="false" resizable="false"/>
+                    <TableColumn fx:id="colunaStatus" text="Status" prefWidth="100" reorderable="false" resizable="false"/>
+                    <TableColumn fx:id="colunaAcoes" text="Ações" prefWidth="320" reorderable="false" resizable="false"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="UNCONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
 
-            <TableColumn fx:id="colunaNome"
-                         text="Nome"
-                         prefWidth="120"/>
-
-            <TableColumn fx:id="colunaBrinco"
-                         text="Brinco"
-                         prefWidth="90"/>
-
-            <TableColumn fx:id="colunaCategoria"
-                         text="Categoria"
-                         prefWidth="100"/>
-
-            <TableColumn fx:id="colunaSexo"
-                         text="Sexo"
-                         prefWidth="80"/>
-
-            <TableColumn fx:id="colunaNascimento"
-                         text="Nascimento"
-                         prefWidth="110"/>
-
-            <TableColumn fx:id="colunaStatus"
-                         text="Status"
-                         prefWidth="100"/>
-
-            <TableColumn fx:id="colunaAcoes"
-                         text="Ações"
-                         prefWidth="300"/>
-
-        </columns>
-
-    </TableView>
-
-</VBox>
+</BorderPane>
