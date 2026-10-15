@@ -7,6 +7,7 @@ import org.example.repository.VendaLeiteRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.List;
 
 public class VendaLeiteService {
 
@@ -82,8 +83,17 @@ public class VendaLeiteService {
         vendaRepository.salvar(venda);
     }
 
-    public java.util.List<VendaLeite> listarVendas() {
+    public List<VendaLeite> listarVendas() {
         return vendaRepository.listarTodos();
     }
 
+    public void excluirVenda(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException(
+                    "O identificador da venda é inválido."
+            );
+        }
+
+        vendaRepository.excluirPorId(id);
+    }
 }

@@ -15,11 +15,13 @@ public class VendaLeiteRepository {
             em.getTransaction().begin();
             em.persist(venda);
             em.getTransaction().commit();
+
         } catch (RuntimeException e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
             throw e;
+
         } finally {
             em.close();
         }
@@ -30,6 +32,7 @@ public class VendaLeiteRepository {
 
         try {
             return em.find(VendaLeite.class, id);
+
         } finally {
             em.close();
         }
@@ -43,6 +46,35 @@ public class VendaLeiteRepository {
                     "SELECT v FROM VendaLeite v ORDER BY v.dataVenda DESC, v.id DESC",
                     VendaLeite.class
             ).getResultList();
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void excluirPorId(Long id) {
+        EntityManager em = JpaConfig.getEntityManager();
+
+        try {
+            em.getTransaction().begin();
+
+            VendaLeite venda = em.find(VendaLeite.class, id);
+
+            if (venda == null) {
+                throw new IllegalArgumentException(
+                        "A venda selecionada não foi encontrada."
+                );
+            }
+
+            em.remove(venda);
+            em.getTransaction().commit();
+
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw e;
+
         } finally {
             em.close();
         }
