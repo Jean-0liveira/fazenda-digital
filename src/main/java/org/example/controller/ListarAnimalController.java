@@ -289,4 +289,23 @@ public class ListarAnimalController {
             mostrarErro("Não foi possível abrir o cadastro do animal.");
         }
     }
+
+    @FXML
+    private void abrirVendas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/vendas-leite.fxml")
+            );
+
+            Parent root = loader.load();
+
+            Stage stage = (Stage) tabelaAnimais.getScene().getWindow();
+            stage.getScene().setRoot(root);
+            stage.setTitle("Fazenda Digital - Vendas");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarErro("Não foi possível abrir a tela de vendas.");
+        }
+    }
 }

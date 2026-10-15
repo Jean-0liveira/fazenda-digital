@@ -9,144 +9,138 @@ import java.util.List;
 
 public class AnimalRepository {
 
-    private final EntityManager entityManager;
-
-    public AnimalRepository() {
-        this.entityManager = JpaConfig.getEntityManager();
-    }
-
     public void salvar(Animal animal) {
-
-        entityManager.getTransaction().begin();
+        EntityManager em = JpaConfig.getEntityManager();
 
         try {
-
-            entityManager.persist(animal);
-
-            entityManager.getTransaction().commit();
-
-        } catch (Exception e) {
-
-            if (entityManager.getTransaction().isActive()) {
-                entityManager.getTransaction().rollback();
+            em.getTransaction().begin();
+            em.persist(animal);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
             }
-
             throw e;
+        } finally {
+            em.close();
         }
     }
 
     public Animal buscarPorId(Long id) {
+        EntityManager em = JpaConfig.getEntityManager();
 
-        return entityManager.find(
-                Animal.class,
-                id
-        );
+        try {
+            return em.find(Animal.class, id);
+        } finally {
+            em.close();
+        }
     }
 
     public Animal buscarPorNome(String nome) {
+        EntityManager em = JpaConfig.getEntityManager();
 
-        return entityManager
-                .createQuery(
-                        "SELECT a FROM Animal a " +
-                                "WHERE a.nome = :nome " +
-                                "AND a.status = :status",
-                        Animal.class
-                )
-                .setParameter("nome", nome)
-                .setParameter(
-                        "status",
-                        StatusAnimal.ATIVO
-                )
-                .getResultStream()
-                .findFirst()
-                .orElse(null);
+        try {
+            return em.createQuery(
+                            "SELECT a FROM Animal a " +
+                                    "WHERE a.nome = :nome " +
+                                    "AND a.status = :status",
+                            Animal.class
+                    )
+                    .setParameter("nome", nome)
+                    .setParameter("status", StatusAnimal.ATIVO)
+                    .getResultStream()
+                    .findFirst()
+                    .orElse(null);
+        } finally {
+            em.close();
+        }
     }
 
     public Animal buscarPorBrinco(String brinco) {
+        EntityManager em = JpaConfig.getEntityManager();
 
-        return entityManager
-                .createQuery(
-                        "SELECT a FROM Animal a " +
-                                "WHERE a.brinco = :brinco " +
-                                "AND a.status = :status",
-                        Animal.class
-                )
-                .setParameter("brinco", brinco)
-                .setParameter(
-                        "status",
-                        StatusAnimal.ATIVO
-                )
-                .getResultStream()
-                .findFirst()
-                .orElse(null);
+        try {
+            return em.createQuery(
+                            "SELECT a FROM Animal a " +
+                                    "WHERE a.brinco = :brinco " +
+                                    "AND a.status = :status",
+                            Animal.class
+                    )
+                    .setParameter("brinco", brinco)
+                    .setParameter("status", StatusAnimal.ATIVO)
+                    .getResultStream()
+                    .findFirst()
+                    .orElse(null);
+        } finally {
+            em.close();
+        }
     }
 
     public Animal buscarPorBrincoExcetoId(
             String brinco,
             Long id
     ) {
+        EntityManager em = JpaConfig.getEntityManager();
 
-        return entityManager
-                .createQuery(
-                        "SELECT a FROM Animal a " +
-                                "WHERE a.brinco = :brinco " +
-                                "AND a.status = :status " +
-                                "AND a.id <> :id",
-                        Animal.class
-                )
-                .setParameter("brinco", brinco)
-                .setParameter(
-                        "status",
-                        StatusAnimal.ATIVO
-                )
-                .setParameter("id", id)
-                .getResultStream()
-                .findFirst()
-                .orElse(null);
+        try {
+            return em.createQuery(
+                            "SELECT a FROM Animal a " +
+                                    "WHERE a.brinco = :brinco " +
+                                    "AND a.status = :status " +
+                                    "AND a.id <> :id",
+                            Animal.class
+                    )
+                    .setParameter("brinco", brinco)
+                    .setParameter("status", StatusAnimal.ATIVO)
+                    .setParameter("id", id)
+                    .getResultStream()
+                    .findFirst()
+                    .orElse(null);
+        } finally {
+            em.close();
+        }
     }
 
     public void atualizar(Animal animal) {
-
-        entityManager.getTransaction().begin();
+        EntityManager em = JpaConfig.getEntityManager();
 
         try {
-
-            entityManager.merge(animal);
-
-            entityManager.getTransaction().commit();
-
-        } catch (Exception e) {
-
-            if (entityManager.getTransaction().isActive()) {
-                entityManager.getTransaction().rollback();
+            em.getTransaction().begin();
+            em.merge(animal);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
             }
-
             throw e;
+        } finally {
+            em.close();
         }
     }
 
     public void excluir(Long id) {
-        entityManager.getTransaction().begin();
+        EntityManager em = JpaConfig.getEntityManager();
 
         try {
-            Animal animal = entityManager.find(Animal.class, id);
+            em.getTransaction().begin();
+
+            Animal animal = em.find(Animal.class, id);
 
             if (animal == null) {
-                throw new IllegalArgumentException("Animal não encontrado.");
+                throw new IllegalArgumentException(
+                        "Animal não encontrado."
+                );
             }
 
-            // O SEGREDO ESTÁ AQUI: Se o JPA achar que a entidade está detached,
-            // nós fazemos o merge() para a reconectar antes de remover.
-            Animal animalGerenciado = entityManager.contains(animal) ? animal : entityManager.merge(animal);
-
-            entityManager.remove(animalGerenciado);
-
-            entityManager.getTransaction().commit();
-        } catch (Exception e) {
-            if (entityManager.getTransaction().isActive()) {
-                entityManager.getTransaction().rollback();
+            em.remove(animal);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
             }
             throw e;
+        } finally {
+            em.close();
         }
     }
 
@@ -154,30 +148,38 @@ public class AnimalRepository {
             String busca,
             boolean mostrarNaoAtivos
     ) {
+        EntityManager em = JpaConfig.getEntityManager();
 
-        String textoBusca = busca == null ? "" : busca.trim();
+        try {
+            String textoBusca = busca == null ? "" : busca.trim();
 
-        String jpql = "SELECT a FROM Animal a " +
-                "WHERE (LOWER(a.nome) LIKE LOWER(:busca) " +
-                "OR LOWER(a.brinco) LIKE LOWER(:busca))";
+            String jpql = "SELECT a FROM Animal a " +
+                    "WHERE (LOWER(a.nome) LIKE LOWER(:busca) " +
+                    "OR LOWER(a.brinco) LIKE LOWER(:busca))";
 
-        if (!mostrarNaoAtivos) {
-            jpql += " AND a.status = :statusAtivo";
+            if (!mostrarNaoAtivos) {
+                jpql += " AND a.status = :statusAtivo";
+            }
+
+            jpql += " ORDER BY a.nome";
+
+            var query = em.createQuery(jpql, Animal.class);
+
+            query.setParameter(
+                    "busca",
+                    "%" + textoBusca + "%"
+            );
+
+            if (!mostrarNaoAtivos) {
+                query.setParameter(
+                        "statusAtivo",
+                        StatusAnimal.ATIVO
+                );
+            }
+
+            return query.getResultList();
+        } finally {
+            em.close();
         }
-
-        jpql += " ORDER BY a.nome";
-
-        var query = this.entityManager.createQuery(
-                jpql,
-                Animal.class
-        );
-
-        query.setParameter("busca", "%" + textoBusca + "%");
-
-        if (!mostrarNaoAtivos) {
-            query.setParameter("statusAtivo", StatusAnimal.ATIVO);
-        }
-
-        return query.getResultList();
     }
 }

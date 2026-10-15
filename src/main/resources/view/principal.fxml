@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.PrincipalController"
+            stylesheets="@/css/style.css"
+            prefWidth="1200" prefHeight="750">
+
+    <left>
+        <VBox prefWidth="220" spacing="12"
+              styleClass="menu-lateral">
+            <padding>
+                <Insets top="25" right="15" bottom="25" left="15"/>
+            </padding>
+
+            <Label text="🐄 Fazenda Digital"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <Button text="🏠 Início" onAction="#abrirInicio"
+                    styleClass="botao-menu" maxWidth="Infinity"/>
+            <Button text="🐄 Rebanho" onAction="#abrirRebanho"
+                    styleClass="botao-menu" maxWidth="Infinity"/>
+            <Button text="⚥ Reprodução" onAction="#abrirReproducao"
+                    styleClass="botao-menu" maxWidth="Infinity"/>
+            <Button text="🥛 Leite" onAction="#abrirLeite"
+                    styleClass="botao-menu" maxWidth="Infinity"/>
+            <Button text="💰 Vendas" onAction="#abrirVendas"
+                    styleClass="botao-menu" maxWidth="Infinity"/>
+            <Button text="📊 Relatórios" onAction="#abrirRelatorios"
+                    styleClass="botao-menu" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane fx:id="areaConteudo"/>
+    </center>
+</BorderPane>
