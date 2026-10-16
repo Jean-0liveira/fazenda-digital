@@ -1,11 +1,9 @@
-/* configuracoes root*/
 .root {
     -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     -fx-background-color: #FFFFFF;
     -fx-text-fill: #1A1A1A;
 }
 
-/* titulos*/
 .titulo-pagina {
     -fx-font-size: 28px;
     -fx-font-weight: bold;
@@ -28,7 +26,6 @@
     -fx-text-fill: #666666;
 }
 
-/*menu lateral*/
 .menu-lateral {
     -fx-background-color: #E2E2E2;
 }
@@ -63,8 +60,9 @@
     -fx-font-weight: bold;
 }
 
-/*componentes nativos do javafx*/
-.text-field, .combo-box, .date-picker {
+.text-field,
+.combo-box,
+.date-picker {
     -fx-background-color: #FFFFFF;
     -fx-border-color: #D1D5DB;
     -fx-border-radius: 8px;
@@ -74,7 +72,9 @@
     -fx-text-fill: #374151;
 }
 
-.text-field:focused, .combo-box:focused, .date-picker:focused {
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused {
     -fx-border-color: #111827;
     -fx-border-width: 1.5px;
 }
@@ -83,11 +83,11 @@
     -fx-text-fill: #374151;
 }
 
-.combo-box > .arrow-button, .date-picker > .arrow-button {
+.combo-box > .arrow-button,
+.date-picker > .arrow-button {
     -fx-background-color: transparent;
 }
 
-/*botoes customizados*/
 .botao-principal {
     -fx-background-color: #000000;
     -fx-text-fill: #FFFFFF;
@@ -118,7 +118,6 @@
     -fx-background-color: #F3F4F6;
 }
 
-/*tabela*/
 .table-view {
     -fx-background-color: transparent;
     -fx-border-color: #000000;
@@ -151,7 +150,6 @@
     -fx-border-width: 0 0 1px 0;
 }
 
-/* Remove o fundo e as bordas das linhas que não têm dados */
 .table-row-cell:empty {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
@@ -163,12 +161,10 @@
 }
 
 .table-cell {
-    -fx-padding: 15px 10px; /* Aumentado para dar mais respiro e altura à linha */
+    -fx-padding: 15px 10px;
     -fx-text-fill: #1A1A1A;
     -fx-alignment: CENTER-LEFT;
 }
-
-/* cartoes e modal*/
 
 .cartao-modal {
     -fx-background-color: #FFFFFF;
