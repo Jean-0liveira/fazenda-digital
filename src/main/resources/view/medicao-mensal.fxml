@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.MedicaoLeiteController" stylesheets="@/css/style.css">
+    <center>
+        <VBox spacing="18" styleClass="cartao-modal">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            <Label text="Lançar Medição Mensal" styleClass="titulo-modal"/>
+            <Label fx:id="labelAnimal" text="Selecione uma vaca" styleClass="subtitulo-modal"/>
+            <Label text="Mês da medição" styleClass="rotulo-formulario"/>
+            <ComboBox fx:id="campoMes" maxWidth="Infinity"/>
+            <Label text="Ano da medição" styleClass="rotulo-formulario"/>
+            <ComboBox fx:id="campoAno" maxWidth="Infinity"/>
+            <Label text="Quantidade de leite (litros)" styleClass="rotulo-formulario"/>
+            <TextField fx:id="campoLitros" promptText="Ex.: 450,00"/>
+            <Label text="O valor deve ser maior que zero." styleClass="aviso-obrigatorio"/>
+            <Label fx:id="mensagem" wrapText="true"/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cancelar" onAction="#cancelar" styleClass="botao-secundario"/>
+                <Button text="Lançar medição" onAction="#registrarMedicao" styleClass="botao-principal"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

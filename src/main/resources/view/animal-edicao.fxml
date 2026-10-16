@@ -1,61 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.example.controller.AnimalController"
-      spacing="15"
-      styleClass="cartao-modal"
-      prefWidth="480"
-      stylesheets="@/css/style.css">
-
-    <VBox spacing="4">
-        <Label text="Editar animal" styleClass="titulo-modal"/>
-        <Label text="Atualize os dados do animal selecionado" styleClass="subtitulo-modal"/>
-        <Label text="*Campos de preenchimento obrigatório" styleClass="aviso-obrigatorio">
-            <VBox.margin>
-                <Insets top="8" bottom="5"/>
-            </VBox.margin>
-        </Label>
-    </VBox>
-
-    <VBox spacing="12">
-        <VBox spacing="4">
-            <HBox spacing="2">
-                <Label text="Nome" styleClass="rotulo-formulario"/>
-                <Label text="*" styleClass="asterisco-obrigatorio"/>
-            </HBox>
-            <TextField fx:id="campoNome" promptText="Digite o nome do animal"/>
-        </VBox>
-
-        <VBox spacing="4">
-            <Label text="Brinco" styleClass="rotulo-formulario"/>
-            <TextField fx:id="campoBrinco" promptText="Digite o número do brinco"/>
-        </VBox>
-
-        <VBox spacing="4">
-            <HBox spacing="2">
-                <Label text="Categoria" styleClass="rotulo-formulario"/>
-                <Label text="*" styleClass="asterisco-obrigatorio"/>
-            </HBox>
-            <ComboBox fx:id="campoCategoria" promptText="Selecione a categoria" maxWidth="1.7976931348623157E308"/>
-        </VBox>
-    </VBox>
-
-    <HBox alignment="CENTER" spacing="15">
-        <padding>
-            <Insets top="10"/>
-        </padding>
-        <Button text="Cancelar" onAction="#cancelar" styleClass="botao-secundario" prefWidth="140"/>
-        <Button text="Salvar alterações" onAction="#editarAnimal" styleClass="botao-principal" prefWidth="140"/>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.AnimalController" spacing="10" prefWidth="420" prefHeight="570">
+    <padding>
+        <Insets top="22" right="24" bottom="22" left="24"/>
+    </padding>
+    <Label text="Editar animal" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <Label text="Nome"/>
+    <TextField fx:id="campoNome" promptText="Nome do animal"/>
+    <Label text="Brinco"/>
+    <TextField fx:id="campoBrinco" promptText="Número do brinco"/>
+    <Label text="Categoria"/>
+    <ComboBox fx:id="campoCategoria" maxWidth="Infinity" promptText="Selecione a categoria"/>
+    <Label text="Sexo"/>
+    <ComboBox fx:id="campoSexo" maxWidth="Infinity" promptText="Selecione o sexo"/>
+    <Label text="Data de nascimento"/>
+    <DatePicker fx:id="campoDataNascimento" maxWidth="Infinity"/>
+    <Label text="Status do animal"/>
+    <ComboBox fx:id="campoStatus" maxWidth="Infinity" promptText="Selecione o status"/>
+    <Label text="Status de lactação (somente fêmeas adultas)"/>
+    <ComboBox fx:id="campoStatusLactacao" maxWidth="Infinity" promptText="Selecione o status de lactação"/>
+    <Label text="Altere para Em Lactação quando a vaca começar a produzir leite; use Seca quando interromper a produção." wrapText="true" style="-fx-text-fill: #666666;"/>
+    <HBox spacing="10">
+        <Button text="Salvar alterações" onAction="#editarAnimal" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
     </HBox>
-
-    <Label fx:id="mensagem" alignment="CENTER" maxWidth="1.7976931348623157E308"/>
-
+    <Label fx:id="mensagem" wrapText="true"/>
 </VBox>

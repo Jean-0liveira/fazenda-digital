@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.MedicaoLeiteController" stylesheets="@/css/style.css">
+    <center>
+        <VBox spacing="18" styleClass="cartao-modal">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            <Label text="Histórico de medições de leite" styleClass="titulo-modal"/>
+            <Label fx:id="labelAnimal" text="Animal selecionado" styleClass="subtitulo-modal"/>
+            <TableView fx:id="tabelaHistorico" prefHeight="320">
+                <columns>
+                    <TableColumn fx:id="colunaHistoricoPeriodo" text="Mês / Ano" prefWidth="180"/>
+                    <TableColumn fx:id="colunaHistoricoLitros" text="Produção (L)" prefWidth="160"/>
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="Fechar" onAction="#cancelar" styleClass="botao-secundario"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
