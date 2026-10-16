@@ -1,8 +1,6 @@
 package org.example.controller;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -12,179 +10,148 @@ import org.example.model.Animal;
 import org.example.model.Categoria;
 import org.example.model.Sexo;
 import org.example.model.StatusAnimal;
+import org.example.model.StatusLactacao;
 import org.example.service.AnimalService;
-
-import java.util.Arrays;
 
 public class AnimalController {
 
-    @FXML
-    private TextField campoNome;
-
-    @FXML
-    private TextField campoBrinco;
-
-    @FXML
-    private ComboBox<Categoria> campoCategoria;
-
-    @FXML
-    private ComboBox<Sexo> campoSexo;
-
-    @FXML
-    private DatePicker campoDataNascimento;
-
-    @FXML
-    private Label mensagem;
-
-    @FXML
-    private Label labelAnimal;
-
-    @FXML
-    private ComboBox<StatusAnimal> comboStatus;
+    @FXML private TextField campoNome;
+    @FXML private TextField campoBrinco;
+    @FXML private ComboBox<Categoria> campoCategoria;
+    @FXML private ComboBox<Sexo> campoSexo;
+    @FXML private DatePicker campoDataNascimento;
+    @FXML private ComboBox<StatusAnimal> campoStatus;
+    @FXML private ComboBox<StatusLactacao> campoStatusLactacao;
+    @FXML private ComboBox<StatusAnimal> comboStatus;
+    @FXML private Label mensagem;
+    @FXML private Label labelAnimal;
 
     private final AnimalService animalService = new AnimalService();
-
     private Animal animalEmEdicao;
 
     @FXML
     public void initialize() {
         if (campoCategoria != null) {
             campoCategoria.getItems().setAll(Categoria.values());
+            campoCategoria.valueProperty().addListener((obs, oldValue, newValue) -> atualizarDisponibilidadeLactacao());
         }
-
         if (campoSexo != null) {
             campoSexo.getItems().setAll(Sexo.values());
+            campoSexo.valueProperty().addListener((obs, oldValue, newValue) -> atualizarDisponibilidadeLactacao());
         }
-
+        if (campoStatus != null) {
+            campoStatus.getItems().setAll(StatusAnimal.values());
+        }
+        if (campoStatusLactacao != null) {
+            campoStatusLactacao.getItems().setAll(StatusLactacao.values());
+            atualizarDisponibilidadeLactacao();
+        }
         if (comboStatus != null) {
-            comboStatus.setItems(FXCollections.observableArrayList(
-                    Arrays.stream(StatusAnimal.values())
-                            .filter(status -> status != StatusAnimal.ATIVO)
-                            .toList()
-            ));
-
-            comboStatus.setCellFactory(lista -> new javafx.scene.control.ListCell<>() {
-                @Override
-                protected void updateItem(StatusAnimal status, boolean empty) {
-                    super.updateItem(status, empty);
-                    setText(empty || status == null ? null : formatarStatus(status));
-                }
-            });
-
-            comboStatus.setButtonCell(new javafx.scene.control.ListCell<>() {
-                @Override
-                protected void updateItem(StatusAnimal status, boolean empty) {
-                    super.updateItem(status, empty);
-                    setText(empty || status == null ? null : formatarStatus(status));
-                }
-            });
+            comboStatus.getItems().setAll(StatusAnimal.VENDA, StatusAnimal.MORTE, StatusAnimal.DESCARTE);
         }
     }
 
     @FXML
     private void cadastrarAnimal() {
-        Animal animal = new Animal();
-        animal.setNome(campoNome.getText());
-        animal.setBrinco(campoBrinco.getText());
-        animal.setCategoria(campoCategoria.getValue());
-        animal.setSexo(campoSexo.getValue());
-        animal.setDataNascimento(campoDataNascimento.getValue());
-
         try {
+            Animal animal = new Animal();
+            animal.setNome(campoNome.getText());
+            animal.setBrinco(campoBrinco.getText());
+            animal.setCategoria(campoCategoria.getValue());
+            animal.setSexo(campoSexo.getValue());
+            animal.setDataNascimento(campoDataNascimento.getValue());
             animalService.cadastrar(animal);
-
-            if (mensagem != null) {
-                mensagem.setText("Animal cadastrado com sucesso!");
-            }
-
+            mostrarMensagem("Animal cadastrado com sucesso!");
             fecharJanela();
-        } catch (IllegalArgumentException e) {
-            if (mensagem != null) {
-                mensagem.setText(e.getMessage());
-            }
+        } catch (RuntimeException e) {
+            mostrarMensagem(mensagemErro(e));
         }
     }
 
     public void carregarAnimal(Animal animal) {
         this.animalEmEdicao = animal;
 
-        if (campoNome != null) {
-            campoNome.setText(animal.getNome());
-        }
-
-        if (campoBrinco != null) {
-            campoBrinco.setText(
-                    animal.getBrinco() != null ? animal.getBrinco() : ""
+        if (campoNome != null) campoNome.setText(animal.getNome());
+        if (campoBrinco != null) campoBrinco.setText(animal.getBrinco() == null ? "" : animal.getBrinco());
+        if (campoCategoria != null) campoCategoria.setValue(animal.getCategoria());
+        if (campoSexo != null) campoSexo.setValue(animal.getSexo());
+        if (campoDataNascimento != null) campoDataNascimento.setValue(animal.getDataNascimento());
+        if (campoStatus != null) campoStatus.setValue(animal.getStatus());
+        if (campoStatusLactacao != null) {
+            campoStatusLactacao.setValue(
+                    animal.getStatusLactacao() == null
+                            ? StatusLactacao.NAO_SE_APLICA
+                            : animal.getStatusLactacao()
             );
+            atualizarDisponibilidadeLactacao();
         }
-
-        if (campoCategoria != null) {
-            campoCategoria.setValue(animal.getCategoria());
-        }
-
-        if (campoSexo != null) {
-            campoSexo.setValue(animal.getSexo());
-        }
-
-        if (campoDataNascimento != null) {
-            campoDataNascimento.setValue(animal.getDataNascimento());
-        }
-
         if (labelAnimal != null) {
-            labelAnimal.setText(
-                    "Você está prestes a inativar o animal "
-                            + animal.getNome()
-                            + (animal.getBrinco() == null || animal.getBrinco().isBlank()
-                            ? ""
-                            : " (Brinco " + animal.getBrinco() + ")")
-                            + ". Ele não aparecerá mais na listagem de animais ativos."
-            );
+            labelAnimal.setText("Animal: " + animal.getNome() + " — motivo da inativação");
         }
     }
 
     @FXML
     private void editarAnimal() {
         if (animalEmEdicao == null) {
-            exibirMensagem("Nenhum animal selecionado.");
+            mostrarMensagem("Nenhum animal selecionado.");
             return;
         }
 
-        animalEmEdicao.setNome(campoNome.getText());
-        animalEmEdicao.setBrinco(campoBrinco.getText());
-        animalEmEdicao.setCategoria(campoCategoria.getValue());
-
         try {
+            animalEmEdicao.setNome(campoNome.getText());
+            animalEmEdicao.setBrinco(campoBrinco.getText());
+            animalEmEdicao.setCategoria(campoCategoria.getValue());
+            animalEmEdicao.setSexo(campoSexo.getValue());
+            animalEmEdicao.setDataNascimento(campoDataNascimento.getValue());
+
+            if (campoStatus != null && campoStatus.getValue() != null) {
+                animalEmEdicao.setStatus(campoStatus.getValue());
+            }
+            if (campoStatusLactacao != null && !campoStatusLactacao.isDisabled()) {
+                animalEmEdicao.setStatusLactacao(campoStatusLactacao.getValue());
+            } else {
+                animalEmEdicao.setStatusLactacao(StatusLactacao.NAO_SE_APLICA);
+            }
+
             animalService.editar(animalEmEdicao);
+            mostrarMensagem("Animal atualizado com sucesso!");
             fecharJanela();
-        } catch (IllegalArgumentException e) {
-            exibirMensagem(e.getMessage());
+        } catch (RuntimeException e) {
+            mostrarMensagem(mensagemErro(e));
+        }
+    }
+
+    private void atualizarDisponibilidadeLactacao() {
+        if (campoStatusLactacao == null || campoCategoria == null || campoSexo == null) return;
+
+        boolean elegivel = campoCategoria.getValue() == Categoria.ADULTO
+                && campoSexo.getValue() == Sexo.FEMEA;
+
+        campoStatusLactacao.setDisable(!elegivel);
+
+        if (!elegivel) {
+            campoStatusLactacao.setValue(StatusLactacao.NAO_SE_APLICA);
+        } else if (campoStatusLactacao.getValue() == null) {
+            campoStatusLactacao.setValue(StatusLactacao.NAO_SE_APLICA);
         }
     }
 
     @FXML
     private void confirmarInativacao() {
         if (animalEmEdicao == null) {
-            exibirMensagem("Nenhum animal selecionado.");
+            mostrarMensagem("Nenhum animal selecionado.");
             return;
         }
-
         if (comboStatus == null || comboStatus.getValue() == null) {
-            exibirMensagem("Selecione o motivo da inativação.");
+            mostrarMensagem("Selecione o motivo da inativação.");
             return;
         }
 
         try {
-            animalService.alterarStatus(
-                    animalEmEdicao,
-                    comboStatus.getValue()
-            );
-
+            animalService.alterarStatus(animalEmEdicao, comboStatus.getValue());
             fecharJanela();
-        } catch (IllegalArgumentException e) {
-            exibirMensagem(e.getMessage());
-        } catch (Exception e) {
-            exibirMensagem("Não foi possível inativar o animal.");
-            e.printStackTrace();
+        } catch (RuntimeException e) {
+            mostrarMensagem(mensagemErro(e));
         }
     }
 
@@ -193,40 +160,28 @@ public class AnimalController {
         fecharJanela();
     }
 
-    private String formatarStatus(StatusAnimal status) {
-        return switch (status) {
-            case ATIVO -> "Ativo";
-            case VENDA -> "Venda";
-            case MORTE -> "Morte";
-            case DESCARTE -> "Descarte";
-        };
-    }
-
-    private void exibirMensagem(String texto) {
+    private void mostrarMensagem(String texto) {
         if (mensagem != null) {
             mensagem.setText(texto);
         } else {
-            Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setTitle("Erro");
+            javafx.scene.control.Alert alerta = new javafx.scene.control.Alert(
+                    javafx.scene.control.Alert.AlertType.ERROR
+            );
             alerta.setHeaderText(null);
             alerta.setContentText(texto);
             alerta.showAndWait();
         }
     }
 
+    private String mensagemErro(RuntimeException e) {
+        return e.getMessage() == null ? "Não foi possível salvar as alterações." : e.getMessage();
+    }
+
     private void fecharJanela() {
-        Stage stage;
-
-        if (campoNome != null && campoNome.getScene() != null) {
-            stage = (Stage) campoNome.getScene().getWindow();
+        if (mensagem != null && mensagem.getScene() != null) {
+            ((Stage) mensagem.getScene().getWindow()).close();
         } else if (comboStatus != null && comboStatus.getScene() != null) {
-            stage = (Stage) comboStatus.getScene().getWindow();
-        } else if (labelAnimal != null && labelAnimal.getScene() != null) {
-            stage = (Stage) labelAnimal.getScene().getWindow();
-        } else {
-            return;
+            ((Stage) comboStatus.getScene().getWindow()).close();
         }
-
-        stage.close();
     }
 }

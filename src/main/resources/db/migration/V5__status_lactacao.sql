@@ -1,0 +1,3 @@
+ALTER TABLE animal
+    ADD COLUMN status_lactacao VARCHAR(20)
+        NOT NULL DEFAULT 'NAO_SE_APLICA';

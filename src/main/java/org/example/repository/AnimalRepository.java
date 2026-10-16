@@ -2,8 +2,7 @@ package org.example.repository;
 
 import jakarta.persistence.EntityManager;
 import org.example.config.JpaConfig;
-import org.example.model.Animal;
-import org.example.model.StatusAnimal;
+import org.example.model.*;
 
 import java.util.List;
 
@@ -178,6 +177,28 @@ public class AnimalRepository {
             }
 
             return query.getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    public List<Animal> listarVacasEmLactacao() {
+        EntityManager em = JpaConfig.getEntityManager();
+
+        try {
+            return em.createQuery(
+                            "SELECT a FROM Animal a " +
+                                    "WHERE a.status = :status " +
+                                    "AND a.sexo = :sexo " +
+                                    "AND a.categoria = :categoria " +
+                                    "AND a.statusLactacao = :statusLactacao",
+                            Animal.class
+                    )
+                    .setParameter("status", StatusAnimal.ATIVO)
+                    .setParameter("sexo", Sexo.FEMEA)
+                    .setParameter("categoria", Categoria.ADULTO)
+                    .setParameter("statusLactacao", StatusLactacao.EM_LACTACAO)
+                    .getResultList();
         } finally {
             em.close();
         }

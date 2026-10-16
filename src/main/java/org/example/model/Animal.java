@@ -38,6 +38,10 @@ public class Animal {
     @Column(nullable = false)
     private StatusAnimal status;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status_lactacao", nullable = false)
+    private StatusLactacao statusLactacao = StatusLactacao.NAO_SE_APLICA;
+
     public Animal() {
     }
 
@@ -92,4 +96,8 @@ public class Animal {
     public void setStatus(StatusAnimal status) {
         this.status = status;
     }
+
+    public StatusLactacao getStatusLactacao() {return statusLactacao;}
+
+    public void setStatusLactacao(StatusLactacao statusLactacao) {this.statusLactacao = statusLactacao;}
 }

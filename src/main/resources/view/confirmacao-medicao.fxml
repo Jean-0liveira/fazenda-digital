@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.MedicaoLeiteController" stylesheets="@/css/style.css">
+    <center>
+        <VBox spacing="18" alignment="CENTER" styleClass="cartao-modal">
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+            <Label text="✓" style="-fx-font-size: 36px; -fx-text-fill: #15803D;"/>
+            <Label text="Medição registrada" styleClass="titulo-modal"/>
+            <Label fx:id="labelConfirmacao" text="Medição mensal registrada com sucesso!" wrapText="true"/>
+            <Button text="Entendi" onAction="#cancelar" styleClass="botao-principal"/>
+        </VBox>
+    </center>
+</BorderPane>
