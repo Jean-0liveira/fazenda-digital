@@ -57,4 +57,9 @@ public class PrincipalController {
     private void abrirRelatorios() {
         carregarTela("relatorios.fxml");
     }
+
+    @FXML
+    private void abrirTanque() {
+        carregarTela("coleta-tanque.fxml");
+    }
 }

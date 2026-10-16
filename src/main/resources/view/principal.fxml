@@ -43,6 +43,11 @@
                     styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
+            <Button text="🪣 Tanque"
+                    onAction="#abrirTanque"
+                    styleClass="botao-menu"
+                    maxWidth="Infinity"/>
+
             <Button text="💰 Vendas"
                     onAction="#abrirVendas"
                     styleClass="botao-menu"
