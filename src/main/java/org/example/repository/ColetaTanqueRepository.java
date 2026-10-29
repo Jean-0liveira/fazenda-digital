@@ -5,6 +5,7 @@ import jakarta.persistence.EntityTransaction;
 import org.example.config.JpaConfig;
 import org.example.model.ColetaTanque;
 import org.example.model.Configuracao;
+import org.example.model.TurnoColeta;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -53,12 +54,12 @@ public class ColetaTanqueRepository {
         }
     }
 
-    public Optional<ColetaTanque> buscarPorData(LocalDate data) {
+    public Optional<ColetaTanque> buscarPorDataETurno(LocalDate data, TurnoColeta turno) {
         try (EntityManager em = JpaConfig.getEntityManager()) {
             return em.createQuery(
-                    "SELECT c FROM ColetaTanque c WHERE c.dataColeta = :data",
+                    "SELECT c FROM ColetaTanque c WHERE c.dataColeta = :data AND c.turno = :turno",
                     ColetaTanque.class
-            ).setParameter("data", data).getResultStream().findFirst();
+            ).setParameter("data", data).setParameter("turno", turno).getResultStream().findFirst();
         }
     }
 

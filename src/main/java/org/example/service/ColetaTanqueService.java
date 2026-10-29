@@ -1,6 +1,7 @@
 package org.example.service;
 
 import org.example.model.ColetaTanque;
+import org.example.model.TurnoColeta;
 import org.example.repository.ColetaTanqueRepository;
 
 import java.math.BigDecimal;
@@ -20,37 +21,49 @@ public class ColetaTanqueService {
         this.repository = repository;
     }
 
-    public void registrar(LocalDate data, BigDecimal litros, String observacao) {
+    public void registrar(LocalDate data, TurnoColeta turno, BigDecimal litros, String observacao) {
         if (data == null) {
             throw new IllegalArgumentException("A data da coleta é obrigatória.");
         }
+        validarTurno(turno);
         validarLitros(litros);
         String obs = normalizarObservacao(observacao);
 
-        if (repository.buscarPorData(data).isPresent()) {
+        if (repository.buscarPorDataETurno(data, turno).isPresent()) {
             throw new IllegalArgumentException(
-                    "Já existe uma coleta lançada nesta data. Edite o lançamento existente."
+                    "Já existe uma coleta lançada para este turno nesta data. Edite o lançamento existente."
             );
         }
 
         ColetaTanque coleta = new ColetaTanque();
         coleta.setDataColeta(data);
+        coleta.setTurno(turno);
         coleta.setLitrosDia(litros);
         coleta.setObservacao(obs);
         repository.salvar(coleta);
     }
 
-    public void atualizar(Long id, BigDecimal litros, String observacao) {
+    public void atualizar(Long id, TurnoColeta turno, BigDecimal litros, String observacao) {
         if (id == null) {
             throw new IllegalArgumentException("Coleta inválida.");
         }
+        validarTurno(turno);
         validarLitros(litros);
         String obs = normalizarObservacao(observacao);
 
         ColetaTanque coleta = repository.buscarPorId(id)
                 .orElseThrow(() -> new IllegalArgumentException("Coleta não encontrada."));
 
+        repository.buscarPorDataETurno(coleta.getDataColeta(), turno)
+                .filter(existente -> !existente.getId().equals(id))
+                .ifPresent(existente -> {
+                    throw new IllegalArgumentException(
+                            "Já existe uma coleta lançada para este turno nesta data."
+                    );
+                });
+
         coleta.setLitrosDia(litros);
+        coleta.setTurno(turno);
         coleta.setObservacao(obs);
         repository.atualizar(coleta);
     }
@@ -86,6 +99,12 @@ public class ColetaTanqueService {
         }
         if (litros.scale() > 2 || litros.precision() - litros.scale() > 8) {
             throw new IllegalArgumentException("A quantidade deve ter até 8 dígitos inteiros e 2 decimais.");
+        }
+    }
+
+    private void validarTurno(TurnoColeta turno) {
+        if (turno == null) {
+            throw new IllegalArgumentException("Selecione o turno da coleta.");
         }
     }
 

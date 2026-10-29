@@ -68,6 +68,7 @@
                         <TableView fx:id="tabelaColetas" prefHeight="320">
                             <columns>
                                 <TableColumn fx:id="colunaData" text="Data" prefWidth="110"/>
+                                <TableColumn fx:id="colunaTurno" text="Turno" prefWidth="100"/>
                                 <TableColumn fx:id="colunaLitros" text="Litros" prefWidth="110"/>
                                 <TableColumn fx:id="colunaObservacao" text="Observação" prefWidth="260"/>
                                 <TableColumn fx:id="colunaAcoes" text="Ações" prefWidth="110"
