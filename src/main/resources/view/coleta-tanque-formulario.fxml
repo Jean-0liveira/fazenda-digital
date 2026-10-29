@@ -20,6 +20,10 @@
         <DatePicker fx:id="campoData" promptText="DD/MM/AAAA" maxWidth="Infinity"/>
     </VBox>
     <VBox spacing="6">
+        <Label text="Turno da coleta *" styleClass="rotulo-formulario"/>
+        <ComboBox fx:id="campoTurno" promptText="Selecione o turno" maxWidth="Infinity"/>
+    </VBox>
+    <VBox spacing="6">
         <Label text="Volume total (litros) *" styleClass="rotulo-formulario"/>
         <TextField fx:id="campoLitros" promptText="Ex.: 350,50"/>
     </VBox>

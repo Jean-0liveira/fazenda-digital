@@ -12,8 +12,12 @@ public class ColetaTanque {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "data_coleta", nullable = false, unique = true)
+    @Column(name = "data_coleta", nullable = false)
     private LocalDate dataColeta;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "turno", nullable = false, length = 10)
+    private TurnoColeta turno;
 
     @Column(name = "litros_dia", nullable = false, precision = 10, scale = 2)
     private BigDecimal litrosDia;
@@ -26,6 +30,8 @@ public class ColetaTanque {
     public Long getId() { return id; }
     public LocalDate getDataColeta() { return dataColeta; }
     public void setDataColeta(LocalDate dataColeta) { this.dataColeta = dataColeta; }
+    public TurnoColeta getTurno() { return turno; }
+    public void setTurno(TurnoColeta turno) { this.turno = turno; }
     public BigDecimal getLitrosDia() { return litrosDia; }
     public void setLitrosDia(BigDecimal litrosDia) { this.litrosDia = litrosDia; }
     public String getObservacao() { return observacao; }
