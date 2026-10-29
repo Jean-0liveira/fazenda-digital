@@ -12,49 +12,44 @@
       spacing="18"
       prefWidth="420"
       prefHeight="300"
-      style="-fx-background-color: #FFFFFF;">
+      style="-fx-background-color: #FFFFFF;"
+      stylesheets="@/css/style.css" styleClass="cartao-modal">
 
     <padding>
         <Insets top="28" right="30" bottom="28" left="30"/>
     </padding>
 
     <VBox spacing="6">
-        <Label text="Configurar preço do leite"
-               style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+        <Label text="Configurar preço do leite" styleClass="titulo-modal"/>
 
         <Label text="Defina o valor cobrado por litro de leite."
-               style="-fx-font-size: 13px; -fx-text-fill: #6B7280;"/>
+               styleClass="subtitulo-modal"/>
     </VBox>
 
     <VBox spacing="8">
         <Label text="Preço por litro (R$)"
-               style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+               styleClass="rotulo-formulario"/>
 
         <TextField fx:id="campoPreco"
                    promptText="Ex.: 2,50"
-                   prefHeight="42"
-                   style="-fx-font-size: 15px; -fx-background-radius: 7; -fx-border-radius: 7; -fx-border-color: #D1D5DB;"/>
+                   prefHeight="42"/>
 
         <Label text="Informe um valor positivo com até duas casas decimais."
                wrapText="true"
-               style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+               styleClass="texto-secundario"/>
     </VBox>
 
     <Label fx:id="mensagem"
            wrapText="true"
-           style="-fx-font-size: 12px;"/>
+           styleClass="texto-secundario"/>
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Cancelar"
-                onAction="#cancelar"
-                prefHeight="38"
-                style="-fx-background-color: #F3F4F6; -fx-text-fill: #374151; -fx-background-radius: 7; -fx-cursor: hand;"/>
+        <Button text="Cancelar" onAction="#cancelar" styleClass="botao-secundario"/>
 
         <Button text="Salvar preço"
                 onAction="#salvar"
-                prefHeight="38"
                 defaultButton="true"
-                style="-fx-background-color: #245C43; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                styleClass="botao-principal"/>
     </HBox>
 
 </VBox>

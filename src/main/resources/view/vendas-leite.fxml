@@ -17,12 +17,9 @@
             stylesheets="@/css/style.css">
 
     <center>
-        <ScrollPane fitToWidth="true"
-                    hbarPolicy="NEVER"
-                    style="-fx-background: #FFFFFF; -fx-background-color: #FFFFFF;">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
             <content>
-                <VBox spacing="20"
-                      style="-fx-background-color: #FFFFFF;">
+                <VBox spacing="20" styleClass="area-pagina">
 
                     <padding>
                         <Insets top="35" right="35" bottom="35" left="35"/>
@@ -35,7 +32,7 @@
                                styleClass="subtitulo-pagina"/>
                     </VBox>
 
-                    <HBox spacing="15" alignment="CENTER_LEFT">
+                    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="painel-principal">
                         <VBox spacing="5">
                             <Label text="Preço atual por litro"
                                    styleClass="rotulo-formulario"/>
@@ -51,7 +48,7 @@
                                 styleClass="botao-secundario"/>
                     </HBox>
 
-                    <VBox spacing="15">
+                    <VBox spacing="15" styleClass="painel-principal">
                         <Label text="Registrar venda"
                                styleClass="titulo-modal"/>
 
@@ -92,7 +89,7 @@
                         </HBox>
                     </VBox>
 
-                    <VBox spacing="10">
+                    <VBox spacing="12" styleClass="painel-principal">
                         <Label text="Filtrar vendas"
                                styleClass="titulo-modal"/>
 
@@ -132,7 +129,7 @@
                     <Label fx:id="mensagem"
                            wrapText="true"/>
 
-                    <VBox spacing="12" VBox.vgrow="ALWAYS">
+                    <VBox spacing="12" VBox.vgrow="ALWAYS" styleClass="painel-principal">
                         <Label text="Histórico de vendas"
                                styleClass="titulo-modal"/>
 

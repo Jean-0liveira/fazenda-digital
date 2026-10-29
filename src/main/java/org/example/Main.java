@@ -16,6 +16,7 @@ public class Main extends Application {
         Scene scene = new Scene(loader.load());
         stage.setTitle("Fazenda Digital");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 

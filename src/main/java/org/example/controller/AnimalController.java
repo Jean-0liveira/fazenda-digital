@@ -5,7 +5,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
+import org.example.ui.JanelaPopup;
 import org.example.model.Animal;
 import org.example.model.Categoria;
 import org.example.model.Sexo;
@@ -163,13 +163,8 @@ public class AnimalController {
     private void mostrarMensagem(String texto) {
         if (mensagem != null) {
             mensagem.setText(texto);
-        } else {
-            javafx.scene.control.Alert alerta = new javafx.scene.control.Alert(
-                    javafx.scene.control.Alert.AlertType.ERROR
-            );
-            alerta.setHeaderText(null);
-            alerta.setContentText(texto);
-            alerta.showAndWait();
+        } else if (campoNome != null) {
+            JanelaPopup.showMessageAndWait(campoNome, "Erro", texto);
         }
     }
 
@@ -179,9 +174,9 @@ public class AnimalController {
 
     private void fecharJanela() {
         if (mensagem != null && mensagem.getScene() != null) {
-            ((Stage) mensagem.getScene().getWindow()).close();
+            JanelaPopup.close(mensagem);
         } else if (comboStatus != null && comboStatus.getScene() != null) {
-            ((Stage) comboStatus.getScene().getWindow()).close();
+            JanelaPopup.close(comboStatus);
         }
     }
 }

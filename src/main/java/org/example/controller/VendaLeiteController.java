@@ -6,18 +6,14 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
+import org.example.ui.JanelaPopup;
 import org.example.model.VendaLeite;
 import org.example.service.ConfiguracaoService;
 import org.example.service.VendaLeiteService;
@@ -357,11 +353,8 @@ public class VendaLeiteController {
             return;
         }
 
-        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacao.setTitle("Excluir venda");
-        confirmacao.setHeaderText("Tem certeza de que deseja excluir esta venda?");
-        confirmacao.setContentText(
-                "Cliente: " + (venda.getCliente() == null
+        boolean confirmar = JanelaPopup.showConfirmationAndWait(tabelaVendas,
+                "Excluir venda", "Tem certeza de que deseja excluir esta venda?\n\nCliente: " + (venda.getCliente() == null
                         ? "Não informado"
                         : venda.getCliente())
                         + "\nData: " + (venda.getDataVenda() == null
@@ -369,22 +362,8 @@ public class VendaLeiteController {
                         : venda.getDataVenda().format(formatoData))
                         + "\nValor: " + formatoMoeda.format(
                         venda.getValorTotal())
-                        + "\n\nEssa ação não poderá ser desfeita."
-        );
-
-        ButtonType botaoConfirmar = ButtonType.OK;
-        ButtonType botaoCancelar = ButtonType.CANCEL;
-
-        confirmacao.getButtonTypes().setAll(
-                botaoConfirmar,
-                botaoCancelar
-        );
-
-        confirmacao.showAndWait().ifPresent(resposta -> {
-            if (resposta == botaoConfirmar) {
-                excluirVenda(venda);
-            }
-        });
+                        + "\n\nEssa ação não poderá ser desfeita.");
+        if (confirmar) excluirVenda(venda);
     }
 
     private void excluirVenda(VendaLeite venda) {
@@ -417,12 +396,7 @@ public class VendaLeiteController {
 
             Parent root = loader.load();
 
-            Stage stage = new Stage();
-            stage.setTitle("Configurações do preço do leite");
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setResizable(false);
-            stage.showAndWait();
+            JanelaPopup.showAndWait(tabelaVendas, root);
 
             carregarPreco();
 
@@ -435,10 +409,6 @@ public class VendaLeiteController {
     }
 
     private void mostrarErro(String texto) {
-        Alert alerta = new Alert(Alert.AlertType.ERROR);
-        alerta.setTitle("Erro");
-        alerta.setHeaderText(null);
-        alerta.setContentText(texto);
-        alerta.showAndWait();
+        JanelaPopup.showMessageAndWait(tabelaVendas, "Erro", texto);
     }
 }

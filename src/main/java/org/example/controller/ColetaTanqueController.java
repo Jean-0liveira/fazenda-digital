@@ -4,10 +4,14 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import org.example.model.ColetaTanque;
 import org.example.service.ColetaTanqueService;
+import org.example.ui.JanelaPopup;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
@@ -21,13 +25,8 @@ public class ColetaTanqueController {
     @FXML private Label labelAcumulado;
     @FXML private Label labelFaturamento;
     @FXML private Label mensagem;
-    @FXML private Label tituloFormulario;
     @FXML private TextField campoPreco;
-    @FXML private DatePicker campoData;
-    @FXML private TextField campoLitros;
-    @FXML private TextField campoObservacao;
-    @FXML private Button botaoSalvar;
-    @FXML private Button botaoCancelarEdicao;
+    @FXML private Button botaoRegistrar;
     @FXML private DatePicker filtroInicio;
     @FXML private DatePicker filtroFim;
 
@@ -42,7 +41,6 @@ public class ColetaTanqueController {
     private final NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
     private final DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private ColetaTanque coletaEmEdicao;
     private BigDecimal totalAcumulado = BigDecimal.ZERO;
 
     @FXML
@@ -52,7 +50,6 @@ public class ColetaTanqueController {
 
         configurarTabela();
         definirMesAtual();
-        campoData.setValue(LocalDate.now());
 
         campoPreco.textProperty().addListener((obs, antigo, novo) -> atualizarFaturamento());
 
@@ -88,7 +85,7 @@ public class ColetaTanqueController {
 
             {
                 botaoEditar.getStyleClass().add("botao-secundario");
-                botaoEditar.setOnAction(e -> editar(getTableView().getItems().get(getIndex())));
+                botaoEditar.setOnAction(e -> abrirFormulario(getTableView().getItems().get(getIndex())));
             }
 
             @Override
@@ -165,59 +162,22 @@ public class ColetaTanqueController {
     }
 
     @FXML
-    private void salvar() {
+    private void abrirCadastro() {
+        abrirFormulario(null);
+    }
+
+    private void abrirFormulario(ColetaTanque coleta) {
         try {
-            BigDecimal litros = converter(campoLitros.getText());
-
-            if (coletaEmEdicao == null) {
-                service.registrar(campoData.getValue(), litros, campoObservacao.getText());
-                mensagem.setText("Coleta registrada com sucesso!");
-            } else {
-                service.atualizar(coletaEmEdicao.getId(), litros, campoObservacao.getText());
-                mensagem.setText("Coleta atualizada com sucesso!");
-            }
-
-            limparFormulario();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/coleta-tanque-formulario.fxml"));
+            Parent formulario = loader.load();
+            ColetaTanqueFormularioController controller = loader.getController();
+            controller.carregarColeta(coleta);
+            JanelaPopup.showAndWait(botaoRegistrar, formulario);
             carregarColetas();
-        } catch (NumberFormatException e) {
-            mensagem.setText("Informe uma quantidade válida. Ex.: 350,50.");
-        } catch (IllegalArgumentException e) {
-            mensagem.setText(e.getMessage());
-        } catch (Exception e) {
+        } catch (IOException e) {
             mensagem.setText("Não foi possível salvar a coleta.");
             e.printStackTrace();
         }
-    }
-
-    private void editar(ColetaTanque coleta) {
-        coletaEmEdicao = coleta;
-        campoData.setValue(coleta.getDataColeta());
-        campoData.setDisable(true);
-        campoLitros.setText(coleta.getLitrosDia().toPlainString().replace('.', ','));
-        campoObservacao.setText(coleta.getObservacao() == null ? "" : coleta.getObservacao());
-        tituloFormulario.setText("Editar coleta de " + coleta.getDataColeta().format(formatoData));
-        botaoSalvar.setText("Salvar alteração");
-        botaoCancelarEdicao.setVisible(true);
-        botaoCancelarEdicao.setManaged(true);
-        mensagem.setText("");
-    }
-
-    @FXML
-    private void cancelarEdicao() {
-        limparFormulario();
-        mensagem.setText("");
-    }
-
-    private void limparFormulario() {
-        coletaEmEdicao = null;
-        campoData.setDisable(false);
-        campoData.setValue(LocalDate.now());
-        campoLitros.clear();
-        campoObservacao.clear();
-        tituloFormulario.setText("Lançar coleta do dia");
-        botaoSalvar.setText("Registrar coleta");
-        botaoCancelarEdicao.setVisible(false);
-        botaoCancelarEdicao.setManaged(false);
     }
 
     @FXML

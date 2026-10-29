@@ -16,8 +16,7 @@
             stylesheets="@/css/style.css">
 
     <center>
-        <VBox spacing="20"
-              style="-fx-background-color: #FFFFFF;"
+        <VBox spacing="20" styleClass="area-pagina"
               BorderPane.alignment="CENTER">
 
             <padding>
@@ -30,7 +29,7 @@
                        styleClass="subtitulo-pagina"/>
             </VBox>
 
-            <HBox alignment="CENTER_LEFT" spacing="15">
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="painel-principal">
                 <TextField fx:id="campoBusca"
                            promptText="🔍 Buscar por nome ou brinco..."
                            prefWidth="350"/>

@@ -4,10 +4,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Side;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
@@ -17,13 +14,11 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
+import org.example.ui.JanelaPopup;
 import org.example.model.Animal;
 import org.example.model.StatusAnimal;
 import org.example.service.AnimalService;
 
-import java.util.Optional;
 
 public class ListarAnimalController {
 
@@ -179,12 +174,7 @@ public class ListarAnimalController {
             AnimalController controller = loader.getController();
             controller.carregarAnimal(animal);
 
-            Stage stage = new Stage();
-            stage.setTitle("Inativar animal");
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setResizable(false);
-            stage.showAndWait();
+            JanelaPopup.showAndWait(tabelaAnimais, root);
 
             carregarAnimais();
         } catch (Exception e) {
@@ -194,16 +184,8 @@ public class ListarAnimalController {
     }
 
     private void confirmarAtivacao(Animal animal) {
-        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacao.setTitle("Ativar animal");
-        confirmacao.setHeaderText("Ativar " + animal.getNome() + "?");
-        confirmacao.setContentText(
-                "O animal voltará a ser considerado ativo."
-        );
-
-        Optional<ButtonType> resultado = confirmacao.showAndWait();
-
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+        if (JanelaPopup.showConfirmationAndWait(tabelaAnimais,
+                "Ativar animal", "Ativar " + animal.getNome() + "? O animal voltará a ser considerado ativo.")) {
             try {
                 animalService.alterarStatus(animal, StatusAnimal.ATIVO);
                 carregarAnimais();
@@ -225,11 +207,7 @@ public class ListarAnimalController {
             AnimalController controller = loader.getController();
             controller.carregarAnimal(animal);
 
-            Stage stage = new Stage();
-            stage.setTitle("Editar Animal");
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.showAndWait();
+            JanelaPopup.showAndWait(tabelaAnimais, root);
 
             carregarAnimais();
         } catch (Exception e) {
@@ -239,18 +217,9 @@ public class ListarAnimalController {
     }
 
     private void removerAnimal(Animal animal) {
-        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacao.setTitle("Remover animal");
-        confirmacao.setHeaderText(
-                "Remover o animal " + animal.getNome() + "?"
-        );
-        confirmacao.setContentText(
-                "Essa ação excluirá o animal permanentemente."
-        );
-
-        Optional<ButtonType> resultado = confirmacao.showAndWait();
-
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+        if (JanelaPopup.showConfirmationAndWait(tabelaAnimais,
+                "Remover animal", "Remover o animal " + animal.getNome()
+                        + "? Essa ação excluirá o animal permanentemente.")) {
             try {
                 animalService.excluir(animal);
                 carregarAnimais();
@@ -261,11 +230,7 @@ public class ListarAnimalController {
     }
 
     private void mostrarErro(String mensagem) {
-        Alert alerta = new Alert(Alert.AlertType.ERROR);
-        alerta.setTitle("Erro");
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensagem);
-        alerta.showAndWait();
+        JanelaPopup.showMessageAndWait(tabelaAnimais, "Erro", mensagem);
     }
 
     @FXML
@@ -277,11 +242,7 @@ public class ListarAnimalController {
 
             Parent root = loader.load();
 
-            Stage stage = new Stage();
-            stage.setTitle("Cadastrar Animal");
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.showAndWait();
+            JanelaPopup.showAndWait(tabelaAnimais, root);
 
             carregarAnimais();
         } catch (Exception e) {
@@ -290,22 +251,4 @@ public class ListarAnimalController {
         }
     }
 
-    @FXML
-    private void abrirVendas() {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/view/vendas-leite.fxml")
-            );
-
-            Parent root = loader.load();
-
-            Stage stage = (Stage) tabelaAnimais.getScene().getWindow();
-            stage.getScene().setRoot(root);
-            stage.setTitle("Fazenda Digital - Vendas");
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            mostrarErro("Não foi possível abrir a tela de vendas.");
-        }
-    }
 }
