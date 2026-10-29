@@ -7,14 +7,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.TextFieldTableCell;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 import org.example.model.Animal;
 import org.example.model.MedicaoLeite;
 import org.example.service.AnimalService;
 import org.example.service.MedicaoLeiteService;
+import org.example.ui.JanelaPopup;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -467,12 +467,7 @@ public class MedicaoLeiteController {
             MedicaoLeiteController controller = loader.getController();
             controller.receberContexto(null, mesAtual(), anoAtual());
 
-            Stage stage = new Stage();
-            stage.setTitle("Lançar medições pendentes");
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.initOwner(tabelaMedicoes.getScene().getWindow());
-            stage.showAndWait();
+            JanelaPopup.showAndWait(obterControleAtual(), root);
 
             carregarDados();
         } catch (IOException e) {
@@ -596,17 +591,7 @@ public class MedicaoLeiteController {
 
             Parent root = loader.load();
 
-            Stage stage = new Stage();
-            stage.setTitle("Histórico de medições");
-            stage.initModality(Modality.APPLICATION_MODAL);
-
-            if (tabelaMedicoes != null && tabelaMedicoes.getScene() != null) {
-                stage.initOwner(tabelaMedicoes.getScene().getWindow());
-            }
-
-            stage.setScene(new Scene(root));
-            stage.setResizable(false);
-            stage.showAndWait();
+            JanelaPopup.showAndWait(obterControleAtual(), root);
 
             carregarDados();
         } catch (IOException e) {
@@ -657,21 +642,12 @@ public class MedicaoLeiteController {
     }
 
     private void excluirMedicao(MedicaoLeite medicao) {
-        Alert alert = new Alert(
-                Alert.AlertType.CONFIRMATION,
-                "Deseja excluir esta medição?",
-                ButtonType.CANCEL,
-                ButtonType.OK
-        );
-
-        alert.setHeaderText("Excluir medição");
-
-        alert.showAndWait().ifPresent(resultado -> {
-            if (resultado == ButtonType.OK) {
-                medicaoService.excluir(medicao.getId());
-                carregarDados();
-            }
-        });
+        Node controle = obterControleAtual();
+        if (JanelaPopup.showConfirmationAndWait(controle,
+                "Excluir medição", "Deseja excluir esta medição?")) {
+            medicaoService.excluir(medicao.getId());
+            carregarDados();
+        }
     }
 
     private void abrirFormulario(Animal animal) {
@@ -696,16 +672,7 @@ public class MedicaoLeiteController {
                     anoAtual()
             );
 
-            Stage stage = new Stage();
-            stage.setTitle(titulo);
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL);
-
-            if (tabelaMedicoes != null && tabelaMedicoes.getScene() != null) {
-                stage.initOwner(tabelaMedicoes.getScene().getWindow());
-            }
-
-            stage.showAndWait();
+            JanelaPopup.showAndWait(obterControleAtual(), root);
             carregarDados();
         } catch (IOException e) {
             e.printStackTrace();
@@ -787,13 +754,13 @@ public class MedicaoLeiteController {
     @FXML
     private void cancelar() {
         if (mensagem != null && mensagem.getScene() != null) {
-            ((Stage) mensagem.getScene().getWindow()).close();
+            JanelaPopup.close(mensagem);
         } else if (tabelaHistorico != null && tabelaHistorico.getScene() != null) {
-            ((Stage) tabelaHistorico.getScene().getWindow()).close();
+            JanelaPopup.close(tabelaHistorico);
         } else if (tabelaPendentes != null && tabelaPendentes.getScene() != null) {
-            ((Stage) tabelaPendentes.getScene().getWindow()).close();
+            JanelaPopup.close(tabelaPendentes);
         } else if (campoLitros != null && campoLitros.getScene() != null) {
-            ((Stage) campoLitros.getScene().getWindow()).close();
+            JanelaPopup.close(campoLitros);
         }
     }
 
@@ -834,5 +801,17 @@ public class MedicaoLeiteController {
         if (mensagem != null) {
             mensagem.setText(texto);
         }
+    }
+
+    private Node obterControleAtual() {
+        Node[] candidatos = {
+                mensagem, tabelaMedicoes, tabelaPendentes, tabelaHistorico,
+                campoAnimal, campoAnimalHistorico, campoLitros,
+                campoMes, filtroMes
+        };
+        for (Node node : candidatos) {
+            if (node != null && node.getScene() != null) return node;
+        }
+        return null;
     }
 }

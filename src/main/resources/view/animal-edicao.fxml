@@ -9,28 +9,33 @@
 <?import javafx.scene.layout.HBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.controller.AnimalController" spacing="10" prefWidth="420" prefHeight="570">
+      fx:controller="org.example.controller.AnimalController" spacing="10" prefWidth="420" prefHeight="570"
+      stylesheets="@/css/style.css" styleClass="cartao-modal">
     <padding>
         <Insets top="22" right="24" bottom="22" left="24"/>
     </padding>
-    <Label text="Editar animal" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-    <Label text="Nome"/>
+    <VBox spacing="4">
+        <Label text="Editar animal" styleClass="titulo-modal"/>
+        <Label text="Atualize os dados e informações da matriz ou do animal." styleClass="subtitulo-modal" wrapText="true"/>
+    </VBox>
+    <Label text="Nome" styleClass="rotulo-formulario"/>
     <TextField fx:id="campoNome" promptText="Nome do animal"/>
-    <Label text="Brinco"/>
+    <Label text="Brinco" styleClass="rotulo-formulario"/>
     <TextField fx:id="campoBrinco" promptText="Número do brinco"/>
-    <Label text="Categoria"/>
+    <Label text="Categoria" styleClass="rotulo-formulario"/>
     <ComboBox fx:id="campoCategoria" maxWidth="Infinity" promptText="Selecione a categoria"/>
-    <Label text="Sexo"/>
+    <Label text="Sexo" styleClass="rotulo-formulario"/>
     <ComboBox fx:id="campoSexo" maxWidth="Infinity" promptText="Selecione o sexo"/>
-    <Label text="Data de nascimento"/>
+    <Label text="Data de nascimento" styleClass="rotulo-formulario"/>
     <DatePicker fx:id="campoDataNascimento" maxWidth="Infinity"/>
-    <Label text="Status do animal"/>
+    <Label text="Status do animal" styleClass="rotulo-formulario"/>
     <ComboBox fx:id="campoStatus" maxWidth="Infinity" promptText="Selecione o status"/>
-    <Label text="Status de lactação (somente fêmeas adultas)"/>
+    <Label text="Status de lactação (somente fêmeas adultas)" styleClass="rotulo-formulario"/>
     <ComboBox fx:id="campoStatusLactacao" maxWidth="Infinity" promptText="Selecione o status de lactação"/>
-    <Label text="Altere para Em Lactação quando a vaca começar a produzir leite; use Seca quando interromper a produção." wrapText="true" style="-fx-text-fill: #666666;"/>
-    <HBox spacing="10">
-        <Button text="Salvar alterações" onAction="#editarAnimal" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+    <Label text="Use Em Lactação quando a vaca começar a produzir leite e Seca quando interromper a produção." wrapText="true" styleClass="texto-secundario"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar" styleClass="botao-secundario"/>
+        <Button text="Salvar alterações" onAction="#editarAnimal" styleClass="botao-principal"/>
     </HBox>
     <Label fx:id="mensagem" wrapText="true"/>
 </VBox>

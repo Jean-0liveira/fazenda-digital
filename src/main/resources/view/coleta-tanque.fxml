@@ -7,27 +7,30 @@
             fx:controller="org.example.controller.ColetaTanqueController"
             stylesheets="@/css/style.css">
     <center>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
-                    style="-fx-background: #FFFFFF; -fx-background-color: #FFFFFF;">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
             <content>
-                <VBox spacing="20" style="-fx-background-color: #FFFFFF;">
+                <VBox spacing="20" styleClass="area-pagina">
                     <padding>
                         <Insets top="35" right="35" bottom="35" left="35"/>
                     </padding>
 
-                    <VBox spacing="5">
-                        <Label text="Coleta diária no tanque" styleClass="titulo-pagina"/>
-                        <Label text="Lance o leite depositado no tanque e acompanhe o acumulado do período."
-                               styleClass="subtitulo-pagina"/>
-                    </VBox>
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <VBox spacing="5">
+                            <Label text="Coleta diária" styleClass="titulo-pagina"/>
+                            <Label text="Acompanhe o volume de leite recebido no tanque." styleClass="subtitulo-pagina"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="botaoRegistrar" text="＋ Registrar coleta"
+                                onAction="#abrirCadastro" styleClass="botao-principal"/>
+                    </HBox>
 
                     <HBox spacing="15">
-                        <VBox styleClass="cartao-modal" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="8">
                             <Label text="Acumulado do período" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelAcumulado" text="0,00 L"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
-                        <VBox styleClass="cartao-modal" spacing="5" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="cartao-resumo" spacing="8" HBox.hgrow="ALWAYS">
                             <Label text="Preço por litro (R$)" styleClass="rotulo-formulario"/>
                             <HBox spacing="8" alignment="CENTER_LEFT">
                                 <TextField fx:id="campoPreco" prefWidth="100"/>
@@ -35,43 +38,16 @@
                                         styleClass="botao-secundario"/>
                             </HBox>
                         </VBox>
-                        <VBox styleClass="cartao-modal" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="8">
                             <Label text="Faturamento bruto estimado" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelFaturamento" text="R$ 0,00"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
                     </HBox>
 
-                    <VBox spacing="15">
-                        <Label fx:id="tituloFormulario" text="Lançar coleta do dia" styleClass="titulo-modal"/>
-
-                        <HBox spacing="15">
-                            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                <Label text="Data" styleClass="rotulo-formulario"/>
-                                <DatePicker fx:id="campoData" maxWidth="1.7976931348623157E308"/>
-                            </VBox>
-                            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                <Label text="Litros" styleClass="rotulo-formulario"/>
-                                <TextField fx:id="campoLitros" promptText="Ex.: 350,50"/>
-                            </VBox>
-                            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                <Label text="Observação" styleClass="rotulo-formulario"/>
-                                <TextField fx:id="campoObservacao" promptText="Opcional"/>
-                            </VBox>
-                        </HBox>
-
-                        <HBox spacing="10" alignment="CENTER_RIGHT">
-                            <Button fx:id="botaoCancelarEdicao" text="Cancelar edição"
-                                    onAction="#cancelarEdicao" styleClass="botao-secundario"
-                                    visible="false" managed="false"/>
-                            <Button fx:id="botaoSalvar" text="Registrar coleta"
-                                    onAction="#salvar" styleClass="botao-principal"/>
-                        </HBox>
-                    </VBox>
-
                     <Label fx:id="mensagem" wrapText="true"/>
 
-                    <VBox spacing="10">
+                    <VBox spacing="12" styleClass="painel-principal">
                         <Label text="Período" styleClass="titulo-modal"/>
                         <HBox spacing="10" alignment="BOTTOM_LEFT">
                             <VBox spacing="5" HBox.hgrow="ALWAYS">
@@ -87,7 +63,7 @@
                         </HBox>
                     </VBox>
 
-                    <VBox spacing="12">
+                    <VBox spacing="12" styleClass="painel-principal">
                         <Label text="Coletas lançadas" styleClass="titulo-modal"/>
                         <TableView fx:id="tabelaColetas" prefHeight="320">
                             <columns>

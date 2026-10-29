@@ -1,10 +1,9 @@
 package org.example.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
+import org.example.ui.JanelaPopup;
 import org.example.service.ConfiguracaoService;
 
 import java.math.BigDecimal;
@@ -51,13 +50,8 @@ public class ConfiguracaoController {
 
             configuracaoService.atualizarPrecoPorLitro(preco);
 
-            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-            alerta.setTitle("Configurações");
-            alerta.setHeaderText(null);
-            alerta.setContentText(
-                    "Preço por litro atualizado com sucesso!"
-            );
-            alerta.showAndWait();
+            JanelaPopup.showMessageAndWait(campoPreco, "Configurações",
+                    "Preço por litro atualizado com sucesso!");
 
             fecharJanela();
 
@@ -81,7 +75,6 @@ public class ConfiguracaoController {
     }
 
     private void fecharJanela() {
-        Stage stage = (Stage) campoPreco.getScene().getWindow();
-        stage.close();
+        JanelaPopup.close(campoPreco);
     }
 }

@@ -3,6 +3,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
@@ -20,41 +22,49 @@
                 <Insets top="25" right="15" bottom="25" left="15"/>
             </padding>
 
+            <VBox spacing="3">
             <Label text="🐄 Fazenda Digital"
                    styleClass="logo-titulo"/>
+            <Label text="Gestão simples para o seu rebanho" styleClass="logo-subtitulo"/>
+            </VBox>
 
-            <Button text="🏠 Início"
+            <Button text="⌂   Início"
                     onAction="#abrirInicio"
-                    styleClass="botao-menu"
+                    fx:id="botaoInicio" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="🐄 Rebanho"
+            <Button text="◉   Rebanho"
                     onAction="#abrirRebanho"
-                    styleClass="botao-menu"
+                    fx:id="botaoRebanho" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="⚥ Reprodução"
+            <Button text="♀   Reprodução"
                     onAction="#abrirReproducao"
-                    styleClass="botao-menu"
+                    fx:id="botaoReproducao" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="🥛 Leite"
+            <Button text="▤   Leite"
                     onAction="#abrirLeite"
-                    styleClass="botao-menu"
+                    fx:id="botaoLeite" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="🪣 Tanque"
+            <Button text="▣   Coleta diária"
                     onAction="#abrirTanque"
-                    styleClass="botao-menu"
+                    fx:id="botaoTanque" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="💰 Vendas"
+            <Button text="＄   Financeiro"
                     onAction="#abrirVendas"
-                    styleClass="botao-menu"
+                    fx:id="botaoVendas" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="📊 Relatórios"
+            <Button text="▥   Relatórios"
                     onAction="#abrirRelatorios"
+                    fx:id="botaoRelatorios" styleClass="botao-menu"
+                    maxWidth="Infinity"/>
+
+            <Button text="⚙   Configurações"
+                    onAction="#abrirConfiguracoes"
                     styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
@@ -62,7 +72,21 @@
     </left>
 
     <center>
-        <BorderPane fx:id="areaConteudo"/>
+        <BorderPane>
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="barra-superior">
+                    <padding><Insets top="13" right="28" bottom="13" left="30"/></padding>
+                    <Label text="Fazenda Digital" styleClass="texto-breadcrumb"/>
+                    <Label text="/" styleClass="texto-breadcrumb"/>
+                    <Label fx:id="labelSecaoAtual" text="Rebanho" styleClass="texto-contexto"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="labelDataAtual" styleClass="texto-breadcrumb"/>
+                    <Label text="●" style="-fx-text-fill: #399A67; -fx-font-size: 9px;"/>
+                    <Label text="Administrador" styleClass="badge-usuario"/>
+                </HBox>
+            </top>
+            <center><BorderPane fx:id="areaConteudo"/></center>
+        </BorderPane>
     </center>
 
 </BorderPane>

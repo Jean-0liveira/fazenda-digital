@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.InicioController"
+            stylesheets="@/css/style.css">
+    <center>
+        <VBox spacing="22" styleClass="dashboard-page">
+            <padding><Insets top="30" right="32" bottom="30" left="32"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <VBox spacing="5">
+                    <Label fx:id="labelSaudacao" text="Bom dia!" styleClass="titulo-pagina"/>
+                    <Label text="Aqui está um resumo da sua fazenda hoje." styleClass="subtitulo-pagina"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane fx:id="containerCapa" prefWidth="300" minWidth="260" prefHeight="116" styleClass="dashboard-cover">
+                    <ImageView fx:id="imagemCapa" fitWidth="300" fitHeight="116" preserveRatio="false" smooth="true">
+                        <image><Image url="@/images/rebanho-banner.jpg"/></image>
+                    </ImageView>
+                    <Region styleClass="dashboard-cover-shade"/>
+                    <VBox alignment="BOTTOM_LEFT" spacing="3" styleClass="dashboard-cover-caption">
+                        <Label text="Fazenda Santa Clara" styleClass="dashboard-cover-title"/>
+                        <Label text="Gestão e cuidado do rebanho" styleClass="dashboard-cover-subtitle"/>
+                    </VBox>
+                </StackPane>
+            </HBox>
+
+            <HBox spacing="16">
+                <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <Label text="Animais ativos" styleClass="dashboard-card-title"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="labelAnimaisAtivos" text="—" styleClass="dashboard-card-value"/>
+                        <Label text="●" styleClass="dashboard-icon-green"/>
+                    </HBox>
+                    <Label text="no rebanho" styleClass="dashboard-card-detail"/>
+                </VBox>
+                <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <Label text="Gestações ativas" styleClass="dashboard-card-title"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="labelGestacoesAtivas" text="—" styleClass="dashboard-card-value"/>
+                        <Label text="●" styleClass="dashboard-icon-green"/>
+                    </HBox>
+                    <Label text="matrizes acompanhadas" styleClass="dashboard-card-detail"/>
+                </VBox>
+                <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <Label text="Leite neste mês" styleClass="dashboard-card-title"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="labelProducaoMes" text="—" styleClass="dashboard-card-value"/>
+                        <Label text="●" styleClass="dashboard-icon-blue"/>
+                    </HBox>
+                    <Label text="produção registrada" styleClass="dashboard-card-detail"/>
+                </VBox>
+                <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <Label text="Vendas neste mês" styleClass="dashboard-card-title"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="labelVendasMes" text="—" styleClass="dashboard-card-value"/>
+                        <Label text="●" styleClass="dashboard-icon-orange"/>
+                    </HBox>
+                    <Label text="faturamento registrado" styleClass="dashboard-card-detail"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="18" VBox.vgrow="ALWAYS" alignment="TOP_CENTER">
+                <VBox spacing="10" styleClass="dashboard-card" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                    <Label text="Resumo da fazenda" styleClass="titulo-secao"/>
+                    <Label text="Acompanhe as atividades e os indicadores registrados no sistema." wrapText="true" styleClass="dashboard-card-detail"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label fx:id="mensagem" wrapText="true" styleClass="texto-secundario"/>
+                </VBox>
+                <VBox spacing="16" prefWidth="310" minWidth="260">
+                    <VBox spacing="12" styleClass="dashboard-card">
+                        <Label text="Próximos eventos" styleClass="titulo-secao"/>
+                        <VBox fx:id="listaEventos" spacing="11"/>
+                    </VBox>
+                    <VBox spacing="12" styleClass="dashboard-card">
+                        <Label text="Alertas" styleClass="titulo-secao"/>
+                        <VBox fx:id="listaAlertas" spacing="10"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.ColetaTanqueFormularioController"
+      stylesheets="@/css/style.css" styleClass="modal-cobertura" spacing="18"
+      prefWidth="540">
+    <padding><Insets top="28" right="30" bottom="28" left="30"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="14">
+        <Label text="▤" styleClass="modal-icone"/>
+        <VBox spacing="4">
+            <Label fx:id="tituloFormulario" text="Registrar coleta" styleClass="titulo-modal"/>
+            <Label text="Informe os dados do leite recebido no tanque." styleClass="subtitulo-modal" wrapText="true"/>
+        </VBox>
+    </HBox>
+    <VBox spacing="6">
+        <Label text="Data da coleta *" styleClass="rotulo-formulario"/>
+        <DatePicker fx:id="campoData" promptText="DD/MM/AAAA" maxWidth="Infinity"/>
+    </VBox>
+    <VBox spacing="6">
+        <Label text="Volume total (litros) *" styleClass="rotulo-formulario"/>
+        <TextField fx:id="campoLitros" promptText="Ex.: 350,50"/>
+    </VBox>
+    <VBox spacing="6">
+        <Label text="Observações" styleClass="rotulo-formulario"/>
+        <TextArea fx:id="campoObservacao" promptText="Informações adicionais (opcional)" wrapText="true" prefRowCount="3"/>
+    </VBox>
+    <Label fx:id="mensagem" wrapText="true" styleClass="aviso-obrigatorio"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cancelar" onAction="#cancelar" styleClass="botao-secundario"/>
+        <Button text="Registrar coleta" onAction="#salvar" styleClass="botao-principal" defaultButton="true"/>
+    </HBox>
+</VBox>

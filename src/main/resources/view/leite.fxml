@@ -9,7 +9,7 @@
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
             <content>
-                <VBox spacing="20" style="-fx-background-color: #FFFFFF;">
+                <VBox spacing="20" styleClass="area-pagina">
                     <padding>
                         <Insets top="35" right="35" bottom="35" left="35"/>
                     </padding>
@@ -21,29 +21,29 @@
                     </VBox>
 
                     <HBox spacing="15">
-                        <VBox styleClass="cartao-modal" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
                             <Label text="Vacas em lactação" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelVacasLactacao" text="0"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
-                        <VBox styleClass="cartao-modal" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
                             <Label text="Medições realizadas" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelMedicoesRealizadas" text="0"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
-                        <VBox styleClass="cartao-modal" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
                             <Label text="Pendentes" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelPendentes" text="0"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
-                        <VBox styleClass="cartao-modal" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
                             <Label text="Produção do mês" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelProducaoTotal" text="0,00 L"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
                     </HBox>
 
-                    <HBox spacing="10" alignment="CENTER_LEFT">
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="painel-principal">
                         <Label text="Mês" styleClass="rotulo-formulario"/>
                         <ComboBox fx:id="filtroMes" prefWidth="120"/>
                         <Label text="Ano" styleClass="rotulo-formulario"/>
@@ -62,7 +62,7 @@
 
                     <Label text="Vacas em lactação" styleClass="titulo-modal"/>
 
-                    <TableView fx:id="tabelaMedicoes" prefHeight="360">
+                    <TableView fx:id="tabelaMedicoes" prefHeight="360" styleClass="table-view">
                         <columns>
                             <TableColumn fx:id="colunaAnimal" text="Animal" prefWidth="180"/>
                             <TableColumn fx:id="colunaBrinco" text="Brinco" prefWidth="100"/>

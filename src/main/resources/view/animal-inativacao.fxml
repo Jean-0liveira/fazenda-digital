@@ -14,22 +14,22 @@
       spacing="24"
       prefWidth="525"
       prefHeight="390"
-      style="-fx-background-color: white;">
+      style="-fx-background-color: white;"
+      stylesheets="@/css/style.css" styleClass="cartao-modal">
 
     <padding>
         <Insets top="28" right="48" bottom="32" left="48"/>
     </padding>
 
     <HBox alignment="CENTER_LEFT" spacing="18">
-        <Label text="⚠" style="-fx-font-size: 36px;"/>
+        <Label text="!" styleClass="modal-icone"/>
 
         <VBox spacing="5" HBox.hgrow="ALWAYS">
-            <Label text="Inativar animal"
-                   style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label text="Inativar animal" styleClass="titulo-modal"/>
 
             <Label fx:id="labelAnimal"
                    wrapText="true"
-                   style="-fx-font-size: 14px;"/>
+                   styleClass="subtitulo-modal"/>
         </VBox>
 
         <Button text="✕"
@@ -39,10 +39,10 @@
 
     <VBox spacing="10">
         <Label text="*Campos de preenchimento obrigatório"
-               style="-fx-text-fill: red; -fx-font-size: 12px;"/>
+               styleClass="aviso-obrigatorio"/>
 
         <Label text="Motivo da inativação *"
-               style="-fx-font-size: 14px;"/>
+               styleClass="rotulo-formulario"/>
 
         <ComboBox fx:id="comboStatus"
                   promptText="Selecione o motivo"
@@ -57,12 +57,12 @@
                 onAction="#cancelar"
                 prefWidth="128"
                 prefHeight="40"
-                style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                styleClass="botao-secundario"/>
 
         <Button text="Inativar"
                 onAction="#confirmarInativacao"
                 prefWidth="128"
                 prefHeight="40"
-                style="-fx-background-color: black; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                styleClass="botao-principal"/>
     </HBox>
 </VBox>
