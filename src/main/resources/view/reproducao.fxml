@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.CoberturaController" stylesheets="@/css/style.css">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <content>
+                <VBox spacing="20" style="-fx-background-color: #FFFFFF;">
+                    <padding><Insets top="35" right="35" bottom="35" left="35"/></padding>
+                    <VBox spacing="5">
+                        <Label text="Reprodução e coberturas" styleClass="titulo-pagina"/>
+                        <Label text="Registre coberturas e acompanhe a previsão de parto das fêmeas." styleClass="subtitulo-pagina"/>
+                    </VBox>
+                    <VBox spacing="14" styleClass="cartao-modal">
+                        <Label text="Registrar cobertura" styleClass="titulo-modal"/>
+                        <HBox spacing="14">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Fêmea" styleClass="rotulo-formulario"/>
+                                <ComboBox fx:id="campoAnimal" promptText="Selecione o animal" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Data da cobertura" styleClass="rotulo-formulario"/>
+                                <DatePicker fx:id="campoDataCobertura" promptText="dd/mm/aaaa" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Tipo de cobertura" styleClass="rotulo-formulario"/>
+                                <ComboBox fx:id="campoTipo" promptText="Selecione o tipo" maxWidth="Infinity"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label fx:id="labelDpp" text="A DPP será calculada ao informar a data da cobertura." styleClass="subtitulo-modal"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Registrar cobertura" onAction="#registrarCobertura" styleClass="botao-principal"/>
+                        </HBox>
+                        <Label fx:id="mensagem" wrapText="true"/>
+                    </VBox>
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="Coberturas registradas" styleClass="titulo-modal"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Atualizar" onAction="#atualizarLista" styleClass="botao-secundario"/>
+                    </HBox>
+                    <TableView fx:id="tabelaCoberturas" prefHeight="420">
+                        <columns>
+                            <TableColumn fx:id="colunaAnimal" text="Fêmea" prefWidth="170"/>
+                            <TableColumn fx:id="colunaBrinco" text="Brinco" prefWidth="100"/>
+                            <TableColumn fx:id="colunaData" text="Data da cobertura" prefWidth="140"/>
+                            <TableColumn fx:id="colunaTipo" text="Tipo" prefWidth="180"/>
+                            <TableColumn fx:id="colunaDpp" text="Previsão de parto" prefWidth="150"/>
+                            <TableColumn fx:id="colunaStatus" text="Status" prefWidth="140"/>
+                        </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    </TableView>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
