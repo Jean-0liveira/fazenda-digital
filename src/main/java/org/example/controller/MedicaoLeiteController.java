@@ -47,6 +47,7 @@ public class MedicaoLeiteController {
 
     @FXML private ComboBox<Integer> filtroMes;
     @FXML private ComboBox<Integer> filtroAno;
+    @FXML private ComboBox<Animal> campoAnimalHistorico;
 
     @FXML private TableView<Animal> tabelaMedicoes;
     @FXML private TableColumn<Animal, String> colunaAnimal;
@@ -86,6 +87,7 @@ public class MedicaoLeiteController {
 
         preencherPeriodos();
         configurarTabelas();
+        configurarSeletorHistorico();
 
         if (campoMes != null) {
             campoMes.setValue(LocalDate.now().getMonthValue());
@@ -135,6 +137,33 @@ public class MedicaoLeiteController {
         }
     }
 
+    private void configurarSeletorHistorico() {
+        if (campoAnimalHistorico == null) {
+            return;
+        }
+
+        campoAnimalHistorico.setCellFactory(lista ->
+                new ListCell<>() {
+                    @Override
+                    protected void updateItem(Animal animal, boolean empty) {
+                        super.updateItem(animal, empty);
+                        setText(empty || animal == null
+                                ? null
+                                : animal.getNome());
+                    }
+                });
+
+        campoAnimalHistorico.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Animal animal, boolean empty) {
+                super.updateItem(animal, empty);
+                setText(empty || animal == null
+                        ? null
+                        : animal.getNome());
+            }
+        });
+    }
+
     private void configurarTabelas() {
         if (tabelaMedicoes != null) {
             colunaAnimal.setCellValueFactory(
@@ -176,6 +205,11 @@ public class MedicaoLeiteController {
                     botao.getStyleClass().add("botao-principal");
 
                     botao.setOnAction(event -> {
+                        if (getIndex() < 0
+                                || getIndex() >= getTableView().getItems().size()) {
+                            return;
+                        }
+
                         Animal animal =
                                 getTableView().getItems().get(getIndex());
 
@@ -399,6 +433,21 @@ public class MedicaoLeiteController {
     private void carregarAnimaisElegiveis() {
         animaisElegiveis.clear();
         animaisElegiveis.addAll(animalService.listarVacasEmLactacao());
+
+        if (campoAnimalHistorico != null) {
+            Animal selecionado = campoAnimalHistorico.getValue();
+
+            campoAnimalHistorico.setItems(
+                    FXCollections.observableArrayList(animaisElegiveis)
+            );
+
+            if (selecionado != null) {
+                animaisElegiveis.stream()
+                        .filter(a -> a.getId().equals(selecionado.getId()))
+                        .findFirst()
+                        .ifPresent(a -> campoAnimalHistorico.setValue(a));
+            }
+        }
     }
 
     @FXML
@@ -422,6 +471,7 @@ public class MedicaoLeiteController {
             stage.setTitle("Lançar medições pendentes");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(tabelaMedicoes.getScene().getWindow());
             stage.showAndWait();
 
             carregarDados();
@@ -444,7 +494,7 @@ public class MedicaoLeiteController {
                 throw new IllegalArgumentException("Selecione uma vaca.");
             }
 
-            Animal animal = selecionado;
+            final Animal animal = selecionado;
             BigDecimal litros = converterLitros(campoLitros.getText());
 
             medicaoService.registrar(
@@ -459,19 +509,6 @@ public class MedicaoLeiteController {
                     .filter(m -> m.getAnimal().getId().equals(animal.getId()))
                     .findFirst()
                     .orElse(null);
-
-            if (labelConfirmacao != null) {
-                labelConfirmacao.setText(
-                        "Medição registrada com sucesso."
-                );
-            }
-
-            mostrarMensagem("Medição registrada com sucesso.");
-            carregarDados();
-
-            if (campoLitros != null) {
-                campoLitros.clear();
-            }
         } catch (RuntimeException e) {
             mostrarMensagem(e.getMessage() == null
                     ? "Não foi possível registrar a medição."
@@ -552,30 +589,70 @@ public class MedicaoLeiteController {
 
     @FXML
     private void abrirHistorico() {
-        if (animalSelecionado == null && campoAnimal != null) {
-            animalSelecionado = campoAnimal.getValue();
-        }
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/historico-medicao-leite.fxml")
+            );
 
-        if (animalSelecionado == null && tabelaPendentes != null) {
-            animalSelecionado =
-                    tabelaPendentes.getSelectionModel().getSelectedItem();
-        }
+            Parent root = loader.load();
 
-        if (animalSelecionado == null) {
-            mostrarMensagem("Selecione uma vaca.");
-            return;
-        }
+            Stage stage = new Stage();
+            stage.setTitle("Histórico de medições");
+            stage.initModality(Modality.APPLICATION_MODAL);
 
-        abrirTela(
-                "/view/historico-medicao-leite.fxml",
-                "Histórico de medições"
-        );
+            if (tabelaMedicoes != null && tabelaMedicoes.getScene() != null) {
+                stage.initOwner(tabelaMedicoes.getScene().getWindow());
+            }
+
+            stage.setScene(new Scene(root));
+            stage.setResizable(false);
+            stage.showAndWait();
+
+            carregarDados();
+        } catch (IOException e) {
+            e.printStackTrace();
+            mostrarMensagem("Não foi possível abrir o histórico.");
+        }
     }
 
     @FXML
-    private void excluirMedicaoAtual() {
-        if (ultimaMedicao != null) {
-            excluirMedicao(ultimaMedicao);
+    private void consultarHistorico() {
+        if (campoAnimalHistorico == null || tabelaHistorico == null) {
+            return;
+        }
+
+        Animal animal = campoAnimalHistorico.getValue();
+
+        if (animal == null) {
+            mostrarMensagem("Selecione uma vaca para consultar o histórico.");
+            tabelaHistorico.getItems().clear();
+
+            if (labelAnimal != null) {
+                labelAnimal.setText("Nenhuma vaca selecionada");
+            }
+
+            return;
+        }
+
+        try {
+            List<MedicaoLeite> historico =
+                    medicaoService.historico(animal.getId());
+
+            tabelaHistorico.setItems(
+                    FXCollections.observableArrayList(historico)
+            );
+
+            if (labelAnimal != null) {
+                labelAnimal.setText("Histórico de " + animal.getNome());
+            }
+
+            mostrarMensagem(
+                    historico.isEmpty()
+                            ? "Não existem medições registradas para esta vaca."
+                            : historico.size() + " medição(ões) encontrada(s)."
+            );
+        } catch (RuntimeException e) {
+            mostrarMensagem("Não foi possível carregar o histórico.");
         }
     }
 
@@ -623,8 +700,12 @@ public class MedicaoLeiteController {
             stage.setTitle(titulo);
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.showAndWait();
 
+            if (tabelaMedicoes != null && tabelaMedicoes.getScene() != null) {
+                stage.initOwner(tabelaMedicoes.getScene().getWindow());
+            }
+
+            stage.showAndWait();
             carregarDados();
         } catch (IOException e) {
             e.printStackTrace();
@@ -705,23 +786,14 @@ public class MedicaoLeiteController {
 
     @FXML
     private void cancelar() {
-        Stage stage = null;
-
         if (mensagem != null && mensagem.getScene() != null) {
-            stage = (Stage) mensagem.getScene().getWindow();
-        } else if (campoAnimal != null && campoAnimal.getScene() != null) {
-            stage = (Stage) campoAnimal.getScene().getWindow();
+            ((Stage) mensagem.getScene().getWindow()).close();
+        } else if (tabelaHistorico != null && tabelaHistorico.getScene() != null) {
+            ((Stage) tabelaHistorico.getScene().getWindow()).close();
+        } else if (tabelaPendentes != null && tabelaPendentes.getScene() != null) {
+            ((Stage) tabelaPendentes.getScene().getWindow()).close();
         } else if (campoLitros != null && campoLitros.getScene() != null) {
-            stage = (Stage) campoLitros.getScene().getWindow();
-        } else if (tabelaPendentes != null
-                && tabelaPendentes.getScene() != null) {
-            stage = (Stage) tabelaPendentes.getScene().getWindow();
-        } else if (labelAnimal != null && labelAnimal.getScene() != null) {
-            stage = (Stage) labelAnimal.getScene().getWindow();
-        }
-
-        if (stage != null) {
-            stage.close();
+            ((Stage) campoLitros.getScene().getWindow()).close();
         }
     }
 
@@ -761,11 +833,6 @@ public class MedicaoLeiteController {
     private void mostrarMensagem(String texto) {
         if (mensagem != null) {
             mensagem.setText(texto);
-        } else {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText(null);
-            alert.setContentText(texto);
-            alert.showAndWait();
         }
     }
 }

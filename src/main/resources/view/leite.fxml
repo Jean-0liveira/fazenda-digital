@@ -48,9 +48,13 @@
                         <ComboBox fx:id="filtroMes" prefWidth="120"/>
                         <Label text="Ano" styleClass="rotulo-formulario"/>
                         <ComboBox fx:id="filtroAno" prefWidth="120"/>
-                        <Button text="Filtrar" onAction="#aplicarFiltros"
+                        <Button text="Filtrar"
+                                onAction="#aplicarFiltros"
                                 styleClass="botao-principal"/>
                         <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Histórico de medições"
+                                onAction="#abrirHistorico"
+                                styleClass="botao-secundario"/>
                         <Button text="Lançar medições pendentes"
                                 onAction="#registrarLote"
                                 styleClass="botao-principal"/>
