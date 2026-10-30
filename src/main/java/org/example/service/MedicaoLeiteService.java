@@ -74,7 +74,7 @@ public class MedicaoLeiteService {
         medicao.setMes(mes);
         medicao.setAno(ano);
         medicao.setLitros(litros);
-        medicaoRepository.salvar(medicao);
+        medicaoRepository.salvarEEncerrarLactacao(medicao);
     }
 
     public void excluir(Long id) {

@@ -4,6 +4,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 import org.example.config.JpaConfig;
 import org.example.model.MedicaoLeite;
+import org.example.model.Animal;
+import org.example.model.StatusLactacao;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,6 +17,27 @@ public class MedicaoLeiteRepository {
         try {
             tx.begin();
             em.persist(medicao);
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) tx.rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    public void salvarEEncerrarLactacao(MedicaoLeite medicao) {
+        EntityManager em = JpaConfig.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            Animal animal = em.find(Animal.class, medicao.getAnimal().getId());
+            if (animal == null) {
+                throw new IllegalArgumentException("Animal não encontrado.");
+            }
+            medicao.setAnimal(animal);
+            em.persist(medicao);
+            animal.setStatusLactacao(StatusLactacao.SECA);
             tx.commit();
         } catch (RuntimeException e) {
             if (tx.isActive()) tx.rollback();

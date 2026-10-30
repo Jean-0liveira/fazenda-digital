@@ -42,6 +42,10 @@ public class Animal {
     @Column(name = "status_lactacao", nullable = false)
     private StatusLactacao statusLactacao = StatusLactacao.NAO_SE_APLICA;
 
+    @ManyToOne
+    @JoinColumn(name = "mae_id")
+    private Animal mae;
+
     public Animal() {
     }
 
@@ -100,4 +104,8 @@ public class Animal {
     public StatusLactacao getStatusLactacao() {return statusLactacao;}
 
     public void setStatusLactacao(StatusLactacao statusLactacao) {this.statusLactacao = statusLactacao;}
+
+    public Animal getMae() { return mae; }
+
+    public void setMae(Animal mae) { this.mae = mae; }
 }

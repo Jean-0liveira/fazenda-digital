@@ -504,6 +504,7 @@ public class MedicaoLeiteController {
                     .filter(m -> m.getAnimal().getId().equals(animal.getId()))
                     .findFirst()
                     .orElse(null);
+            JanelaPopup.close(campoLitros);
         } catch (RuntimeException e) {
             mostrarMensagem(e.getMessage() == null
                     ? "Não foi possível registrar a medição."
@@ -530,6 +531,9 @@ public class MedicaoLeiteController {
             );
 
             carregarDados();
+            if (tabelaPendentes.getItems().isEmpty()) {
+                JanelaPopup.close(tabelaPendentes);
+            }
         } catch (RuntimeException e) {
             mostrarMensagem(e.getMessage() == null
                     ? "Não foi possível registrar a medição."
@@ -575,6 +579,7 @@ public class MedicaoLeiteController {
 
             mostrarMensagem("Medições registradas com sucesso.");
             carregarDados();
+            JanelaPopup.close(tabelaPendentes);
         } catch (RuntimeException e) {
             mostrarMensagem(e.getMessage() == null
                     ? "Não foi possível registrar as medições."
