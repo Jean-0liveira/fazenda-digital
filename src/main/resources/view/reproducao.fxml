@@ -10,19 +10,19 @@
                     <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
                     <VBox spacing="4">
                         <Label text="Reprodução" styleClass="titulo-pagina"/>
-                        <Label text="Acompanhe as matrizes, coberturas e previsões de parto." styleClass="subtitulo-pagina"/>
+                        <Label fx:id="subtituloReproducao" text="Acompanhe as matrizes, coberturas e previsões de parto." styleClass="subtitulo-pagina"/>
                     </VBox>
                     <HBox spacing="22" styleClass="abas-reproducao">
-                        <VBox spacing="0" styleClass="aba-selecionada">
-                            <Label text="Coberturas" styleClass="aba-texto-ativa"/>
-                            <Region prefHeight="3" styleClass="aba-sublinhado"/>
+                        <VBox fx:id="abaCoberturas" spacing="0" styleClass="aba-selecionada" onMouseClicked="#mostrarCoberturas">
+                            <Label fx:id="textoAbaCoberturas" text="Coberturas" styleClass="aba-texto-ativa"/>
+                            <Region fx:id="sublinhadoCoberturas" prefHeight="3" styleClass="aba-sublinhado"/>
                         </VBox>
-                        <VBox spacing="0" styleClass="aba-indisponivel">
-                            <Label text="Partos" styleClass="aba-texto"/>
-                            <Region prefHeight="3"/>
+                        <VBox fx:id="abaPartos" spacing="0" styleClass="aba-indisponivel" onMouseClicked="#mostrarPartos">
+                            <Label fx:id="textoAbaPartos" text="Partos" styleClass="aba-texto"/>
+                            <Region fx:id="sublinhadoPartos" prefHeight="3"/>
                         </VBox>
                     </HBox>
-                    <HBox spacing="16" alignment="TOP_CENTER">
+                    <HBox fx:id="painelCoberturas" spacing="16" alignment="TOP_CENTER">
                         <VBox spacing="12" styleClass="painel-principal" HBox.hgrow="ALWAYS">
                             <HBox alignment="CENTER_LEFT" spacing="12">
                                 <Label text="Coberturas registradas" styleClass="titulo-secao"/>
@@ -61,6 +61,45 @@
                                 <Label fx:id="labelAtencao" wrapText="true" styleClass="alerta-sucesso"/>
                                 <Separator/>
                                 <Label text="A previsão de parto é calculada a partir da data de cobertura, considerando 283 dias de gestação." wrapText="true" styleClass="texto-secundario"/>
+                            </VBox>
+                        </VBox>
+                    </HBox>
+                    <HBox fx:id="painelPartos" spacing="16" alignment="TOP_CENTER" visible="false" managed="false">
+                        <VBox spacing="12" styleClass="painel-principal" HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <Label text="Partos registrados" styleClass="titulo-secao"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="＋ Registrar parto" onAction="#abrirCadastroParto" styleClass="botao-principal"/>
+                            </HBox>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <TextField fx:id="buscaPartos" promptText="⌕  Buscar por nome ou brinco..." HBox.hgrow="ALWAYS"/>
+                                <ComboBox fx:id="filtroTipoParto" promptText="Tipo de parto" prefWidth="145"/>
+                                <ComboBox fx:id="filtroBezerro" promptText="Bezerro" prefWidth="135"/>
+                                <Button text="Limpar" onAction="#limparFiltrosParto" styleClass="botao-secundario"/>
+                            </HBox>
+                            <TableView fx:id="tabelaPartos" prefHeight="485" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="partoMatriz" text="Matriz" prefWidth="112"/>
+                                    <TableColumn fx:id="partoData" text="Data do parto" prefWidth="105"/>
+                                    <TableColumn fx:id="partoTipo" text="Tipo de parto" prefWidth="115"/>
+                                    <TableColumn fx:id="partoBezerro" text="Bezerro" prefWidth="115"/>
+                                    <TableColumn fx:id="partoCobertura" text="Cobertura" prefWidth="115"/>
+                                    <TableColumn fx:id="partoAcoes" text="Ações" prefWidth="58"/>
+                                </columns>
+                                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            </TableView>
+                            <Label fx:id="mensagemParto" wrapText="true" styleClass="texto-secundario"/>
+                        </VBox>
+                        <VBox spacing="14" prefWidth="255" minWidth="230">
+                            <VBox spacing="12" styleClass="painel-lateral">
+                                <Label text="Eventos recentes" styleClass="titulo-cartao-lateral"/>
+                                <VBox fx:id="listaPartoEventos" spacing="12"/>
+                            </VBox>
+                            <VBox spacing="10" styleClass="painel-lateral">
+                                <HBox alignment="CENTER_LEFT" spacing="8"><Label text="⚠" styleClass="icone-atencao"/><Label text="Atenção à reprodução" styleClass="titulo-cartao-lateral"/><Region HBox.hgrow="ALWAYS"/><Label text="›" styleClass="texto-secundario"/></HBox>
+                                <VBox fx:id="avisosPartos" spacing="8"/>
+                                <Separator/>
+                                <Label text="Cadastre o bezerro para vinculá-lo à matriz." wrapText="true" styleClass="texto-secundario"/>
                             </VBox>
                         </VBox>
                     </HBox>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.PartoFormularioController" stylesheets="@/css/style.css">
+    <center>
+        <StackPane>
+            <VBox fx:id="etapaParto" spacing="15" styleClass="modal-cobertura">
+                <padding><Insets top="26" right="30" bottom="26" left="30"/></padding>
+                <HBox alignment="CENTER_LEFT" spacing="14"><Label text="♟" styleClass="modal-icone"/><VBox spacing="4"><Label text="Registrar parto" styleClass="titulo-modal"/><Label text="Registre o parto de vacas com gestação em acompanhamento." styleClass="subtitulo-modal" wrapText="true"/></VBox></HBox>
+                <VBox spacing="6"><Label text="Matriz *" styleClass="rotulo-formulario"/><ComboBox fx:id="campoCobertura" promptText="Selecione uma gestação em andamento" maxWidth="Infinity"/></VBox>
+                <VBox spacing="6"><Label text="Data do parto *" styleClass="rotulo-formulario"/><DatePicker fx:id="campoData" promptText="DD/MM/AAAA" maxWidth="Infinity"/></VBox>
+                <VBox spacing="6"><Label text="Tipo de parto *" styleClass="rotulo-formulario"/><ComboBox fx:id="campoTipo" promptText="Selecione o tipo de parto" maxWidth="Infinity"/></VBox>
+                <Label text="*Campos de preenchimento obrigatório" styleClass="aviso-obrigatorio"/>
+                <Label fx:id="mensagem" wrapText="true" visible="false" managed="false" styleClass="alerta-aviso"/>
+                <HBox alignment="CENTER_RIGHT" spacing="10"><Button text="Cancelar" onAction="#cancelar" styleClass="botao-secundario"/><Button text="Registrar parto" onAction="#registrarParto" styleClass="botao-principal" defaultButton="true"/></HBox>
+            </VBox>
+
+            <VBox fx:id="etapaConfirmacao" spacing="15" styleClass="modal-cobertura" visible="false" managed="false">
+                <padding><Insets top="30" right="32" bottom="28" left="32"/></padding>
+                <Label text="✓" styleClass="modal-icone"/>
+                <Label text="Parto registrado com sucesso!" styleClass="titulo-modal"/>
+                <Label fx:id="resumoParto" wrapText="true" styleClass="texto-secundario"/>
+                <Separator/>
+                <Label text="Deseja cadastrar o bezerro desta matriz agora?" styleClass="titulo-secao" wrapText="true"/>
+                <Label text="Você pode cadastrar depois pela tabela de Partos, na linha do bezerro pendente." styleClass="texto-secundario" wrapText="true"/>
+                <HBox alignment="CENTER_RIGHT" spacing="10"><Button text="Cadastrar depois" onAction="#concluir" styleClass="botao-secundario"/><Button text="Cadastrar agora" onAction="#abrirCadastroBezerro" styleClass="botao-principal"/></HBox>
+            </VBox>
+
+            <VBox fx:id="etapaBezerro" spacing="16" styleClass="modal-cobertura" visible="false" managed="false">
+                <padding><Insets top="28" right="30" bottom="28" left="30"/></padding>
+                <HBox alignment="CENTER_LEFT" spacing="14"><Label text="♟" styleClass="modal-icone"/><VBox spacing="4"><Label text="Cadastrar bezerro" styleClass="titulo-modal"/><Label fx:id="detalheBezerro" wrapText="true" styleClass="subtitulo-modal"/></VBox></HBox>
+                <VBox spacing="6"><Label text="Nome do bezerro *" styleClass="rotulo-formulario"/><TextField fx:id="campoNome" promptText="Digite o nome do animal"/></VBox>
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"><Label text="Brinco" styleClass="rotulo-formulario"/><TextField fx:id="campoBrinco" promptText="Digite o número do brinco"/></VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"><Label text="Sexo *" styleClass="rotulo-formulario"/><HBox spacing="12"><RadioButton fx:id="sexoMacho" text="Macho"/><RadioButton fx:id="sexoFemea" text="Fêmea"/></HBox></VBox>
+                </HBox>
+                <Label text="*Campos de preenchimento obrigatório" styleClass="aviso-obrigatorio"/>
+                <Label fx:id="mensagemBezerro" wrapText="true" visible="false" managed="false" styleClass="alerta-aviso"/>
+                <HBox alignment="CENTER_RIGHT" spacing="10"><Button text="Cancelar" onAction="#concluir" styleClass="botao-secundario"/><Button text="Cadastrar bezerro" onAction="#registrarBezerro" styleClass="botao-principal" defaultButton="true"/></HBox>
+            </VBox>
+
+            <VBox fx:id="etapaSucessoBezerro" spacing="16" alignment="CENTER" styleClass="modal-cobertura" visible="false" managed="false">
+                <padding><Insets top="38" right="38" bottom="38" left="38"/></padding>
+                <Label text="✓" styleClass="modal-icone"/>
+                <Label text="O bezerro foi cadastrado com sucesso!" styleClass="titulo-modal" wrapText="true"/>
+                <Label fx:id="resumoBezerro" wrapText="true" styleClass="texto-secundario"/>
+                <Button text="Entendi" onAction="#concluir" styleClass="botao-principal"/>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

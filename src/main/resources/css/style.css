@@ -285,12 +285,22 @@
     -fx-background-color: #E7F3EB; -fx-background-radius: 8px;
     -fx-text-fill: #278157; -fx-font-weight: bold;
 }
+.evento-icone-bezerro { -fx-background-color: #E5F6EF; -fx-text-fill: #26966B; }
+.evento-icone-cobertura { -fx-background-color: #F0E9FB; -fx-text-fill: #8050B8; }
+.alerta-parto-vencido { -fx-text-fill: #C62828; -fx-font-size: 11px; -fx-font-weight: bold; }
+.alerta-bezerro-pendente { -fx-text-fill: #1764B0; -fx-font-size: 11px; -fx-font-weight: bold; }
+.texto-alerta-parto { -fx-text-fill: #718078; -fx-font-size: 10px; }
 .evento-titulo { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #34473A; }
 .evento-detalhe { -fx-font-size: 10px; -fx-text-fill: #7B887E; }
 .icone-atencao { -fx-text-fill: #A36B1D; -fx-font-size: 15px; }
 .status-pill { -fx-background-radius: 12px; -fx-padding: 4px 8px; -fx-font-size: 10px; -fx-font-weight: bold; }
 .status-ativo { -fx-background-color: #E7F3EA; -fx-text-fill: #256345; }
 .status-concluido { -fx-background-color: #EEF1EF; -fx-text-fill: #647168; }
+.status-pendente { -fx-background-color: #FFF4D9; -fx-text-fill: #996515; }
+.opcoes-radio { -fx-padding: 3px 0 2px 0; }
+.opcoes-radio .radio-button { -fx-text-fill: #344B3B; -fx-font-size: 12px; }
+.menu-acoes-parto { -fx-background-color: transparent; -fx-padding: 2px 7px; -fx-text-fill: #526257; -fx-font-size: 16px; }
+.menu-acoes-parto:hover { -fx-background-color: #F0F5F1; }
 .modal-cobertura {
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 16px;
