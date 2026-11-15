@@ -27,17 +27,12 @@
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
                         <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
-                            <Label text="Medições realizadas" styleClass="rotulo-formulario"/>
+                            <Label text="Vacas com coleta no mês" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelMedicoesRealizadas" text="0"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
                         <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
-                            <Label text="Pendentes" styleClass="rotulo-formulario"/>
-                            <Label fx:id="labelPendentes" text="0"
-                                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-                        </VBox>
-                        <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
-                            <Label text="Produção do mês" styleClass="rotulo-formulario"/>
+                            <Label text="Produção mensal somada" styleClass="rotulo-formulario"/>
                             <Label fx:id="labelProducaoTotal" text="0,00 L"
                                    style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
                         </VBox>
@@ -55,9 +50,6 @@
                         <Button text="Histórico de medições"
                                 onAction="#abrirHistorico"
                                 styleClass="botao-secundario"/>
-                        <Button text="Lançar medições pendentes"
-                                onAction="#registrarLote"
-                                styleClass="botao-principal"/>
                     </HBox>
 
                     <Label text="Vacas em lactação" styleClass="titulo-modal"/>
@@ -68,8 +60,6 @@
                             <TableColumn fx:id="colunaBrinco" text="Brinco" prefWidth="100"/>
                             <TableColumn fx:id="colunaPeriodo" text="Período" prefWidth="150"/>
                             <TableColumn fx:id="colunaLitros" text="Produção (L)" prefWidth="130"/>
-                            <TableColumn fx:id="colunaAcoes" text="Ações" prefWidth="130"
-                                         sortable="false"/>
                         </columns>
                         <columnResizePolicy>
                             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>

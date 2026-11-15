@@ -73,6 +73,7 @@ public class MedicaoLeiteController {
             NumberFormat.getNumberInstance(new Locale("pt", "BR"));
 
     private final List<Animal> animaisElegiveis = new ArrayList<>();
+    private List<MedicaoLeite> medicoesAtuais = new ArrayList<>();
     private final Map<Long, String> litrosPendentes = new HashMap<>();
 
     private Animal animalSelecionado;
@@ -178,15 +179,8 @@ public class MedicaoLeiteController {
                     )
             );
 
-            colunaPeriodo.setCellValueFactory(d -> {
-                boolean registrada = buscarMedicao(d.getValue()) != null;
-
-                return new ReadOnlyStringWrapper(
-                        registrada
-                                ? nomeMes(mesAtual()) + " / " + anoAtual()
-                                : "Pendente"
-                );
-            });
+            colunaPeriodo.setCellValueFactory(d -> new ReadOnlyStringWrapper(
+                    nomeMes(mesAtual()) + " / " + anoAtual()));
 
             colunaLitros.setCellValueFactory(d -> {
                 MedicaoLeite medicao = buscarMedicao(d.getValue());
@@ -198,51 +192,6 @@ public class MedicaoLeiteController {
                 );
             });
 
-            colunaAcoes.setCellFactory(coluna -> new TableCell<>() {
-                private final Button botao = new Button();
-
-                {
-                    botao.getStyleClass().add("botao-principal");
-
-                    botao.setOnAction(event -> {
-                        if (getIndex() < 0
-                                || getIndex() >= getTableView().getItems().size()) {
-                            return;
-                        }
-
-                        Animal animal =
-                                getTableView().getItems().get(getIndex());
-
-                        MedicaoLeite medicao = buscarMedicao(animal);
-
-                        if (medicao != null) {
-                            excluirMedicao(medicao);
-                        } else {
-                            abrirFormulario(animal);
-                        }
-                    });
-                }
-
-                @Override
-                protected void updateItem(Void item, boolean empty) {
-                    super.updateItem(item, empty);
-
-                    if (empty) {
-                        setGraphic(null);
-                    } else {
-                        Animal animal =
-                                getTableView().getItems().get(getIndex());
-
-                        botao.setText(
-                                buscarMedicao(animal) == null
-                                        ? "Lançar"
-                                        : "Excluir"
-                        );
-
-                        setGraphic(botao);
-                    }
-                }
-            });
         }
 
         if (tabelaPendentes != null) {
@@ -358,7 +307,7 @@ public class MedicaoLeiteController {
     }
 
     private MedicaoLeite buscarMedicao(Animal animal) {
-        return medicaoService.listar(mesAtual(), anoAtual()).stream()
+        return medicoesAtuais.stream()
                 .filter(m -> m.getAnimal().getId().equals(animal.getId()))
                 .findFirst()
                 .orElse(null);
@@ -370,6 +319,9 @@ public class MedicaoLeiteController {
 
             List<MedicaoLeite> medicoes =
                     medicaoService.listar(mesAtual(), anoAtual());
+            medicoesAtuais = medicoes;
+            animaisElegiveis.clear();
+            medicoes.stream().map(MedicaoLeite::getAnimal).forEach(animaisElegiveis::add);
 
             Set<Long> idsMedidos = new HashSet<>();
 
@@ -432,7 +384,10 @@ public class MedicaoLeiteController {
 
     private void carregarAnimaisElegiveis() {
         animaisElegiveis.clear();
-        animaisElegiveis.addAll(animalService.listarVacasEmLactacao());
+        animaisElegiveis.addAll(animalService.listar("", false).stream()
+                .filter(a -> a.getSexo() == org.example.model.Sexo.FEMEA
+                        && a.getCategoria() == org.example.model.Categoria.ADULTO)
+                .toList());
 
         if (campoAnimalHistorico != null) {
             Animal selecionado = campoAnimalHistorico.getValue();
