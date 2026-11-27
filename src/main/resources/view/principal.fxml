@@ -58,7 +58,7 @@
                     fx:id="botaoTanque" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="＄   Financeiro"
+            <Button text="＄   Vendas"
                     onAction="#abrirVendas"
                     fx:id="botaoVendas" styleClass="botao-menu"
                     maxWidth="Infinity"/>
