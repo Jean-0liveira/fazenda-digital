@@ -6,6 +6,7 @@ import org.example.config.JpaConfig;
 import org.example.model.ColetaTanque;
 import org.example.model.Configuracao;
 import org.example.model.TurnoColeta;
+import org.example.model.Animal;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -63,10 +64,22 @@ public class ColetaTanqueRepository {
         }
     }
 
+    public boolean existePorAnimalDataETurno(Long animalId, LocalDate data, TurnoColeta turno, Long ignorarId) {
+        try (EntityManager em = JpaConfig.getEntityManager()) {
+            String jpql = "SELECT COUNT(c) FROM ColetaTanque c WHERE c.animal.id = :animalId " +
+                    "AND c.dataColeta = :data AND c.turno = :turno";
+            if (ignorarId != null) jpql += " AND c.id <> :ignorarId";
+            var query = em.createQuery(jpql, Long.class)
+                    .setParameter("animalId", animalId).setParameter("data", data).setParameter("turno", turno);
+            if (ignorarId != null) query.setParameter("ignorarId", ignorarId);
+            return query.getSingleResult() > 0;
+        }
+    }
+
     public List<ColetaTanque> listarPorPeriodo(LocalDate inicio, LocalDate fim) {
         try (EntityManager em = JpaConfig.getEntityManager()) {
             return em.createQuery(
-                    "SELECT c FROM ColetaTanque c WHERE c.dataColeta BETWEEN :inicio AND :fim ORDER BY c.dataColeta DESC",
+                    "SELECT c FROM ColetaTanque c LEFT JOIN FETCH c.animal WHERE c.dataColeta BETWEEN :inicio AND :fim ORDER BY c.dataColeta DESC",
                     ColetaTanque.class
             ).setParameter("inicio", inicio).setParameter("fim", fim).getResultList();
         }

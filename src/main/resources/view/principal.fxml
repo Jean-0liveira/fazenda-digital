@@ -48,6 +48,11 @@
                     fx:id="botaoLeite" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
+            <Button text="♀   Lactação"
+                    onAction="#abrirLactacao"
+                    fx:id="botaoLactacao" styleClass="botao-menu"
+                    maxWidth="Infinity"/>
+
             <Button text="▣   Coleta diária"
                     onAction="#abrirTanque"
                     fx:id="botaoTanque" styleClass="botao-menu"

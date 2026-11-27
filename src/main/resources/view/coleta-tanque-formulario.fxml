@@ -20,6 +20,10 @@
         <DatePicker fx:id="campoData" promptText="DD/MM/AAAA" maxWidth="Infinity"/>
     </VBox>
     <VBox spacing="6">
+        <Label text="Vaca em lactação *" styleClass="rotulo-formulario"/>
+        <ComboBox fx:id="campoAnimal" promptText="Selecione a vaca" maxWidth="Infinity"/>
+    </VBox>
+    <VBox spacing="6">
         <Label text="Turno da coleta *" styleClass="rotulo-formulario"/>
         <ComboBox fx:id="campoTurno" promptText="Selecione o turno" maxWidth="Infinity"/>
     </VBox>

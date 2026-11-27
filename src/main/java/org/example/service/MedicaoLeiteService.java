@@ -7,33 +7,60 @@ import org.example.model.StatusAnimal;
 import org.example.model.StatusLactacao;
 import org.example.repository.AnimalRepository;
 import org.example.repository.MedicaoLeiteRepository;
+import org.example.repository.ColetaTanqueRepository;
+import org.example.model.ColetaTanque;
 import org.example.model.Categoria;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.time.YearMonth;
+import java.time.LocalDate;
 
 public class MedicaoLeiteService {
     private final MedicaoLeiteRepository medicaoRepository = new MedicaoLeiteRepository();
     private final AnimalRepository animalRepository = new AnimalRepository();
+    private final ColetaTanqueRepository coletaRepository = new ColetaTanqueRepository();
 
     public List<MedicaoLeite> listar(int mes, int ano) {
         validarPeriodo(mes, ano);
-        return medicaoRepository.listarPorMesAno(mes, ano);
+        LocalDate inicio = YearMonth.of(ano, mes).atDay(1);
+        LocalDate fim = YearMonth.of(ano, mes).atEndOfMonth();
+        return agregar(coletaRepository.listarPorPeriodo(inicio, fim), mes, ano);
     }
 
     public List<MedicaoLeite> historico(Long animalId) {
         if (animalId == null) {
             throw new IllegalArgumentException("Selecione um animal.");
         }
-        return medicaoRepository.listarPorAnimal(animalId);
+        List<ColetaTanque> coletas = coletaRepository.listarPorPeriodo(
+                LocalDate.of(2000, 1, 1), LocalDate.of(2200, 12, 31));
+        Map<YearMonth, BigDecimal> totais = new java.util.TreeMap<>();
+        for (ColetaTanque coleta : coletas) {
+            if (coleta.getAnimal() != null && animalId.equals(coleta.getAnimal().getId())) {
+                YearMonth periodo = YearMonth.from(coleta.getDataColeta());
+                totais.merge(periodo, coleta.getLitrosDia(), BigDecimal::add);
+            }
+        }
+        return totais.entrySet().stream().map(entry -> {
+            MedicaoLeite medicao = new MedicaoLeite();
+            medicao.setAnimal(animalRepository.buscarPorId(animalId));
+            medicao.setMes(entry.getKey().getMonthValue());
+            medicao.setAno(entry.getKey().getYear());
+            medicao.setLitros(entry.getValue());
+            return medicao;
+        }).toList();
     }
 
     public long contar(int mes, int ano) {
         validarPeriodo(mes, ano);
-        return medicaoRepository.contarPorMesAno(mes, ano);
+        return listar(mes, ano).size();
     }
 
     public void registrar(Long animalId, int mes, int ano, BigDecimal litros) {
+        throw new UnsupportedOperationException("A medição mensal é calculada automaticamente pelas coletas diárias.");
+        /*
         validarPeriodo(mes, ano);
 
         if (animalId == null) {
@@ -75,13 +102,31 @@ public class MedicaoLeiteService {
         medicao.setAno(ano);
         medicao.setLitros(litros);
         medicaoRepository.salvarEEncerrarLactacao(medicao);
+        */
     }
 
     public void excluir(Long id) {
-        if (id == null) {
-            throw new IllegalArgumentException("Medição inválida.");
+        throw new UnsupportedOperationException("A medição mensal é calculada automaticamente pelas coletas diárias.");
+    }
+
+    private List<MedicaoLeite> agregar(List<ColetaTanque> coletas, int mes, int ano) {
+        Map<Long, MedicaoLeite> totais = new LinkedHashMap<>();
+        for (ColetaTanque coleta : coletas) {
+            Animal animal = coleta.getAnimal();
+            if (animal == null) continue;
+            MedicaoLeite medicao = totais.computeIfAbsent(animal.getId(), id -> {
+                MedicaoLeite nova = new MedicaoLeite();
+                nova.setAnimal(animal);
+                nova.setMes(mes);
+                nova.setAno(ano);
+                nova.setLitros(BigDecimal.ZERO);
+                return nova;
+            });
+            medicao.setLitros(medicao.getLitros().add(coleta.getLitrosDia()));
         }
-        medicaoRepository.excluir(id);
+        return totais.values().stream()
+                .sorted(java.util.Comparator.comparing(m -> m.getAnimal().getNome(), String.CASE_INSENSITIVE_ORDER))
+                .toList();
     }
 
     private void validarPeriodo(int mes, int ano) {
