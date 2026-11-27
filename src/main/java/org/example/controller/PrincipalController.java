@@ -27,6 +27,7 @@ public class PrincipalController {
     @FXML private Button botaoLactacao;
     @FXML private Button botaoTanque;
     @FXML private Button botaoVendas;
+    @FXML private Button botaoDespesas;
     @FXML private Button botaoRelatorios;
 
     @FXML
@@ -44,7 +45,7 @@ public class PrincipalController {
             areaConteudo.setCenter(tela);
             labelSecaoAtual.setText(titulo);
             for (Button botao : new Button[]{botaoInicio, botaoRebanho, botaoReproducao,
-                    botaoLeite, botaoLactacao, botaoTanque, botaoVendas, botaoRelatorios}) {
+                    botaoLeite, botaoLactacao, botaoTanque, botaoVendas, botaoDespesas, botaoRelatorios}) {
                 if (botao != null) botao.getStyleClass().remove("menu-ativo");
             }
             if (botaoSelecionado != null && !botaoSelecionado.getStyleClass().contains("menu-ativo")) {
@@ -83,6 +84,11 @@ public class PrincipalController {
     @FXML
     private void abrirVendas() {
         carregarTela("vendas-leite.fxml", "Financeiro", botaoVendas);
+    }
+
+    @FXML
+    private void abrirDespesas() {
+        carregarTela("despesas.fxml", "Custos e despesas", botaoDespesas);
     }
 
     @FXML

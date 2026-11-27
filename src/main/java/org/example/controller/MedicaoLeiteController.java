@@ -320,8 +320,6 @@ public class MedicaoLeiteController {
             List<MedicaoLeite> medicoes =
                     medicaoService.listar(mesAtual(), anoAtual());
             medicoesAtuais = medicoes;
-            animaisElegiveis.clear();
-            medicoes.stream().map(MedicaoLeite::getAnimal).forEach(animaisElegiveis::add);
 
             Set<Long> idsMedidos = new HashSet<>();
 
@@ -384,20 +382,21 @@ public class MedicaoLeiteController {
 
     private void carregarAnimaisElegiveis() {
         animaisElegiveis.clear();
-        animaisElegiveis.addAll(animalService.listar("", false).stream()
-                .filter(a -> a.getSexo() == org.example.model.Sexo.FEMEA
-                        && a.getCategoria() == org.example.model.Categoria.ADULTO)
-                .toList());
+        animaisElegiveis.addAll(animalService.listarVacasEmLactacao());
 
         if (campoAnimalHistorico != null) {
             Animal selecionado = campoAnimalHistorico.getValue();
+            List<Animal> vacasHistorico = animalService.listar("", false).stream()
+                    .filter(a -> a.getSexo() == org.example.model.Sexo.FEMEA
+                            && a.getCategoria() == org.example.model.Categoria.ADULTO)
+                    .toList();
 
             campoAnimalHistorico.setItems(
-                    FXCollections.observableArrayList(animaisElegiveis)
+                    FXCollections.observableArrayList(vacasHistorico)
             );
 
             if (selecionado != null) {
-                animaisElegiveis.stream()
+                vacasHistorico.stream()
                         .filter(a -> a.getId().equals(selecionado.getId()))
                         .findFirst()
                         .ifPresent(a -> campoAnimalHistorico.setValue(a));
