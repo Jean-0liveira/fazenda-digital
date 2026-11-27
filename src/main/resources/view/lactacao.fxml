@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.LactacaoController"
+            stylesheets="@/css/style.css">
+    <center>
+        <VBox spacing="20" styleClass="area-pagina">
+            <padding><Insets top="35" right="35" bottom="35" left="35"/></padding>
+            <VBox spacing="5">
+                <Label text="Lactação" styleClass="titulo-pagina"/>
+                <Label text="Administre as vacas em produção e as que estão no período seco."
+                       styleClass="subtitulo-pagina" wrapText="true"/>
+            </VBox>
+            <HBox spacing="15">
+                <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
+                    <Label text="Em lactação" styleClass="rotulo-formulario"/>
+                    <Label fx:id="totalEmLactacao" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox styleClass="cartao-resumo" spacing="7" HBox.hgrow="ALWAYS">
+                    <Label text="Secas" styleClass="rotulo-formulario"/>
+                    <Label fx:id="totalSecas" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Fêmeas adultas ativas" styleClass="titulo-modal"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="botaoAdicionar" text="＋ Adicionar vaca em lactação"
+                        onAction="#adicionarVaca" styleClass="botao-principal"/>
+            </HBox>
+            <TableView fx:id="tabelaVacas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colunaNome" text="Vaca" prefWidth="220"/>
+                    <TableColumn fx:id="colunaBrinco" text="Brinco" prefWidth="160"/>
+                    <TableColumn fx:id="colunaStatus" text="Status de lactação" prefWidth="180"/>
+                    <TableColumn fx:id="colunaAcao" text="Ação" prefWidth="170" sortable="false"/>
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            </TableView>
+            <Label fx:id="mensagem" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

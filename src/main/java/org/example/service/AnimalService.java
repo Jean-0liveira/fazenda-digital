@@ -124,4 +124,17 @@ public class AnimalService {
     public List<Animal> listarVacasEmLactacao() {
         return animalRepository.listarVacasEmLactacao();
     }
+
+    public void alterarStatusLactacao(Long animalId, StatusLactacao statusLactacao) {
+        if (animalId == null || statusLactacao == null || statusLactacao == StatusLactacao.NAO_SE_APLICA) {
+            throw new IllegalArgumentException("Selecione um status de lactação válido.");
+        }
+        Animal animal = animalRepository.buscarPorId(animalId);
+        if (animal == null || animal.getStatus() != StatusAnimal.ATIVO
+                || animal.getSexo() != Sexo.FEMEA || animal.getCategoria() != Categoria.ADULTO) {
+            throw new IllegalArgumentException("Apenas fêmeas adultas ativas podem ser administradas na lactação.");
+        }
+        animal.setStatusLactacao(statusLactacao);
+        animalRepository.atualizar(animal);
+    }
 }

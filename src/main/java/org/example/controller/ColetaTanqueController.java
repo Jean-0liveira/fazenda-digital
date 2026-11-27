@@ -34,6 +34,7 @@ public class ColetaTanqueController {
     @FXML private TableView<ColetaTanque> tabelaColetas;
     @FXML private TableColumn<ColetaTanque, LocalDate> colunaData;
     @FXML private TableColumn<ColetaTanque, TurnoColeta> colunaTurno;
+    @FXML private TableColumn<ColetaTanque, String> colunaAnimal;
     @FXML private TableColumn<ColetaTanque, BigDecimal> colunaLitros;
     @FXML private TableColumn<ColetaTanque, String> colunaObservacao;
     @FXML private TableColumn<ColetaTanque, Void> colunaAcoes;
@@ -62,6 +63,8 @@ public class ColetaTanqueController {
     private void configurarTabela() {
         colunaData.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getDataColeta()));
         colunaTurno.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getTurno()));
+        colunaAnimal.setCellValueFactory(d -> new ReadOnlyStringWrapper(
+                d.getValue().getAnimal() == null ? "—" : d.getValue().getAnimal().getNome()));
         colunaLitros.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getLitrosDia()));
         colunaObservacao.setCellValueFactory(d -> new ReadOnlyStringWrapper(
                 d.getValue().getObservacao() == null ? "—" : d.getValue().getObservacao()
