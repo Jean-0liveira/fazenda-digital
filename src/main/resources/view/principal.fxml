@@ -58,6 +58,11 @@
                     fx:id="botaoVendas" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
+            <Button text="▤   Custos e despesas"
+                    onAction="#abrirDespesas"
+                    fx:id="botaoDespesas" styleClass="botao-menu"
+                    maxWidth="Infinity"/>
+
             <Button text="▥   Relatórios"
                     onAction="#abrirRelatorios"
                     fx:id="botaoRelatorios" styleClass="botao-menu"
