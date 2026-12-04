@@ -1,33 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.DREController" stylesheets="@/css/style.css">
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
-            <content><VBox spacing="20" styleClass="area-pagina">
-                <padding><Insets top="35" right="35" bottom="35" left="35"/></padding>
-                <VBox spacing="5"><Label text="DRE individual" styleClass="titulo-pagina"/><Label text="Confira a receita, os custos apropriados e a margem mensal de cada vaca." styleClass="subtitulo-pagina"/></VBox>
-                <HBox spacing="15" alignment="BOTTOM_LEFT" styleClass="painel-principal">
-                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Vaca" styleClass="rotulo-formulario"/><ComboBox fx:id="campoAnimal" promptText="Selecione uma vaca" maxWidth="Infinity"/></VBox>
-                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Mês" styleClass="rotulo-formulario"/><ComboBox fx:id="campoMes" maxWidth="Infinity"/></VBox>
-                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Ano" styleClass="rotulo-formulario"/><ComboBox fx:id="campoAno" maxWidth="Infinity"/></VBox>
-                    <Button text="Gerar DRE" onAction="#gerarDre" styleClass="botao-principal"/>
+            <content><VBox spacing="16" styleClass="area-pagina">
+                <padding><Insets top="28" right="30" bottom="28" left="30"/></padding>
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS"><Label text="DRE Individual" styleClass="titulo-pagina"/><Label text="Acompanhe receitas, custos e resultados financeiros de cada animal." styleClass="subtitulo-pagina"/></VBox>
+                    <HBox spacing="0" alignment="CENTER" styleClass="dre-filtros">
+                        <VBox spacing="3" styleClass="dre-filtro"><Label text="VACA" styleClass="dre-filtro-label"/><ComboBox fx:id="campoAnimal" promptText="Selecione" prefWidth="130"/></VBox>
+                        <VBox spacing="3" styleClass="dre-filtro"><Label text="MÊS" styleClass="dre-filtro-label"/><ComboBox fx:id="campoMes" prefWidth="90"/></VBox>
+                        <VBox spacing="3" styleClass="dre-filtro"><Label text="ANO" styleClass="dre-filtro-label"/><ComboBox fx:id="campoAno" prefWidth="72"/></VBox>
+                        <Button text="⌕  Consultar" onAction="#gerarDre" styleClass="botao-consultar-dre"/>
+                    </HBox>
                 </HBox>
-                <VBox spacing="18" styleClass="painel-principal">
-                    <HBox spacing="10"><Label text="Animal:" styleClass="rotulo-formulario"/><Label fx:id="labelAnimal" text="—"/><Region HBox.hgrow="ALWAYS"/><Label text="Período:" styleClass="rotulo-formulario"/><Label fx:id="labelPeriodo" text="—"/></HBox>
-                    <GridPane hgap="16" vgap="16">
-                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="0" GridPane.rowIndex="0"><Label text="Produção mensal" styleClass="rotulo-formulario"/><Label fx:id="labelLitros" text="—" styleClass="titulo-secao"/></VBox>
-                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="1" GridPane.rowIndex="0"><Label text="Preço vigente por litro" styleClass="rotulo-formulario"/><Label fx:id="labelPreco" text="—" styleClass="titulo-secao"/></VBox>
-                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="0" GridPane.rowIndex="1"><Label text="Receita" styleClass="rotulo-formulario"/><Label fx:id="labelReceita" text="—" styleClass="titulo-secao"/></VBox>
-                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="1" GridPane.rowIndex="1"><Label text="Custos diretos" styleClass="rotulo-formulario"/><Label fx:id="labelCustosDiretos" text="—" styleClass="titulo-secao"/></VBox>
-                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="0" GridPane.rowIndex="2"><Label text="Custos rateados" styleClass="rotulo-formulario"/><Label fx:id="labelCustosRateados" text="—" styleClass="titulo-secao"/></VBox>
-                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="1" GridPane.rowIndex="2"><Label text="Custos totais" styleClass="rotulo-formulario"/><Label fx:id="labelCustosTotais" text="—" styleClass="titulo-secao"/></VBox>
-                        <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
-                    </GridPane>
-                    <HBox spacing="12" alignment="CENTER_LEFT"><Label text="Margem líquida" styleClass="titulo-secao"/><Label fx:id="labelMargem" text="—" styleClass="titulo-secao"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelResultado" text="Selecione os filtros e gere a DRE."/></HBox>
-                </VBox>
-                <Label fx:id="mensagem" wrapText="true" style="-fx-text-fill: #b42318;"/>
+                <HBox spacing="14" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="cartaoMargem" spacing="20" prefWidth="265" minWidth="245" maxWidth="280" styleClass="dre-card-margem">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="🐄" styleClass="dre-animal-icone"/>
+                            <VBox spacing="2"><Label fx:id="labelAnimal" text="Selecione uma vaca" styleClass="dre-animal-nome"/><Label fx:id="labelBrinco" text="Animal" styleClass="dre-animal-subtitulo"/></VBox>
+                        </HBox>
+                        <Label fx:id="labelStatus" text="Consulte o período" styleClass="dre-status-lucro"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <VBox spacing="7">
+                            <Label text="MARGEM LÍQUIDA" styleClass="dre-card-eyebrow"/>
+                            <Label fx:id="labelMargemCard" text="R$ 0,00" styleClass="dre-margem-valor"/>
+                            <Label fx:id="labelMargemPercentual" text="0,0% da receita do mês" styleClass="dre-margem-percentual"/>
+                            <Label fx:id="labelPeriodoCard" text="Período —" styleClass="dre-periodo"/>
+                        </VBox>
+                        <VBox spacing="6">
+                            <HBox><Label text="Receita" styleClass="dre-barra-legenda"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelReceitaBarra" text="R$ 0,00" styleClass="dre-barra-valor"/></HBox>
+                            <ProgressBar fx:id="barraReceita" progress="0" styleClass="dre-barra-receita" maxWidth="Infinity"/>
+                            <HBox><Label text="Custos" styleClass="dre-barra-legenda"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelCustosBarra" text="R$ 0,00" styleClass="dre-barra-valor"/></HBox>
+                            <ProgressBar fx:id="barraCustos" progress="0" styleClass="dre-barra-custos" maxWidth="Infinity"/>
+                        </VBox>
+                    </VBox>
+                    <VBox spacing="14" HBox.hgrow="ALWAYS">
+                        <VBox spacing="0" styleClass="dre-card-demonstrativo">
+                            <HBox alignment="CENTER_LEFT"><Label text="Demonstrativo do resultado" styleClass="dre-card-titulo"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelMesResumo" text="—" styleClass="dre-card-periodo"/></HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="dre-linha-resultado">
+                                <Label text="▣" styleClass="dre-icone-receita"/><VBox spacing="2" HBox.hgrow="ALWAYS"><Label text="Receita do leite" styleClass="dre-linha-titulo"/><Label fx:id="labelReceitaInfo" text="Produção × preço por litro" styleClass="dre-linha-subtitulo"/></VBox><Label fx:id="labelReceita" text="R$ 0,00" styleClass="dre-linha-valor"/>
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="dre-linha-resultado">
+                                <Label text="◇" styleClass="dre-icone-direto"/><VBox spacing="2" HBox.hgrow="ALWAYS"><Label text="(−) Custos diretos" styleClass="dre-linha-titulo"/><Label fx:id="labelCustoDiretoInfo" text="Custos vinculados à vaca" styleClass="dre-linha-subtitulo"/></VBox><Label fx:id="labelCustoDireto" text="R$ 0,00" styleClass="dre-linha-valor"/>
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="dre-linha-resultado">
+                                <Label text="♧" styleClass="dre-icone-rateio"/><VBox spacing="2" HBox.hgrow="ALWAYS"><Label text="(−) Custos rateados" styleClass="dre-linha-titulo"/><Label fx:id="labelCustoRateadoInfo" text="Despesas gerais divididas pelo rebanho" styleClass="dre-linha-subtitulo"/></VBox><Label fx:id="labelQuantidadeRateios" text="0 despesas  ›" styleClass="dre-badge-rateio"/><Label fx:id="labelCustoRateado" text="R$ 0,00" styleClass="dre-linha-valor"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" styleClass="dre-linha-margem"><Label text="(=) Margem líquida" styleClass="dre-linha-margem-titulo"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelMargemDemonstrativo" text="+ R$ 0,00" styleClass="dre-linha-margem-valor"/></HBox>
+                        </VBox>
+                        <HBox spacing="14" VBox.vgrow="ALWAYS">
+                            <VBox spacing="8" styleClass="dre-card-secundario" HBox.hgrow="ALWAYS">
+                                <Label text="De onde vêm os custos" styleClass="dre-card-titulo"/><Label fx:id="labelTituloComposicao" text="Total de R$ 0,00" styleClass="dre-card-periodo"/>
+                                <HBox alignment="CENTER" spacing="8" VBox.vgrow="ALWAYS">
+                                    <StackPane prefWidth="126" prefHeight="126">
+                                        <PieChart fx:id="graficoCustos" prefWidth="126" prefHeight="126" minWidth="126" maxWidth="126" minHeight="126" maxHeight="126" styleClass="dre-grafico-custos"/>
+                                        <Circle radius="31" styleClass="dre-grafico-buraco"/>
+                                        <Label fx:id="labelPercentualDiretos" text="0%&#10;diretos" styleClass="dre-grafico-centro"/>
+                                    </StackPane>
+                                    <VBox spacing="12" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                                        <HBox spacing="6" alignment="CENTER_LEFT"><Circle radius="4" styleClass="dre-legenda-diretos"/><Label text="Diretos" styleClass="dre-legenda-nome"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelLegendaDiretos" text="R$ 0,00" styleClass="dre-legenda-valor"/></HBox>
+                                        <HBox spacing="6" alignment="CENTER_LEFT"><Circle radius="4" styleClass="dre-legenda-rateio"/><Label text="Rateio" styleClass="dre-legenda-nome"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelLegendaRateio" text="R$ 0,00" styleClass="dre-legenda-valor"/></HBox>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                            <VBox spacing="8" styleClass="dre-card-secundario" HBox.hgrow="ALWAYS">
+                                <Label text="Ponto de equilíbrio" styleClass="dre-card-titulo"/><Label text="Produção mínima para se pagar" styleClass="dre-card-periodo"/>
+                                <Region VBox.vgrow="ALWAYS"/>
+                                <Label fx:id="labelPontoEquilibrio" text="0,0 L" styleClass="dre-equilibrio-valor"/>
+                                <Label fx:id="labelComparacaoEquilibrio" text="Produza leite para cobrir os custos do período." styleClass="dre-equilibrio-descricao" wrapText="true"/>
+                                <VBox spacing="4">
+                                    <HBox alignment="BOTTOM_CENTER"><Region HBox.hgrow="ALWAYS"/><Label text="Equilíbrio" styleClass="dre-equilibrio-marca"/><Region HBox.hgrow="ALWAYS"/></HBox>
+                                    <ProgressBar fx:id="barraEquilibrio" progress="0" styleClass="dre-barra-equilibrio" maxWidth="Infinity"/>
+                                    <HBox><Label fx:id="labelInicioBarra" text="0 L" styleClass="dre-barra-legenda-clara"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelFimBarra" text="0 L produzidos" styleClass="dre-barra-legenda-clara"/></HBox>
+                                </VBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </HBox>
+                <Label fx:id="mensagem" wrapText="true" styleClass="mensagem-erro"/>
             </VBox></content>
         </ScrollPane>
     </center>

@@ -2,6 +2,8 @@ package org.example.service;
 
 import org.example.model.Animal;
 import org.example.model.DREIndividual;
+import org.example.model.DREItemCusto;
+import org.example.model.ApropriacaoCusto;
 import org.example.repository.AnimalRepository;
 import org.example.repository.ColetaTanqueRepository;
 import org.example.repository.ConfiguracaoRepository;
@@ -39,12 +41,25 @@ public class DREService {
         BigDecimal litros = coletaRepository.somarLitrosPorAnimal(animalId, inicio, fim);
         BigDecimal preco = configuracaoRepository.buscarPrecoPorLitro().setScale(2, RoundingMode.HALF_UP);
         BigDecimal receita = litros.multiply(preco).setScale(2, RoundingMode.HALF_UP);
-        BigDecimal custosDiretos = despesaRepository.somarCustosApropriados(animalId, inicio, fim, false);
-        BigDecimal custosRateados = despesaRepository.somarCustosApropriados(animalId, inicio, fim, true);
+        List<ApropriacaoCusto> itensDiretos = despesaRepository.listarCustosApropriados(animalId, inicio, fim, false);
+        List<ApropriacaoCusto> itensRateados = despesaRepository.listarCustosApropriados(animalId, inicio, fim, true);
+        BigDecimal custosDiretos = somar(itensDiretos);
+        BigDecimal custosRateados = somar(itensRateados);
         BigDecimal custosTotais = custosDiretos.add(custosRateados).setScale(2, RoundingMode.HALF_UP);
         BigDecimal margem = receita.subtract(custosTotais).setScale(2, RoundingMode.HALF_UP);
 
         return new DREIndividual(animal, periodo, litros, preco, receita, custosDiretos,
-                custosRateados, custosTotais, margem);
+                custosRateados, custosTotais, margem, mapear(itensDiretos), mapear(itensRateados));
+    }
+
+    private BigDecimal somar(List<ApropriacaoCusto> itens) {
+        return itens.stream().map(ApropriacaoCusto::getValor).reduce(BigDecimal.ZERO, BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private List<DREItemCusto> mapear(List<ApropriacaoCusto> itens) {
+        return itens.stream().map(item -> new DREItemCusto(
+                item.getDespesa().getDescricao() == null ? item.getDespesa().getCategoria() : item.getDespesa().getDescricao(),
+                item.getDespesa().getDataLancamento(), item.getValor())).toList();
     }
 }

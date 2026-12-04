@@ -80,4 +80,19 @@ public class DespesaRepository {
             return soma == null ? BigDecimal.ZERO.setScale(2) : soma;
         }
     }
+
+    public List<ApropriacaoCusto> listarCustosApropriados(Long animalId, LocalDate inicio, LocalDate fim, boolean rateioGeral) {
+        try (EntityManager em = JpaConfig.getEntityManager()) {
+            return em.createQuery(
+                    "SELECT ac FROM ApropriacaoCusto ac JOIN FETCH ac.despesa d " +
+                            "WHERE ac.animal.id = :animalId AND d.dataLancamento BETWEEN :inicio AND :fim " +
+                            "AND d.rateioGeral = :rateioGeral ORDER BY d.dataLancamento DESC, d.id DESC",
+                    ApropriacaoCusto.class
+            ).setParameter("animalId", animalId)
+             .setParameter("inicio", inicio)
+             .setParameter("fim", fim)
+             .setParameter("rateioGeral", rateioGeral)
+             .getResultList();
+        }
+    }
 }
