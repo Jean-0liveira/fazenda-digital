@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import org.example.config.JpaConfig;
 import org.example.model.*;
 import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.util.List;
 
 public class DespesaRepository {
@@ -53,6 +54,22 @@ public class DespesaRepository {
             if (inicio != null) query.setParameter("inicio", inicio);
             if (fim != null) query.setParameter("fim", fim);
             return query.getResultList();
+        }
+    }
+
+    public BigDecimal somarCustosApropriados(Long animalId, LocalDate inicio, LocalDate fim, boolean rateioGeral) {
+        try (EntityManager em = JpaConfig.getEntityManager()) {
+            BigDecimal soma = em.createQuery(
+                    "SELECT SUM(ac.valor) FROM ApropriacaoCusto ac JOIN ac.despesa d " +
+                            "WHERE ac.animal.id = :animalId AND d.dataLancamento BETWEEN :inicio AND :fim " +
+                            "AND d.rateioGeral = :rateioGeral",
+                    BigDecimal.class
+            ).setParameter("animalId", animalId)
+             .setParameter("inicio", inicio)
+             .setParameter("fim", fim)
+             .setParameter("rateioGeral", rateioGeral)
+             .getSingleResult();
+            return soma == null ? BigDecimal.ZERO.setScale(2) : soma;
         }
     }
 }

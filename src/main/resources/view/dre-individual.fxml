@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.DREController" stylesheets="@/css/style.css">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
+            <content><VBox spacing="20" styleClass="area-pagina">
+                <padding><Insets top="35" right="35" bottom="35" left="35"/></padding>
+                <VBox spacing="5"><Label text="DRE individual" styleClass="titulo-pagina"/><Label text="Confira a receita, os custos apropriados e a margem mensal de cada vaca." styleClass="subtitulo-pagina"/></VBox>
+                <HBox spacing="15" alignment="BOTTOM_LEFT" styleClass="painel-principal">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Vaca" styleClass="rotulo-formulario"/><ComboBox fx:id="campoAnimal" promptText="Selecione uma vaca" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Mês" styleClass="rotulo-formulario"/><ComboBox fx:id="campoMes" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Ano" styleClass="rotulo-formulario"/><ComboBox fx:id="campoAno" maxWidth="Infinity"/></VBox>
+                    <Button text="Gerar DRE" onAction="#gerarDre" styleClass="botao-principal"/>
+                </HBox>
+                <VBox spacing="18" styleClass="painel-principal">
+                    <HBox spacing="10"><Label text="Animal:" styleClass="rotulo-formulario"/><Label fx:id="labelAnimal" text="—"/><Region HBox.hgrow="ALWAYS"/><Label text="Período:" styleClass="rotulo-formulario"/><Label fx:id="labelPeriodo" text="—"/></HBox>
+                    <GridPane hgap="16" vgap="16">
+                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="0" GridPane.rowIndex="0"><Label text="Produção mensal" styleClass="rotulo-formulario"/><Label fx:id="labelLitros" text="—" styleClass="titulo-secao"/></VBox>
+                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="1" GridPane.rowIndex="0"><Label text="Preço vigente por litro" styleClass="rotulo-formulario"/><Label fx:id="labelPreco" text="—" styleClass="titulo-secao"/></VBox>
+                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="0" GridPane.rowIndex="1"><Label text="Receita" styleClass="rotulo-formulario"/><Label fx:id="labelReceita" text="—" styleClass="titulo-secao"/></VBox>
+                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="1" GridPane.rowIndex="1"><Label text="Custos diretos" styleClass="rotulo-formulario"/><Label fx:id="labelCustosDiretos" text="—" styleClass="titulo-secao"/></VBox>
+                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="0" GridPane.rowIndex="2"><Label text="Custos rateados" styleClass="rotulo-formulario"/><Label fx:id="labelCustosRateados" text="—" styleClass="titulo-secao"/></VBox>
+                        <VBox spacing="6" styleClass="cartao-resumo" GridPane.columnIndex="1" GridPane.rowIndex="2"><Label text="Custos totais" styleClass="rotulo-formulario"/><Label fx:id="labelCustosTotais" text="—" styleClass="titulo-secao"/></VBox>
+                        <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                    </GridPane>
+                    <HBox spacing="12" alignment="CENTER_LEFT"><Label text="Margem líquida" styleClass="titulo-secao"/><Label fx:id="labelMargem" text="—" styleClass="titulo-secao"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="labelResultado" text="Selecione os filtros e gere a DRE."/></HBox>
+                </VBox>
+                <Label fx:id="mensagem" wrapText="true" style="-fx-text-fill: #b42318;"/>
+            </VBox></content>
+        </ScrollPane>
+    </center>
+</BorderPane>

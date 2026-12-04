@@ -97,6 +97,20 @@ public class ColetaTanqueRepository {
         }
     }
 
+    public BigDecimal somarLitrosPorAnimal(Long animalId, LocalDate inicio, LocalDate fim) {
+        try (EntityManager em = JpaConfig.getEntityManager()) {
+            BigDecimal soma = em.createQuery(
+                    "SELECT SUM(c.litrosDia) FROM ColetaTanque c WHERE c.animal.id = :animalId " +
+                            "AND c.dataColeta BETWEEN :inicio AND :fim",
+                    BigDecimal.class
+            ).setParameter("animalId", animalId)
+             .setParameter("inicio", inicio)
+             .setParameter("fim", fim)
+             .getSingleResult();
+            return soma == null ? BigDecimal.ZERO.setScale(2) : soma;
+        }
+    }
+
     public BigDecimal buscarPrecoLitro() {
         try (EntityManager em = JpaConfig.getEntityManager()) {
             Configuracao configuracao = em.find(Configuracao.class, CHAVE_PRECO);

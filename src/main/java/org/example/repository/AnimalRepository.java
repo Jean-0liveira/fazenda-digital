@@ -203,4 +203,17 @@ public class AnimalRepository {
             em.close();
         }
     }
+
+    public List<Animal> listarVacasAtivas() {
+        try (EntityManager em = JpaConfig.getEntityManager()) {
+            return em.createQuery(
+                    "SELECT a FROM Animal a WHERE a.status = :status AND a.sexo = :sexo " +
+                            "AND a.categoria = :categoria ORDER BY a.nome",
+                    Animal.class
+            ).setParameter("status", StatusAnimal.ATIVO)
+             .setParameter("sexo", Sexo.FEMEA)
+             .setParameter("categoria", Categoria.ADULTO)
+             .getResultList();
+        }
+    }
 }

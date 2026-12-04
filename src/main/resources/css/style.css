@@ -246,6 +246,7 @@
 .texto-secundario { -fx-text-fill: #748178; -fx-font-size: 12px; }
 .alerta-sucesso { -fx-background-color: #E8F5EC; -fx-text-fill: #24633C; -fx-background-radius: 8px; -fx-padding: 10px; }
 .alerta-aviso { -fx-background-color: #FFF6E5; -fx-text-fill: #8A5B13; -fx-background-radius: 8px; -fx-padding: 10px; }
+.alerta-prejuizo { -fx-background-color: #FDECEC; -fx-text-fill: #B42318; -fx-background-radius: 8px; -fx-padding: 10px; -fx-font-weight: bold; }
 
 .check-box { -fx-text-fill: #46594D; }
 .check-box .box { -fx-background-color: white; -fx-border-color: #BAC9BE; -fx-border-radius: 4px; }
