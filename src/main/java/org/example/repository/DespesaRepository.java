@@ -41,18 +41,26 @@ public class DespesaRepository {
         } finally { em.close(); }
     }
 
-    public List<Despesa> listarHistorico(String categoria, LocalDate inicio, LocalDate fim) {
+    public List<Despesa> listarHistorico(String categoria, LocalDate inicio, LocalDate fim, String atribuicao, String busca) {
         try (EntityManager em = JpaConfig.getEntityManager()) {
             String jpql = "SELECT d FROM Despesa d LEFT JOIN FETCH d.animal WHERE 1 = 1";
             if (categoria != null && !categoria.isBlank()) jpql += " AND d.categoria = :categoria";
             if (inicio != null) jpql += " AND d.dataLancamento >= :inicio";
             if (fim != null) jpql += " AND d.dataLancamento <= :fim";
+            if ("Animal específico".equals(atribuicao)) jpql += " AND d.rateioGeral = false";
+            if ("Rebanho".equals(atribuicao)) jpql += " AND d.rateioGeral = true";
+            if (busca != null && !busca.isBlank()) {
+                jpql += " AND (LOWER(COALESCE(d.descricao, '')) LIKE :busca " +
+                        "OR LOWER(COALESCE(d.animal.nome, '')) LIKE :busca " +
+                        "OR LOWER(COALESCE(d.animal.brinco, '')) LIKE :busca)";
+            }
             jpql += " ORDER BY d.dataLancamento DESC, d.id DESC";
 
             var query = em.createQuery(jpql, Despesa.class);
             if (categoria != null && !categoria.isBlank()) query.setParameter("categoria", categoria);
             if (inicio != null) query.setParameter("inicio", inicio);
             if (fim != null) query.setParameter("fim", fim);
+            if (busca != null && !busca.isBlank()) query.setParameter("busca", "%" + busca.trim().toLowerCase() + "%");
             return query.getResultList();
         }
     }

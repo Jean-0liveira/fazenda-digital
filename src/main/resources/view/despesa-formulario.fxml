@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox fx:id="modal" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.DespesaFormularioController" prefWidth="436" spacing="18" styleClass="modal-figma">
+    <padding><Insets top="24" right="30" bottom="24" left="30"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="$" styleClass="modal-despesa-icone"/>
+        <Label text="Lançar despesa" styleClass="modal-despesa-titulo" HBox.hgrow="ALWAYS"/>
+        <Button text="×" onAction="#fechar" styleClass="modal-close"/>
+    </HBox>
+    <VBox spacing="7"><Label text="Descrição *" styleClass="rotulo-formulario"/><TextField fx:id="campoDescricao" promptText="Ex. Compra de ração"/></VBox>
+    <HBox spacing="16">
+        <VBox spacing="7" HBox.hgrow="ALWAYS"><Label text="Data *" styleClass="rotulo-formulario"/><DatePicker fx:id="campoData" promptText="Selecione" maxWidth="Infinity"/></VBox>
+        <VBox spacing="7" HBox.hgrow="ALWAYS"><Label text="Valor (R$) *" styleClass="rotulo-formulario"/><TextField fx:id="campoValor" promptText="R$ 0,00"/></VBox>
+    </HBox>
+    <VBox spacing="7"><Label text="Categoria *" styleClass="rotulo-formulario"/><ComboBox fx:id="campoCategoria" promptText="Selecione uma categoria" maxWidth="Infinity"/></VBox>
+    <VBox spacing="12">
+        <Label text="Atribuição da despesa *" styleClass="rotulo-formulario"/>
+        <HBox spacing="24"><RadioButton fx:id="opcaoAnimal" text="Animal específico" onAction="#atualizarAtribuicao"/><RadioButton fx:id="opcaoRebanho" text="Rebanho" onAction="#atualizarAtribuicao"/></HBox>
+        <VBox fx:id="grupoAnimal" spacing="7"><Label text="Animal *" styleClass="rotulo-formulario"/><ComboBox fx:id="campoAnimal" promptText="Selecione um animal" maxWidth="Infinity"/></VBox>
+    </VBox>
+    <Label fx:id="mensagem" wrapText="true" styleClass="mensagem-erro"/>
+    <Label text="*Campos de preenchimento obrigatório" styleClass="aviso-obrigatorio"/>
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Button text="Cancelar" onAction="#fechar" styleClass="botao-cancelar"/>
+        <Button fx:id="botaoSalvar" text="Lançar despesa" onAction="#salvar" styleClass="botao-principal"/>
+    </HBox>
+</VBox>

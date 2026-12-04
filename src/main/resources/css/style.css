@@ -316,6 +316,53 @@
     -fx-border-radius: 18px;
     -fx-effect: dropshadow(gaussian, rgba(16, 37, 24, 0.24), 28, 0.12, 0, 10);
 }
+.modal-figma {
+    -fx-background-color: #F9FCF8;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #E8EEE8;
+}
+.modal-despesa-icone {
+    -fx-text-fill: #087A4C;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-min-width: 28px;
+    -fx-alignment: CENTER;
+}
+.modal-despesa-titulo { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111111; }
+.modal-figma .text-field, .modal-figma .combo-box, .modal-figma .date-picker {
+    -fx-border-color: #BFC5C0;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 9px 12px;
+    -fx-background-color: #FFFFFF;
+}
+.modal-figma .radio-button { -fx-text-fill: #111111; -fx-font-size: 12px; }
+.modal-figma .radio-button .radio { -fx-border-color: #008653; -fx-border-radius: 12px; -fx-background-color: white; }
+.modal-figma .radio-button:selected .radio .dot { -fx-background-color: #008653; }
+.modal-figma .botao-principal { -fx-background-color: #006B40; -fx-background-radius: 8px; }
+.botao-cancelar {
+    -fx-background-color: #E9E9E9; -fx-text-fill: #111111; -fx-font-weight: bold;
+    -fx-background-radius: 8px; -fx-padding: 10px 20px;
+}
+.botao-filtro-limpar {
+    -fx-background-color: #FFFFFF; -fx-text-fill: #087A4C; -fx-border-color: #087A4C;
+    -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 9px 15px;
+}
+.mensagem-erro { -fx-text-fill: #B42318; -fx-font-size: 12px; }
+.categoria-pill { -fx-background-radius: 14px; -fx-padding: 4px 12px; -fx-font-size: 11px; }
+.categoria-racao { -fx-background-color: #D3FBE6; -fx-text-fill: #00764B; }
+.categoria-medicamento { -fx-background-color: #FFEDD5; -fx-text-fill: #A34400; }
+.categoria-mao-obra { -fx-background-color: #DCEBFF; -fx-text-fill: #2456A6; }
+.menu-acoes-despesa { -fx-background-color: transparent; -fx-font-size: 20px; -fx-padding: 0 8px; -fx-text-fill: #1D3426; }
+.menu-acoes-despesa:hover { -fx-background-color: #EEF4EF; }
+.sucesso-check {
+    -fx-background-color: #DDF4E8; -fx-background-radius: 50%; -fx-min-width: 64px; -fx-min-height: 64px;
+    -fx-max-width: 64px; -fx-max-height: 64px; -fx-alignment: CENTER; -fx-text-fill: #00764B;
+    -fx-font-size: 34px; -fx-font-weight: bold;
+}
+.sucesso-titulo { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111111; -fx-text-alignment: CENTER; }
+.sucesso-detalhe { -fx-font-size: 13px; -fx-text-fill: #111111; -fx-text-alignment: CENTER; }
 .modal-scroll,
 .modal-scroll > .viewport {
     -fx-background-color: transparent;

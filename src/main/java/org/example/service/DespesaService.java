@@ -12,15 +12,16 @@ public class DespesaService {
     private final DespesaRepository repository = new DespesaRepository();
     public List<Animal> listarAnimaisAtivos() { return repository.listarAnimaisAtivos(); }
     public List<Animal> listarVacasAtivas() { return repository.listarVacasAtivas(); }
-    public List<Despesa> listarHistorico(String categoria, LocalDate inicio, LocalDate fim) {
+    public List<Despesa> listarHistorico(String categoria, LocalDate inicio, LocalDate fim, String atribuicao, String busca) {
         if (inicio != null && fim != null && inicio.isAfter(fim)) {
             throw new IllegalArgumentException("A data inicial deve ser anterior ou igual à data final.");
         }
-        return repository.listarHistorico(categoria, inicio, fim);
+        return repository.listarHistorico(categoria, inicio, fim, atribuicao, busca);
     }
 
     public void registrar(Despesa despesa, boolean rateioGeral) {
         if (despesa == null || despesa.getDataLancamento() == null) throw new IllegalArgumentException("Informe a data da despesa.");
+        if (despesa.getDescricao() == null || despesa.getDescricao().isBlank()) throw new IllegalArgumentException("Informe a descrição da despesa.");
         if (despesa.getCategoria() == null || despesa.getCategoria().isBlank()) throw new IllegalArgumentException("Selecione a categoria da despesa.");
         if (despesa.getValor() == null || despesa.getValor().compareTo(BigDecimal.ZERO) <= 0) throw new IllegalArgumentException("Informe um valor maior que zero.");
         despesa.setValor(despesa.getValor().setScale(2, RoundingMode.HALF_UP));
