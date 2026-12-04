@@ -15,6 +15,7 @@ import org.example.service.DespesaService;
 import org.example.ui.JanelaPopup;
 
 import java.io.IOException;
+import java.net.URL;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
@@ -144,7 +145,9 @@ public class DespesaController {
 
     @FXML private void novaDespesa() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/despesa-formulario.fxml"));
+            URL recurso = getClass().getResource("/view/despesa-formulario.fxml");
+            if (recurso == null) throw new IOException("O arquivo do formulário não está disponível no classpath.");
+            FXMLLoader loader = new FXMLLoader(recurso);
             Parent formulario = loader.load();
             DespesaFormularioController controller = loader.getController();
             JanelaPopup.showModalAndWait(botaoNovaDespesa, formulario);
@@ -153,8 +156,10 @@ public class DespesaController {
                 mostrarSucesso(controller.getDescricaoSalva(), controller.getValorSalvo());
             }
         } catch (IOException e) {
-            JanelaPopup.showMessageAndWait(botaoNovaDespesa, "Erro", "Não foi possível abrir o formulário de despesas.");
             e.printStackTrace();
+            Throwable causa = e.getCause() == null ? e : e.getCause();
+            String detalhe = causa.getMessage() == null ? causa.getClass().getSimpleName() : causa.getMessage();
+            JanelaPopup.showMessageAndWait(botaoNovaDespesa, "Erro", "Não foi possível abrir o formulário de despesas. " + detalhe);
         }
     }
 

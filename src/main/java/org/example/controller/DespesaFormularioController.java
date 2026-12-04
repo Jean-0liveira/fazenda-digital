@@ -38,7 +38,13 @@ public class DespesaFormularioController {
         opcaoRebanho.setToggleGroup(atribuicao);
         opcaoAnimal.setSelected(true);
         campoData.setValue(LocalDate.now());
-        campoAnimal.setItems(FXCollections.observableArrayList(service.listarAnimaisAtivos()));
+        try {
+            campoAnimal.setItems(FXCollections.observableArrayList(service.listarAnimaisAtivos()));
+        } catch (RuntimeException e) {
+            campoAnimal.setItems(FXCollections.observableArrayList());
+            mensagem.setText("Não foi possível carregar os animais. Você ainda pode lançar uma despesa para o rebanho.");
+            e.printStackTrace();
+        }
         campoAnimal.setConverter(new StringConverter<>() {
             @Override public String toString(Animal animal) {
                 return animal == null ? "" : animal.getNome() + (animal.getBrinco() == null ? "" : " - " + animal.getBrinco());
