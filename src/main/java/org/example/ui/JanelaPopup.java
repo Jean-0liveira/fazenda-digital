@@ -19,7 +19,6 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
-/** Opens compact, owned dialog windows for forms and confirmations. */
 public final class JanelaPopup {
     private JanelaPopup() { }
 
