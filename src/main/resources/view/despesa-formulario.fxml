@@ -5,7 +5,7 @@
 <VBox fx:id="modal" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.DespesaFormularioController" prefWidth="436" spacing="18" styleClass="modal-figma">
     <padding><Insets top="24" right="30" bottom="24" left="30"/></padding>
     <HBox alignment="CENTER_LEFT" spacing="12">
-        <Label text="$" styleClass="modal-despesa-icone"/>
+        <Label text="＄" styleClass="modal-despesa-icone"/>
         <Label text="Lançar despesa" styleClass="modal-despesa-titulo" HBox.hgrow="ALWAYS"/>
         <Button text="×" onAction="#fechar" styleClass="modal-close"/>
     </HBox>
