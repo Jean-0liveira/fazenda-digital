@@ -14,7 +14,7 @@
             prefHeight="750">
 
     <left>
-        <VBox prefWidth="220"
+        <VBox prefWidth="248"
               spacing="12"
               styleClass="menu-lateral">
 
@@ -27,6 +27,8 @@
                    styleClass="logo-titulo"/>
             <Label text="Gestão simples para o seu rebanho" styleClass="logo-subtitulo"/>
             </VBox>
+
+            <Label text="PRINCIPAL" styleClass="menu-secao"/>
 
             <Button text="⌂   Início"
                     onAction="#abrirInicio"
@@ -44,39 +46,42 @@
                     maxWidth="Infinity"/>
 
             <Button text="▤   Leite"
-                    onAction="#abrirLeite"
+                    onAction="#alternarMenuLeite"
                     fx:id="botaoLeite" styleClass="botao-menu"
                     maxWidth="Infinity"/>
+
+            <VBox fx:id="submenuLeite" spacing="2" styleClass="submenu-leite">
+                <Button text="Coleta diária" onAction="#abrirTanque" fx:id="botaoTanque"
+                        styleClass="botao-submenu" maxWidth="Infinity"/>
+                <Button text="Venda semanal" onAction="#abrirVendas" fx:id="botaoVendas"
+                        styleClass="botao-submenu" maxWidth="Infinity"/>
+                <Button text="Medição individual mensal" onAction="#abrirLeite"
+                        fx:id="botaoMedicaoMensal" styleClass="botao-submenu" maxWidth="Infinity"/>
+                <Button text="Ranking de produtividade" onAction="#abrirRanking"
+                        fx:id="botaoRanking" styleClass="botao-submenu" maxWidth="Infinity"/>
+            </VBox>
 
             <Button text="♀   Lactação"
                     onAction="#abrirLactacao"
                     fx:id="botaoLactacao" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
-            <Button text="▣   Coleta diária"
-                    onAction="#abrirTanque"
-                    fx:id="botaoTanque" styleClass="botao-menu"
-                    maxWidth="Infinity"/>
-
-            <Button text="＄   Vendas"
-                    onAction="#abrirVendas"
-                    fx:id="botaoVendas" styleClass="botao-menu"
-                    maxWidth="Infinity"/>
-
-            <Button text="▤   Custos e despesas"
-                    onAction="#abrirDespesas"
-                    fx:id="botaoDespesas" styleClass="botao-menu"
-                    maxWidth="Infinity"/>
-
-            <Button text="▥   DRE individual"
-                    onAction="#abrirDre"
-                    fx:id="botaoDre" styleClass="botao-menu"
-                    maxWidth="Infinity"/>
+            <Button text="＄   Financeiro   ⌄" onAction="#alternarMenuFinanceiro"
+                    fx:id="botaoFinanceiro" styleClass="botao-menu" maxWidth="Infinity"/>
+            <VBox fx:id="submenuFinanceiro" spacing="2" styleClass="submenu-leite"
+                  visible="false" managed="false">
+                <Button text="Custos e despesas" onAction="#abrirDespesas" fx:id="botaoDespesas"
+                        styleClass="botao-submenu" maxWidth="Infinity"/>
+                <Button text="DRE individual" onAction="#abrirDre" fx:id="botaoDre"
+                        styleClass="botao-submenu" maxWidth="Infinity"/>
+            </VBox>
 
             <Button text="▥   Relatórios"
                     onAction="#abrirRelatorios"
                     fx:id="botaoRelatorios" styleClass="botao-menu"
                     maxWidth="Infinity"/>
+
+            <Label text="SISTEMA" styleClass="menu-secao"/>
 
             <Button text="⚙   Configurações"
                     onAction="#abrirConfiguracoes"
@@ -90,7 +95,7 @@
         <BorderPane>
             <top>
                 <HBox alignment="CENTER_LEFT" spacing="10" styleClass="barra-superior">
-                    <padding><Insets top="13" right="28" bottom="13" left="30"/></padding>
+                    <padding><Insets top="18" right="28" bottom="18" left="30"/></padding>
                     <Label text="Fazenda Digital" styleClass="texto-breadcrumb"/>
                     <Label text="/" styleClass="texto-breadcrumb"/>
                     <Label fx:id="labelSecaoAtual" text="Rebanho" styleClass="texto-contexto"/>

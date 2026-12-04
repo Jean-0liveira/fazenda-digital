@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import org.example.ui.JanelaPopup;
 
 import java.io.IOException;
@@ -24,12 +25,17 @@ public class PrincipalController {
     @FXML private Button botaoRebanho;
     @FXML private Button botaoReproducao;
     @FXML private Button botaoLeite;
+    @FXML private Button botaoRanking;
+    @FXML private Button botaoMedicaoMensal;
     @FXML private Button botaoLactacao;
+    @FXML private Button botaoFinanceiro;
     @FXML private Button botaoTanque;
     @FXML private Button botaoVendas;
     @FXML private Button botaoDespesas;
     @FXML private Button botaoRelatorios;
     @FXML private Button botaoDre;
+    @FXML private VBox submenuLeite;
+    @FXML private VBox submenuFinanceiro;
 
     @FXML
     public void initialize() {
@@ -40,13 +46,23 @@ public class PrincipalController {
 
     private void carregarTela(String arquivo, String titulo, Button botaoSelecionado) {
         try {
+            submenuLeite.setVisible(arquivo.equals("leite.fxml")
+                    || arquivo.equals("ranking-produtividade.fxml")
+                    || arquivo.equals("coleta-tanque.fxml")
+                    || arquivo.equals("vendas-leite.fxml"));
+            submenuLeite.setManaged(submenuLeite.isVisible());
+            submenuFinanceiro.setVisible(arquivo.equals("despesas.fxml") || arquivo.equals("dre-individual.fxml"));
+            submenuFinanceiro.setManaged(submenuFinanceiro.isVisible());
+            botaoLeite.setText("▤   Leite   " + (submenuLeite.isVisible() ? "⌃" : "⌄"));
+            botaoFinanceiro.setText("＄   Financeiro   " + (submenuFinanceiro.isVisible() ? "⌃" : "⌄"));
             Parent tela = FXMLLoader.load(
                     getClass().getResource("/view/" + arquivo)
             );
             areaConteudo.setCenter(tela);
             labelSecaoAtual.setText(titulo);
             for (Button botao : new Button[]{botaoInicio, botaoRebanho, botaoReproducao,
-                    botaoLeite, botaoLactacao, botaoTanque, botaoVendas, botaoDespesas, botaoDre, botaoRelatorios}) {
+                    botaoLeite, botaoRanking, botaoMedicaoMensal, botaoLactacao, botaoTanque, botaoVendas,
+                    botaoFinanceiro, botaoDespesas, botaoDre, botaoRelatorios}) {
                 if (botao != null) botao.getStyleClass().remove("menu-ativo");
             }
             if (botaoSelecionado != null && !botaoSelecionado.getStyleClass().contains("menu-ativo")) {
@@ -74,7 +90,28 @@ public class PrincipalController {
 
     @FXML
     private void abrirLeite() {
-        carregarTela("leite.fxml", "Leite", botaoLeite);
+        carregarTela("leite.fxml", "Leite", botaoMedicaoMensal);
+    }
+
+    @FXML
+    private void alternarMenuLeite() {
+        boolean visivel = !submenuLeite.isVisible();
+        submenuLeite.setVisible(visivel);
+        submenuLeite.setManaged(visivel);
+        botaoLeite.setText("▤   Leite   " + (visivel ? "⌃" : "⌄"));
+    }
+
+    @FXML
+    private void alternarMenuFinanceiro() {
+        boolean visivel = !submenuFinanceiro.isVisible();
+        submenuFinanceiro.setVisible(visivel);
+        submenuFinanceiro.setManaged(visivel);
+        botaoFinanceiro.setText("＄   Financeiro   " + (visivel ? "⌃" : "⌄"));
+    }
+
+    @FXML
+    private void abrirRanking() {
+        carregarTela("ranking-produtividade.fxml", "Ranking de produtividade", botaoRanking);
     }
 
     @FXML
