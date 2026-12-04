@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.RankingLeiteController"
+            stylesheets="@/css/style.css">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
+            <content>
+                <VBox spacing="20" styleClass="area-pagina">
+                    <padding><Insets top="46" right="35" bottom="30" left="35"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="20">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Ranking de produtividade" styleClass="titulo-pagina"/>
+                            <Label text="Compare o desempenho das vacas no período selecionado."
+                                   styleClass="subtitulo-pagina"/>
+                        </VBox>
+                        <HBox alignment="CENTER" spacing="0" styleClass="ranking-filtros">
+                            <VBox spacing="3" styleClass="ranking-filtro">
+                                <Label text="VACA" styleClass="ranking-filtro-label"/>
+                                <ComboBox fx:id="campoVaca" prefWidth="142" onAction="#selecionarVaca"/>
+                            </VBox>
+                            <VBox spacing="3" styleClass="ranking-filtro">
+                                <Label text="MÊS" styleClass="ranking-filtro-label"/>
+                                <ComboBox fx:id="campoMes" prefWidth="120"/>
+                            </VBox>
+                            <VBox spacing="3" styleClass="ranking-filtro">
+                                <Label text="ANO" styleClass="ranking-filtro-label"/>
+                                <ComboBox fx:id="campoAno" prefWidth="78"/>
+                            </VBox>
+                            <Button text="⌕  Consultar" onAction="#consultar" styleClass="ranking-consultar"/>
+                        </HBox>
+                    </HBox>
+
+                    <GridPane hgap="16" styleClass="ranking-resumos">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33.333" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="33.333" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="33.334" hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <children>
+                        <HBox GridPane.columnIndex="0" maxWidth="Infinity" alignment="CENTER_LEFT" spacing="16">
+                            <styleClass>
+                                <String fx:value="ranking-resumo"/>
+                                <String fx:value="ranking-resumo-total"/>
+                            </styleClass>
+                            <Label text="▯">
+                                <styleClass>
+                                    <String fx:value="ranking-icone"/>
+                                    <String fx:value="ranking-icone-total"/>
+                                </styleClass>
+                            </Label>
+                            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                                <Label fx:id="labelTotal" text="0 L">
+                                    <styleClass>
+                                        <String fx:value="ranking-resumo-valor"/>
+                                        <String fx:value="ranking-total-valor"/>
+                                    </styleClass>
+                                </Label>
+                                <Label text="Total de leite no período" styleClass="ranking-resumo-descricao"/>
+                                <Label fx:id="labelQuantidade" text="0 vacas com produção" styleClass="ranking-resumo-detalhe"/>
+                            </VBox>
+                        </HBox>
+                        <HBox GridPane.columnIndex="1" maxWidth="Infinity" alignment="CENTER_LEFT" spacing="16" styleClass="ranking-resumo">
+                            <Label text="↑">
+                                <styleClass>
+                                    <String fx:value="ranking-icone"/>
+                                    <String fx:value="ranking-icone-top"/>
+                                </styleClass>
+                            </Label>
+                            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                                <Label fx:id="labelMaior" text="—" styleClass="ranking-resumo-valor"/>
+                                <Label text="Total de leite no período" styleClass="ranking-resumo-descricao"/>
+                                <Label fx:id="labelMaiorLitros" text="Sem produção" styleClass="ranking-resumo-detalhe"/>
+                            </VBox>
+                        </HBox>
+                        <HBox GridPane.columnIndex="2" maxWidth="Infinity" alignment="CENTER_LEFT" spacing="16" styleClass="ranking-resumo">
+                            <Label text="↓">
+                                <styleClass>
+                                    <String fx:value="ranking-icone"/>
+                                    <String fx:value="ranking-icone-bottom"/>
+                                </styleClass>
+                            </Label>
+                            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                                <Label fx:id="labelMenor" text="—" styleClass="ranking-resumo-valor"/>
+                                <Label text="Menor produção no período" styleClass="ranking-resumo-descricao"/>
+                                <Label fx:id="labelMenorLitros" text="Sem produção" styleClass="ranking-resumo-detalhe"/>
+                            </VBox>
+                        </HBox>
+                        </children>
+                    </GridPane>
+
+                    <VBox spacing="14">
+                        <styleClass>
+                            <String fx:value="painel-principal"/>
+                            <String fx:value="ranking-painel"/>
+                        </styleClass>
+                        <VBox spacing="3">
+                            <Label text="Desempenho das vacas" styleClass="titulo-secao"/>
+                            <Label fx:id="labelPeriodo" text="Selecione o período para consultar."
+                                   styleClass="subtitulo-pagina"/>
+                        </VBox>
+                        <HBox fx:id="rankingCabecalho" styleClass="ranking-cabecalho" spacing="12" alignment="CENTER_LEFT">
+                            <Region minWidth="90" prefWidth="90" maxWidth="90"/>
+                            <Label text="Posição" prefWidth="62"/>
+                            <Label text="Vaca" prefWidth="180"/>
+                            <Label text="Brinco" prefWidth="105"/>
+                            <Label text="Produção no período" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                        <VBox fx:id="blocoDestaques" spacing="7">
+                            <HBox fx:id="grupoTop" spacing="0" styleClass="ranking-grupo">
+                                <VBox alignment="CENTER" spacing="5">
+                                    <styleClass>
+                                        <String fx:value="ranking-faixa"/>
+                                        <String fx:value="ranking-faixa-top"/>
+                                    </styleClass>
+                                    <Label text="🏆" styleClass="ranking-medalha"/>
+                                    <Label text="TOP 5" styleClass="ranking-faixa-titulo"/>
+                                    <Label text="Mais produtivas" wrapText="true" styleClass="ranking-faixa-descricao"/>
+                                </VBox>
+                                <VBox fx:id="listaTop" spacing="2" HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <HBox fx:id="grupoBottom" spacing="0" styleClass="ranking-grupo">
+                                <VBox alignment="CENTER" spacing="5">
+                                    <styleClass>
+                                        <String fx:value="ranking-faixa"/>
+                                        <String fx:value="ranking-faixa-bottom"/>
+                                    </styleClass>
+                                    <Label text="🏅" styleClass="ranking-medalha"/>
+                                    <Label text="BOTTOM 5" styleClass="ranking-faixa-titulo"/>
+                                    <Label text="Menos produtivas" wrapText="true" styleClass="ranking-faixa-descricao"/>
+                                </VBox>
+                                <VBox fx:id="listaBottom" spacing="2" HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                        </VBox>
+                        <VBox fx:id="blocoCompleto" spacing="2" visible="false" managed="false"/>
+                        <Label fx:id="mensagemVazia" text="Não há produção registrada para o período selecionado."
+                               wrapText="true" maxWidth="Infinity" visible="false" managed="false" styleClass="ranking-vazio"/>
+                    </VBox>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button fx:id="botaoClassificacao" text="Ver classificação completa  ›"
+                                onAction="#alternarClassificacao" styleClass="ranking-botao-completo"/>
+                    </HBox>
+                    <Label fx:id="mensagem" wrapText="true" styleClass="mensagem-erro"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

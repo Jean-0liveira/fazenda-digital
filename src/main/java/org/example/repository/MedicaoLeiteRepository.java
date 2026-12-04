@@ -5,8 +5,11 @@ import jakarta.persistence.EntityTransaction;
 import org.example.config.JpaConfig;
 import org.example.model.MedicaoLeite;
 import org.example.model.Animal;
+import org.example.model.ColetaTanque;
+import org.example.model.ItemRankingLeite;
 import org.example.model.StatusLactacao;
 
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
 
@@ -68,6 +71,25 @@ public class MedicaoLeiteRepository {
                 "SELECT m FROM MedicaoLeite m JOIN FETCH m.animal WHERE m.mes = :mes AND m.ano = :ano ORDER BY m.animal.nome",
                 MedicaoLeite.class
             ).setParameter("mes", mes).setParameter("ano", ano).getResultList();
+        }
+    }
+
+    public List<ItemRankingLeite> rankingPorPeriodo(int mes, int ano) {
+        YearMonth periodo = YearMonth.of(ano, mes);
+        try (EntityManager em = JpaConfig.getEntityManager()) {
+            return em.createQuery("""
+                    SELECT new org.example.model.ItemRankingLeite(
+                        0, a.id, a.nome, a.brinco, SUM(c.litrosDia)
+                    )
+                    FROM ColetaTanque c
+                    JOIN c.animal a
+                    WHERE c.dataColeta >= :inicio AND c.dataColeta < :fim
+                    GROUP BY a.id, a.nome, a.brinco
+                    ORDER BY SUM(c.litrosDia) DESC, LOWER(a.nome) ASC, a.id ASC
+                    """, ItemRankingLeite.class)
+                    .setParameter("inicio", periodo.atDay(1))
+                    .setParameter("fim", periodo.plusMonths(1).atDay(1))
+                    .getResultList();
         }
     }
 
