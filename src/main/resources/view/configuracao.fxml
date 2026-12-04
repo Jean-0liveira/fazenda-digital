@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.ConfiguracaoController"
+      spacing="18"
+      prefWidth="420"
+      prefHeight="300"
+      style="-fx-background-color: #FFFFFF;"
+      stylesheets="@/css/style.css" styleClass="cartao-modal">
+
+    <padding>
+        <Insets top="28" right="30" bottom="28" left="30"/>
+    </padding>
+
+    <VBox spacing="6">
+        <Label text="Configurar preço do leite" styleClass="titulo-modal"/>
+
+        <Label text="Defina o valor cobrado por litro de leite."
+               styleClass="subtitulo-modal"/>
+    </VBox>
+
+    <VBox spacing="8">
+        <Label text="Preço por litro (R$)"
+               styleClass="rotulo-formulario"/>
+
+        <TextField fx:id="campoPreco"
+                   promptText="Ex.: 2,50"
+                   prefHeight="42"/>
+
+        <Label text="Informe um valor positivo com até duas casas decimais."
+               wrapText="true"
+               styleClass="texto-secundario"/>
+    </VBox>
+
+    <Label fx:id="mensagem"
+           wrapText="true"
+           styleClass="texto-secundario"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar" styleClass="botao-secundario"/>
+
+        <Button text="Salvar preço"
+                onAction="#salvar"
+                defaultButton="true"
+                styleClass="botao-principal"/>
+    </HBox>
+
+</VBox>

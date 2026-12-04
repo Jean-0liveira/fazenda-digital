@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.RelatoriosController" stylesheets="@/css/style.css">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <content>
+                <VBox spacing="20" style="-fx-background-color: #F3F6F3;">
+                    <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+                    <VBox spacing="5">
+                        <Label text="Relatórios" styleClass="titulo-pagina"/>
+                        <Label text="Consulte os registros da fazenda em um período escolhido." styleClass="subtitulo-pagina"/>
+                    </VBox>
+                    <HBox spacing="12" alignment="BOTTOM_LEFT" styleClass="cartao-resumo">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Data inicial" styleClass="rotulo-formulario"/>
+                            <DatePicker fx:id="filtroInicio" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Data final" styleClass="rotulo-formulario"/>
+                            <DatePicker fx:id="filtroFim" maxWidth="Infinity"/>
+                        </VBox>
+                        <Button text="Gerar resumo" onAction="#atualizar" styleClass="botao-principal"/>
+                    </HBox>
+                    <Label text="Rebanho e reprodução" styleClass="titulo-secao"/>
+                    <HBox spacing="14">
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Animais ativos" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelAnimais" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Coberturas no período" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelCoberturas" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                    </HBox>
+                    <Label text="Produção de leite" styleClass="titulo-secao"/>
+                    <HBox spacing="14">
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Medições registradas" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelMedicoes" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Litros medidos" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelLitros" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Coletas no tanque" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelColetas" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Litros coletados" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelLitrosColetados" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                    </HBox>
+                    <Label text="Financeiro" styleClass="titulo-secao"/>
+                    <HBox spacing="14">
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Vendas registradas" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelVendas" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                        <VBox styleClass="cartao-resumo" HBox.hgrow="ALWAYS" spacing="7">
+                            <Label text="Faturamento" styleClass="rotulo-formulario"/>
+                            <Label fx:id="labelFaturamento" text="—" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173D30;"/>
+                        </VBox>
+                    </HBox>
+                    <Label fx:id="mensagem" wrapText="true"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

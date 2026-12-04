@@ -51,9 +51,10 @@ O projeto será desenvolvido utilizando:
 - **FXML**
 - **CSS**
 - **Maven**
-- **JDBC**
-- **PostgreSQL**
-- **Docker / Docker Compose**
+- **JPA / Hibernate**
+- **SQLite**
+- **Flyway**
+- **JUnit**
 - **Git**
 - **GitHub**
 
@@ -61,17 +62,17 @@ O projeto será desenvolvido utilizando:
 
 # 🏗️ Arquitetura
 
-O projeto seguirá uma arquitetura em camadas, separando interface, regras de negócio, acesso aos dados e conexão com o banco.
+O projeto seguirá uma arquitetura em camadas, separando interface, regras de negócio, acesso aos dados e persistência.
 
 ```text
 JavaFX / FXML
       ↓
- Controller
+  Controller
       ↓
    Service
       ↓
- Repository
+  Repository
       ↓
-  Database
+  JPA / Hibernate
       ↓
- PostgreSQL
+    SQLite
