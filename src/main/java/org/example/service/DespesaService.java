@@ -4,6 +4,7 @@ import org.example.model.*;
 import org.example.repository.DespesaRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +12,12 @@ public class DespesaService {
     private final DespesaRepository repository = new DespesaRepository();
     public List<Animal> listarAnimaisAtivos() { return repository.listarAnimaisAtivos(); }
     public List<Animal> listarVacasAtivas() { return repository.listarVacasAtivas(); }
-    public List<Despesa> listarHistorico() { return repository.listarHistorico(); }
+    public List<Despesa> listarHistorico(String categoria, LocalDate inicio, LocalDate fim) {
+        if (inicio != null && fim != null && inicio.isAfter(fim)) {
+            throw new IllegalArgumentException("A data inicial deve ser anterior ou igual à data final.");
+        }
+        return repository.listarHistorico(categoria, inicio, fim);
+    }
 
     public void registrar(Despesa despesa, boolean rateioGeral) {
         if (despesa == null || despesa.getDataLancamento() == null) throw new IllegalArgumentException("Informe a data da despesa.");

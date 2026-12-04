@@ -26,6 +26,12 @@
                 </VBox>
                 <VBox spacing="12" VBox.vgrow="ALWAYS" styleClass="painel-principal">
                     <Label text="Histórico de lançamentos" styleClass="titulo-modal"/>
+                    <HBox spacing="12" alignment="BOTTOM_LEFT">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Categoria" styleClass="rotulo-formulario"/><ComboBox fx:id="filtroCategoria" maxWidth="Infinity"/></VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Data inicial" styleClass="rotulo-formulario"/><DatePicker fx:id="filtroInicio" maxWidth="Infinity"/></VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Data final" styleClass="rotulo-formulario"/><DatePicker fx:id="filtroFim" maxWidth="Infinity"/></VBox>
+                        <Button text="Filtrar" onAction="#filtrarHistorico" styleClass="botao-secundario"/>
+                    </HBox>
                     <TableView fx:id="tabelaDespesas" prefHeight="380" VBox.vgrow="ALWAYS" maxWidth="Infinity">
                         <columns>
                             <TableColumn fx:id="colunaData" text="Data" prefWidth="100"/>

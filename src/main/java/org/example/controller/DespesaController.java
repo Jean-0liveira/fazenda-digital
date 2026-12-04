@@ -30,6 +30,9 @@ public class DespesaController {
     @FXML private TableColumn<Despesa, String> colunaDescricao;
     @FXML private TableColumn<Despesa, BigDecimal> colunaValor;
     @FXML private TableColumn<Despesa, String> colunaDestino;
+    @FXML private DatePicker filtroInicio;
+    @FXML private DatePicker filtroFim;
+    @FXML private ComboBox<String> filtroCategoria;
     private final DespesaService service = new DespesaService();
     private final NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
     private final DateTimeFormatter dataFormatada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -44,6 +47,10 @@ public class DespesaController {
             @Override public String toString(Animal animal) { return animal == null ? "" : animal.getNome() + (animal.getBrinco() == null ? "" : " • " + animal.getBrinco()); }
             @Override public Animal fromString(String value) { return null; }
         });
+        filtroCategoria.setItems(FXCollections.observableArrayList("Todas as categorias", "Ração", "Mão de obra", "Medicamentos", "Outros"));
+        filtroCategoria.getSelectionModel().selectFirst();
+        filtroInicio.setValue(LocalDate.now().withDayOfMonth(1));
+        filtroFim.setValue(LocalDate.now());
         configurarTabela(); carregarAnimais(); carregarHistorico(); atualizarModo();
     }
 
@@ -59,7 +66,21 @@ public class DespesaController {
 
     private String nomeAnimal(Animal animal) { return animal == null ? "—" : animal.getNome() + (animal.getBrinco() == null ? "" : " • " + animal.getBrinco()); }
     private void carregarAnimais() { campoAnimal.setItems(FXCollections.observableArrayList(service.listarAnimaisAtivos())); }
-    private void carregarHistorico() { tabelaDespesas.setItems(FXCollections.observableArrayList(service.listarHistorico())); }
+    private void carregarHistorico() {
+        String categoria = filtroCategoria.getValue();
+        if ("Todas as categorias".equals(categoria)) categoria = null;
+        tabelaDespesas.setItems(FXCollections.observableArrayList(
+                service.listarHistorico(categoria, filtroInicio.getValue(), filtroFim.getValue())));
+    }
+
+    @FXML private void filtrarHistorico() {
+        try {
+            carregarHistorico();
+            mensagem.setText("");
+        } catch (IllegalArgumentException e) {
+            mensagem.setText(e.getMessage()); mensagem.setStyle("-fx-text-fill: #b42318;");
+        }
+    }
 
     @FXML private void atualizarModo() {
         boolean rateio = opcaoRateio.isSelected();

@@ -3,6 +3,7 @@ package org.example.repository;
 import jakarta.persistence.EntityManager;
 import org.example.config.JpaConfig;
 import org.example.model.*;
+import java.time.LocalDate;
 import java.util.List;
 
 public class DespesaRepository {
@@ -39,9 +40,19 @@ public class DespesaRepository {
         } finally { em.close(); }
     }
 
-    public List<Despesa> listarHistorico() {
+    public List<Despesa> listarHistorico(String categoria, LocalDate inicio, LocalDate fim) {
         try (EntityManager em = JpaConfig.getEntityManager()) {
-            return em.createQuery("SELECT d FROM Despesa d LEFT JOIN FETCH d.animal ORDER BY d.dataLancamento DESC, d.id DESC", Despesa.class).getResultList();
+            String jpql = "SELECT d FROM Despesa d LEFT JOIN FETCH d.animal WHERE 1 = 1";
+            if (categoria != null && !categoria.isBlank()) jpql += " AND d.categoria = :categoria";
+            if (inicio != null) jpql += " AND d.dataLancamento >= :inicio";
+            if (fim != null) jpql += " AND d.dataLancamento <= :fim";
+            jpql += " ORDER BY d.dataLancamento DESC, d.id DESC";
+
+            var query = em.createQuery(jpql, Despesa.class);
+            if (categoria != null && !categoria.isBlank()) query.setParameter("categoria", categoria);
+            if (inicio != null) query.setParameter("inicio", inicio);
+            if (fim != null) query.setParameter("fim", fim);
+            return query.getResultList();
         }
     }
 }
