@@ -41,6 +41,25 @@ public class DespesaRepository {
         } finally { em.close(); }
     }
 
+    public void excluir(Long despesaId) {
+        EntityManager em = JpaConfig.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            Despesa despesa = em.find(Despesa.class, despesaId);
+            if (despesa == null) throw new IllegalArgumentException("A despesa selecionada não foi encontrada.");
+            em.createQuery("DELETE FROM ApropriacaoCusto ac WHERE ac.despesa.id = :despesaId")
+                    .setParameter("despesaId", despesaId)
+                    .executeUpdate();
+            em.remove(despesa);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
     public List<Despesa> listarHistorico(String categoria, LocalDate inicio, LocalDate fim, String atribuicao, String busca) {
         try (EntityManager em = JpaConfig.getEntityManager()) {
             String jpql = "SELECT d FROM Despesa d LEFT JOIN FETCH d.animal WHERE 1 = 1";

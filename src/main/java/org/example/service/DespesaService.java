@@ -19,6 +19,11 @@ public class DespesaService {
         return repository.listarHistorico(categoria, inicio, fim, atribuicao, busca);
     }
 
+    public void excluir(Long despesaId) {
+        if (despesaId == null) throw new IllegalArgumentException("A despesa selecionada é inválida.");
+        repository.excluir(despesaId);
+    }
+
     public void registrar(Despesa despesa, boolean rateioGeral) {
         if (despesa == null || despesa.getDataLancamento() == null) throw new IllegalArgumentException("Informe a data da despesa.");
         if (despesa.getDescricao() == null || despesa.getDescricao().isBlank()) throw new IllegalArgumentException("Informe a descrição da despesa.");

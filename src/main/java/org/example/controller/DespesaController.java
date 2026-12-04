@@ -102,7 +102,9 @@ public class DespesaController {
                             item.getDescricao() + "\n" + item.getCategoria() + " • " + item.getDataLancamento().format(dataFormatada)
                                     + "\nAtribuição: " + (item.isRateioGeral() ? "Rebanho" : nomeAnimal(item.getAnimal()))
                                     + "\nValor: " + moeda.format(item.getValor())));
-                    ContextMenu contextMenu = new ContextMenu(detalhe);
+                    MenuItem excluir = new MenuItem("Excluir");
+                    excluir.setOnAction(action -> excluirDespesa(item, menu));
+                    ContextMenu contextMenu = new ContextMenu(detalhe, excluir);
                     contextMenu.show(menu, javafx.geometry.Side.BOTTOM, 0, 0);
                 });
             }
@@ -110,6 +112,20 @@ public class DespesaController {
                 super.updateItem(item, empty); setGraphic(empty ? null : menu); setAlignment(Pos.CENTER);
             }
         });
+    }
+
+    private void excluirDespesa(Despesa despesa, Button origem) {
+        boolean confirmar = JanelaPopup.showConfirmationAndWait(origem, "Excluir despesa",
+                "Deseja apagar \"" + despesa.getDescricao() + "\"? As apropriações desta despesa também serão removidas.");
+        if (!confirmar) return;
+        try {
+            service.excluir(despesa.getId());
+            carregarHistorico();
+            mensagem.setText("");
+        } catch (RuntimeException e) {
+            JanelaPopup.showMessageAndWait(origem, "Erro ao excluir", e.getMessage() == null
+                    ? "Não foi possível excluir a despesa." : e.getMessage());
+        }
     }
 
     private String nomeAnimal(Animal animal) {
