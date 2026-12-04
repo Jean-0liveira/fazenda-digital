@@ -4,11 +4,19 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.util.StringConverter;
+import javafx.scene.layout.*;
+import javafx.geometry.Pos;
+import javafx.stage.Stage;
 import org.example.model.Animal;
 import org.example.model.Despesa;
 import org.example.service.DespesaService;
+import org.example.ui.JanelaPopup;
+
+import java.io.IOException;
+import java.net.URL;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
@@ -16,77 +24,181 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class DespesaController {
-    @FXML private DatePicker campoData;
-    @FXML private ComboBox<String> campoCategoria;
-    @FXML private TextField campoValor;
-    @FXML private TextField campoDescricao;
-    @FXML private RadioButton opcaoAnimal;
-    @FXML private RadioButton opcaoRateio;
-    @FXML private ComboBox<Animal> campoAnimal;
+    @FXML private Button botaoNovaDespesa;
+    @FXML private DatePicker filtroInicio;
+    @FXML private DatePicker filtroFim;
+    @FXML private ComboBox<String> filtroAtribuicao;
+    @FXML private ComboBox<String> filtroCategoria;
+    @FXML private TextField campoBusca;
     @FXML private Label mensagem;
     @FXML private TableView<Despesa> tabelaDespesas;
     @FXML private TableColumn<Despesa, LocalDate> colunaData;
-    @FXML private TableColumn<Despesa, String> colunaCategoria;
     @FXML private TableColumn<Despesa, String> colunaDescricao;
+    @FXML private TableColumn<Despesa, String> colunaCategoria;
+    @FXML private TableColumn<Despesa, String> colunaAtribuicao;
     @FXML private TableColumn<Despesa, BigDecimal> colunaValor;
-    @FXML private TableColumn<Despesa, String> colunaDestino;
+    @FXML private TableColumn<Despesa, Despesa> colunaAcoes;
+
     private final DespesaService service = new DespesaService();
+    private Stage janelaDespesa;
     private final NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
     private final DateTimeFormatter dataFormatada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     @FXML public void initialize() {
-        ToggleGroup grupo = new ToggleGroup();
-        opcaoAnimal.setToggleGroup(grupo); opcaoRateio.setToggleGroup(grupo);
-        campoData.setValue(LocalDate.now());
-        campoCategoria.setItems(FXCollections.observableArrayList("Ração", "Mão de obra", "Medicamentos", "Outros"));
-        campoCategoria.getSelectionModel().selectFirst();
-        campoAnimal.setConverter(new StringConverter<>() {
-            @Override public String toString(Animal animal) { return animal == null ? "" : animal.getNome() + (animal.getBrinco() == null ? "" : " • " + animal.getBrinco()); }
-            @Override public Animal fromString(String value) { return null; }
-        });
-        configurarTabela(); carregarAnimais(); carregarHistorico(); atualizarModo();
+        filtroAtribuicao.setItems(FXCollections.observableArrayList("Todos", "Animal específico", "Rebanho"));
+        filtroCategoria.setItems(FXCollections.observableArrayList("Todas as categorias", "Ração", "Medicamento", "Mão de obra", "Medicamentos", "Outros"));
+        filtroAtribuicao.getSelectionModel().selectFirst();
+        filtroCategoria.getSelectionModel().selectFirst();
+        configurarTabela();
+        filtroInicio.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        filtroFim.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        filtroAtribuicao.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        filtroCategoria.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        campoBusca.textProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        carregarHistorico();
     }
 
     private void configurarTabela() {
         colunaData.setCellValueFactory(row -> new ReadOnlyObjectWrapper<>(row.getValue().getDataLancamento()));
-        colunaCategoria.setCellValueFactory(row -> new ReadOnlyStringWrapper(row.getValue().getCategoria()));
         colunaDescricao.setCellValueFactory(row -> new ReadOnlyStringWrapper(row.getValue().getDescricao() == null ? "—" : row.getValue().getDescricao()));
+        colunaCategoria.setCellValueFactory(row -> new ReadOnlyStringWrapper(row.getValue().getCategoria()));
+        colunaAtribuicao.setCellValueFactory(row -> new ReadOnlyStringWrapper(
+                row.getValue().isRateioGeral() ? "Rateio geral" : nomeAnimal(row.getValue().getAnimal())));
         colunaValor.setCellValueFactory(row -> new ReadOnlyObjectWrapper<>(row.getValue().getValor()));
-        colunaDestino.setCellValueFactory(row -> new ReadOnlyStringWrapper(row.getValue().isRateioGeral() ? "Rateio entre vacas ativas" : nomeAnimal(row.getValue().getAnimal())));
-        colunaData.setCellFactory(col -> new TableCell<>() { @Override protected void updateItem(LocalDate item, boolean empty) { super.updateItem(item, empty); setText(empty || item == null ? null : item.format(dataFormatada)); } });
-        colunaValor.setCellFactory(col -> new TableCell<>() { @Override protected void updateItem(BigDecimal item, boolean empty) { super.updateItem(item, empty); setText(empty || item == null ? null : moeda.format(item)); } });
+        colunaAcoes.setCellValueFactory(row -> new ReadOnlyObjectWrapper<>(row.getValue()));
+
+        colunaData.setCellFactory(col -> new TableCell<>() {
+            @Override protected void updateItem(LocalDate item, boolean empty) {
+                super.updateItem(item, empty); setText(empty || item == null ? null : item.format(dataFormatada));
+            }
+        });
+        colunaCategoria.setCellFactory(col -> new TableCell<>() {
+            @Override protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) { setGraphic(null); return; }
+                Label badge = new Label(item);
+                badge.getStyleClass().add("categoria-pill");
+                if (item.toLowerCase().contains("ração")) badge.getStyleClass().add("categoria-racao");
+                else if (item.toLowerCase().contains("medic")) badge.getStyleClass().add("categoria-medicamento");
+                else badge.getStyleClass().add("categoria-mao-obra");
+                setGraphic(badge);
+            }
+        });
+        colunaValor.setCellFactory(col -> new TableCell<>() {
+            @Override protected void updateItem(BigDecimal item, boolean empty) {
+                super.updateItem(item, empty); setText(empty || item == null ? null : moeda.format(item));
+                if (!empty) setStyle("-fx-font-weight: bold;");
+            }
+        });
+        colunaAcoes.setCellFactory(col -> new TableCell<>() {
+            private final Button menu = new Button("⋮");
+            {
+                menu.getStyleClass().add("menu-acoes-despesa");
+                menu.setOnAction(event -> {
+                    Despesa item = getItem();
+                    if (item == null) return;
+                    MenuItem detalhe = new MenuItem("Ver detalhes");
+                    detalhe.setOnAction(action -> JanelaPopup.showMessageAndWait(menu, "Detalhes da despesa",
+                            item.getDescricao() + "\n" + item.getCategoria() + " • " + item.getDataLancamento().format(dataFormatada)
+                                    + "\nAtribuição: " + (item.isRateioGeral() ? "Rebanho" : nomeAnimal(item.getAnimal()))
+                                    + "\nValor: " + moeda.format(item.getValor())));
+                    MenuItem excluir = new MenuItem("Excluir");
+                    excluir.setOnAction(action -> excluirDespesa(item, menu));
+                    ContextMenu contextMenu = new ContextMenu(detalhe, excluir);
+                    contextMenu.show(menu, javafx.geometry.Side.BOTTOM, 0, 0);
+                });
+            }
+            @Override protected void updateItem(Despesa item, boolean empty) {
+                super.updateItem(item, empty); setGraphic(empty ? null : menu); setAlignment(Pos.CENTER);
+            }
+        });
     }
 
-    private String nomeAnimal(Animal animal) { return animal == null ? "—" : animal.getNome() + (animal.getBrinco() == null ? "" : " • " + animal.getBrinco()); }
-    private void carregarAnimais() { campoAnimal.setItems(FXCollections.observableArrayList(service.listarAnimaisAtivos())); }
-    private void carregarHistorico() { tabelaDespesas.setItems(FXCollections.observableArrayList(service.listarHistorico())); }
-
-    @FXML private void atualizarModo() {
-        boolean rateio = opcaoRateio.isSelected();
-        campoAnimal.setDisable(rateio);
-        if (rateio) campoAnimal.getSelectionModel().clearSelection();
-    }
-
-    @FXML private void registrar() {
+    private void excluirDespesa(Despesa despesa, Button origem) {
+        boolean confirmar = JanelaPopup.showConfirmationAndWait(origem, "Excluir despesa",
+                "Deseja apagar \"" + despesa.getDescricao() + "\"? As apropriações desta despesa também serão removidas.");
+        if (!confirmar) return;
         try {
-            Despesa despesa = new Despesa();
-            despesa.setDataLancamento(campoData.getValue());
-            despesa.setCategoria(campoCategoria.getValue());
-            despesa.setDescricao(campoDescricao.getText() == null || campoDescricao.getText().isBlank() ? null : campoDescricao.getText().trim());
-            String valor = campoValor.getText().trim().replace("R$", "").replace(" ", "");
-            if (valor.contains(",")) valor = valor.replace(".", "").replace(',', '.');
-            despesa.setValor(new BigDecimal(valor));
-            despesa.setAnimal(campoAnimal.getValue());
-            service.registrar(despesa, opcaoRateio.isSelected());
-            mensagem.setText("Despesa registrada com sucesso."); mensagem.setStyle("-fx-text-fill: #18794e;");
-            campoValor.clear(); campoDescricao.clear(); carregarHistorico(); carregarAnimais();
-        } catch (NumberFormatException e) {
-            mensagem.setText("Informe um valor válido, por exemplo 250,00."); mensagem.setStyle("-fx-text-fill: #b42318;");
-        } catch (IllegalArgumentException e) {
-            mensagem.setText(e.getMessage()); mensagem.setStyle("-fx-text-fill: #b42318;");
-        } catch (Exception e) {
-            mensagem.setText("Não foi possível registrar a despesa."); mensagem.setStyle("-fx-text-fill: #b42318;");
-            e.printStackTrace();
+            service.excluir(despesa.getId());
+            carregarHistorico();
+            mensagem.setText("");
+        } catch (RuntimeException e) {
+            JanelaPopup.showMessageAndWait(origem, "Erro ao excluir", e.getMessage() == null
+                    ? "Não foi possível excluir a despesa." : e.getMessage());
         }
+    }
+
+    private String nomeAnimal(Animal animal) {
+        return animal == null ? "—" : animal.getNome() + (animal.getBrinco() == null ? "" : " - " + animal.getBrinco());
+    }
+
+    @FXML private void aplicarFiltros() {
+        try { carregarHistorico(); mensagem.setText(""); }
+        catch (IllegalArgumentException e) { mensagem.setText(e.getMessage()); }
+    }
+
+    private void recarregarHistoricoAutomatico() {
+        if (tabelaDespesas == null) return;
+        try { carregarHistorico(); mensagem.setText(""); }
+        catch (IllegalArgumentException e) { mensagem.setText(e.getMessage()); }
+    }
+
+    @FXML private void limparFiltros() {
+        filtroInicio.setValue(null);
+        filtroFim.setValue(null);
+        filtroAtribuicao.getSelectionModel().selectFirst();
+        filtroCategoria.getSelectionModel().selectFirst();
+        campoBusca.clear();
+        aplicarFiltros();
+    }
+
+    private void carregarHistorico() {
+        String atribuicao = filtroAtribuicao.getValue();
+        if ("Todos".equals(atribuicao)) atribuicao = null;
+        String categoria = filtroCategoria.getValue();
+        if ("Todas as categorias".equals(categoria)) categoria = null;
+        tabelaDespesas.setItems(FXCollections.observableArrayList(service.listarHistorico(
+                categoria, filtroInicio.getValue(), filtroFim.getValue(), atribuicao, campoBusca.getText())));
+    }
+
+    @FXML private void novaDespesa() {
+        if (janelaDespesa != null && janelaDespesa.isShowing()) {
+            janelaDespesa.toFront();
+            janelaDespesa.requestFocus();
+            return;
+        }
+        try {
+            URL recurso = getClass().getResource("/view/despesa-formulario.fxml");
+            if (recurso == null) throw new IOException("O arquivo do formulário não está disponível no classpath.");
+            FXMLLoader loader = new FXMLLoader(recurso);
+            Parent formulario = loader.load();
+            DespesaFormularioController controller = loader.getController();
+            controller.setAoSalvar(() -> {
+                carregarHistorico();
+                mostrarSucesso(controller.getDescricaoSalva(), controller.getValorSalvo());
+            });
+            janelaDespesa = JanelaPopup.abrirJanela(botaoNovaDespesa, formulario, "Lançar despesa");
+            if (janelaDespesa != null) janelaDespesa.setOnHidden(event -> janelaDespesa = null);
+        } catch (IOException e) {
+            e.printStackTrace();
+            Throwable causa = e.getCause() == null ? e : e.getCause();
+            String detalhe = causa.getMessage() == null ? causa.getClass().getSimpleName() : causa.getMessage();
+            JanelaPopup.showMessageAndWait(botaoNovaDespesa, "Erro", "Não foi possível abrir o formulário de despesas. " + detalhe);
+        }
+    }
+
+    private void mostrarSucesso(String descricao, BigDecimal valor) {
+        Label icone = new Label("✓"); icone.getStyleClass().add("sucesso-check");
+        Label titulo = new Label("A despesa foi lançada com sucesso!");
+        titulo.getStyleClass().add("sucesso-titulo"); titulo.setWrapText(true); titulo.setAlignment(Pos.CENTER);
+        Label detalhe = new Label("A despesa " + descricao + ", de valor " + moeda.format(valor)
+                + " foi lançada e já está disponível no histórico.");
+        detalhe.getStyleClass().add("sucesso-detalhe"); detalhe.setWrapText(true); detalhe.setAlignment(Pos.CENTER);
+        Button entendido = new Button("Entendi"); entendido.getStyleClass().add("botao-principal");
+        VBox box = new VBox(18, icone, titulo, detalhe, entendido);
+        box.setAlignment(Pos.CENTER); box.setPrefWidth(436); box.setPrefHeight(322); box.getStyleClass().add("modal-figma");
+        box.setPadding(new javafx.geometry.Insets(26, 36, 28, 36));
+        entendido.setOnAction(event -> JanelaPopup.close(entendido));
+        JanelaPopup.showModalAndWait(botaoNovaDespesa, box);
     }
 }

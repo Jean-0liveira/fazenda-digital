@@ -5,37 +5,37 @@
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.DespesaController" stylesheets="@/css/style.css">
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
-            <content><VBox spacing="20" styleClass="area-pagina">
-                <padding><Insets top="35" right="35" bottom="35" left="35"/></padding>
-                <VBox spacing="5"><Label text="Custos e despesas" styleClass="titulo-pagina"/><Label text="Registre custos da fazenda e acompanhe a apropriação por animal." styleClass="subtitulo-pagina"/></VBox>
-                <VBox spacing="15" styleClass="painel-principal">
-                    <Label text="Novo lançamento" styleClass="titulo-modal"/>
-                    <HBox spacing="15">
-                        <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Data" styleClass="rotulo-formulario"/><DatePicker fx:id="campoData" maxWidth="Infinity"/></VBox>
-                        <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Categoria" styleClass="rotulo-formulario"/><ComboBox fx:id="campoCategoria" maxWidth="Infinity"/></VBox>
-                        <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Valor (R$)" styleClass="rotulo-formulario"/><TextField fx:id="campoValor" promptText="Ex.: 250,00"/></VBox>
-                    </HBox>
-                    <VBox spacing="5"><Label text="Descrição (opcional)" styleClass="rotulo-formulario"/><TextField fx:id="campoDescricao" promptText="Detalhes do lançamento"/></VBox>
-                    <HBox spacing="20" alignment="CENTER_LEFT">
-                        <RadioButton fx:id="opcaoAnimal" text="Vincular a um animal" selected="true" onAction="#atualizarModo"/>
-                        <RadioButton fx:id="opcaoRateio" text="Ratear entre vacas adultas ativas" onAction="#atualizarModo"/>
-                        <ComboBox fx:id="campoAnimal" promptText="Selecione o animal" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                        <Button text="Registrar despesa" onAction="#registrar" styleClass="botao-principal"/>
-                    </HBox>
-                    <Label fx:id="mensagem" wrapText="true"/>
-                </VBox>
-                <VBox spacing="12" VBox.vgrow="ALWAYS" styleClass="painel-principal">
-                    <Label text="Histórico de lançamentos" styleClass="titulo-modal"/>
-                    <TableView fx:id="tabelaDespesas" prefHeight="380" VBox.vgrow="ALWAYS" maxWidth="Infinity">
+            <content><VBox spacing="24" styleClass="area-pagina">
+                <padding><Insets top="36" right="36" bottom="36" left="36"/></padding>
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS"><Label text="Despesas" styleClass="titulo-pagina"/><Label text="Registre e acompanhe as despesas da sua fazenda." styleClass="subtitulo-pagina"/></VBox>
+                    <Button fx:id="botaoNovaDespesa" text="＋  Nova despesa" onAction="#novaDespesa" styleClass="botao-principal"/>
+                </HBox>
+                <VBox spacing="16" styleClass="painel-principal">
+                    <Label text="Histórico de despesas" styleClass="titulo-secao"/>
+                    <GridPane hgap="10" vgap="8" alignment="BOTTOM_LEFT">
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS"><Label text="Período" styleClass="rotulo-formulario"/><HBox spacing="6"><DatePicker fx:id="filtroInicio" promptText="Início" maxWidth="Infinity" HBox.hgrow="ALWAYS"/><Label text="a"/><DatePicker fx:id="filtroFim" promptText="Fim" maxWidth="Infinity" HBox.hgrow="ALWAYS"/></HBox></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS"><Label text="Atribuição" styleClass="rotulo-formulario"/><ComboBox fx:id="filtroAtribuicao" maxWidth="Infinity"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS"><Label text="Categoria" styleClass="rotulo-formulario"/><ComboBox fx:id="filtroCategoria" maxWidth="Infinity"/></VBox>
+                        <Button text="⌕  Limpar" onAction="#limparFiltros" styleClass="botao-filtro-limpar" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                        <TextField fx:id="campoBusca" promptText="⌕  Buscar por descrição ou animal..." onAction="#aplicarFiltros" GridPane.columnIndex="4" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS"/>
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="30"/><ColumnConstraints percentWidth="17"/><ColumnConstraints percentWidth="18"/><ColumnConstraints percentWidth="11"/><ColumnConstraints percentWidth="24"/>
+                        </columnConstraints>
+                    </GridPane>
+                    <TableView fx:id="tabelaDespesas" prefHeight="500" VBox.vgrow="ALWAYS" maxWidth="Infinity">
+                        <placeholder><Label text="Nenhuma despesa encontrada para os filtros selecionados."/></placeholder>
                         <columns>
-                            <TableColumn fx:id="colunaData" text="Data" prefWidth="100"/>
-                            <TableColumn fx:id="colunaCategoria" text="Categoria" prefWidth="140"/>
-                            <TableColumn fx:id="colunaDescricao" text="Descrição" prefWidth="180"/>
-                            <TableColumn fx:id="colunaValor" text="Valor" prefWidth="120"/>
-                            <TableColumn fx:id="colunaDestino" text="Apropriação" prefWidth="220"/>
+                            <TableColumn fx:id="colunaData" text="Data" prefWidth="130"/>
+                            <TableColumn fx:id="colunaDescricao" text="Descrição" prefWidth="240"/>
+                            <TableColumn fx:id="colunaCategoria" text="Categoria" prefWidth="170"/>
+                            <TableColumn fx:id="colunaAtribuicao" text="Atribuição" prefWidth="200"/>
+                            <TableColumn fx:id="colunaValor" text="Valor" prefWidth="130"/>
+                            <TableColumn fx:id="colunaAcoes" text="Ações" prefWidth="70" sortable="false"/>
                         </columns>
                         <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
                     </TableView>
+                    <Label fx:id="mensagem" wrapText="true" styleClass="mensagem-erro"/>
                 </VBox>
             </VBox></content>
         </ScrollPane>

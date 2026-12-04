@@ -68,6 +68,11 @@
                     fx:id="botaoDespesas" styleClass="botao-menu"
                     maxWidth="Infinity"/>
 
+            <Button text="▥   DRE individual"
+                    onAction="#abrirDre"
+                    fx:id="botaoDre" styleClass="botao-menu"
+                    maxWidth="Infinity"/>
+
             <Button text="▥   Relatórios"
                     onAction="#abrirRelatorios"
                     fx:id="botaoRelatorios" styleClass="botao-menu"

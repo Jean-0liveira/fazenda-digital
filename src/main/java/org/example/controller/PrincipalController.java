@@ -29,6 +29,7 @@ public class PrincipalController {
     @FXML private Button botaoVendas;
     @FXML private Button botaoDespesas;
     @FXML private Button botaoRelatorios;
+    @FXML private Button botaoDre;
 
     @FXML
     public void initialize() {
@@ -45,7 +46,7 @@ public class PrincipalController {
             areaConteudo.setCenter(tela);
             labelSecaoAtual.setText(titulo);
             for (Button botao : new Button[]{botaoInicio, botaoRebanho, botaoReproducao,
-                    botaoLeite, botaoLactacao, botaoTanque, botaoVendas, botaoDespesas, botaoRelatorios}) {
+                    botaoLeite, botaoLactacao, botaoTanque, botaoVendas, botaoDespesas, botaoDre, botaoRelatorios}) {
                 if (botao != null) botao.getStyleClass().remove("menu-ativo");
             }
             if (botaoSelecionado != null && !botaoSelecionado.getStyleClass().contains("menu-ativo")) {
@@ -89,6 +90,11 @@ public class PrincipalController {
     @FXML
     private void abrirDespesas() {
         carregarTela("despesas.fxml", "Custos e despesas", botaoDespesas);
+    }
+
+    @FXML
+    private void abrirDre() {
+        carregarTela("dre-individual.fxml", "DRE individual", botaoDre);
     }
 
     @FXML

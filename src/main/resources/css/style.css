@@ -246,6 +246,7 @@
 .texto-secundario { -fx-text-fill: #748178; -fx-font-size: 12px; }
 .alerta-sucesso { -fx-background-color: #E8F5EC; -fx-text-fill: #24633C; -fx-background-radius: 8px; -fx-padding: 10px; }
 .alerta-aviso { -fx-background-color: #FFF6E5; -fx-text-fill: #8A5B13; -fx-background-radius: 8px; -fx-padding: 10px; }
+.alerta-prejuizo { -fx-background-color: #FDECEC; -fx-text-fill: #B42318; -fx-background-radius: 8px; -fx-padding: 10px; -fx-font-weight: bold; }
 
 .check-box { -fx-text-fill: #46594D; }
 .check-box .box { -fx-background-color: white; -fx-border-color: #BAC9BE; -fx-border-radius: 4px; }
@@ -315,6 +316,111 @@
     -fx-border-radius: 18px;
     -fx-effect: dropshadow(gaussian, rgba(16, 37, 24, 0.24), 28, 0.12, 0, 10);
 }
+.modal-figma {
+    -fx-background-color: #F9FCF8;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #E8EEE8;
+}
+.modal-despesa-icone {
+    -fx-text-fill: #087A4C;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-min-width: 28px;
+    -fx-alignment: CENTER;
+}
+.modal-despesa-titulo { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111111; }
+.modal-figma .text-field, .modal-figma .combo-box, .modal-figma .date-picker {
+    -fx-border-color: #BFC5C0;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 9px 12px;
+    -fx-background-color: #FFFFFF;
+}
+.modal-figma .radio-button { -fx-text-fill: #111111; -fx-font-size: 12px; }
+.modal-figma .radio-button .radio { -fx-border-color: #008653; -fx-border-radius: 12px; -fx-background-color: white; }
+.modal-figma .radio-button:selected .radio .dot { -fx-background-color: #008653; }
+.modal-figma .botao-principal { -fx-background-color: #006B40; -fx-background-radius: 8px; }
+.botao-cancelar {
+    -fx-background-color: #E9E9E9; -fx-text-fill: #111111; -fx-font-weight: bold;
+    -fx-background-radius: 8px; -fx-padding: 10px 20px;
+}
+.botao-filtro-limpar {
+    -fx-background-color: #FFFFFF; -fx-text-fill: #087A4C; -fx-border-color: #087A4C;
+    -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 9px 15px;
+}
+.mensagem-erro { -fx-text-fill: #B42318; -fx-font-size: 12px; }
+.categoria-pill { -fx-background-radius: 14px; -fx-padding: 4px 12px; -fx-font-size: 11px; }
+.categoria-racao { -fx-background-color: #D3FBE6; -fx-text-fill: #00764B; }
+.categoria-medicamento { -fx-background-color: #FFEDD5; -fx-text-fill: #A34400; }
+.categoria-mao-obra { -fx-background-color: #DCEBFF; -fx-text-fill: #2456A6; }
+.menu-acoes-despesa { -fx-background-color: transparent; -fx-font-size: 20px; -fx-padding: 0 8px; -fx-text-fill: #1D3426; }
+.menu-acoes-despesa:hover { -fx-background-color: #EEF4EF; }
+.sucesso-check {
+    -fx-background-color: #DDF4E8; -fx-background-radius: 50%; -fx-min-width: 64px; -fx-min-height: 64px;
+    -fx-max-width: 64px; -fx-max-height: 64px; -fx-alignment: CENTER; -fx-text-fill: #00764B;
+    -fx-font-size: 34px; -fx-font-weight: bold;
+}
+.sucesso-titulo { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111111; -fx-text-alignment: CENTER; }
+.sucesso-detalhe { -fx-font-size: 13px; -fx-text-fill: #111111; -fx-text-alignment: CENTER; }
+.dre-filtros { -fx-background-color: white; -fx-background-radius: 9px; -fx-effect: dropshadow(three-pass-box, rgba(18,55,37,0.08), 10, 0, 0, 1); -fx-padding: 4px; }
+.dre-filtro { -fx-padding: 5px 10px; -fx-border-color: transparent #E7ECE8 transparent transparent; -fx-border-width: 0 1px 0 0; }
+.dre-filtro-label { -fx-font-size: 9px; -fx-text-fill: #77877D; }
+.dre-filtros .combo-box { -fx-border-color: transparent; -fx-background-color: transparent; -fx-padding: 0 5px 0 0; -fx-font-size: 11px; -fx-font-weight: bold; }
+.botao-consultar-dre { -fx-background-color: #006B40; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-padding: 10px 14px; -fx-background-radius: 7px; }
+.dre-card-margem {
+    -fx-background-color: linear-gradient(to bottom right, #006C45, #00633F);
+    -fx-background-radius: 11px; -fx-padding: 20px; -fx-effect: dropshadow(three-pass-box, rgba(10,60,39,0.12), 12, 0, 0, 3);
+}
+.dre-card-prejuizo { -fx-background-color: linear-gradient(to bottom right, #9E342A, #79251F); }
+.dre-animal-icone { -fx-background-color: #00A875; -fx-background-radius: 10px; -fx-min-width: 38px; -fx-min-height: 38px; -fx-alignment: CENTER; -fx-font-size: 18px; }
+.dre-animal-nome { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white; }
+.dre-animal-subtitulo { -fx-font-size: 9px; -fx-text-fill: #D2E9DC; }
+.dre-status-lucro { -fx-background-color: white; -fx-background-radius: 20px; -fx-padding: 5px 9px; -fx-text-fill: #008653; -fx-font-size: 10px; -fx-font-weight: bold; }
+.dre-status-prejuizo { -fx-background-color: #FDE9E7; -fx-background-radius: 20px; -fx-padding: 5px 9px; -fx-text-fill: #A62D25; -fx-font-size: 10px; -fx-font-weight: bold; }
+.dre-card-eyebrow { -fx-text-fill: #D7E9DF; -fx-font-size: 9px; -fx-font-weight: bold; -fx-letter-spacing: 1px; }
+.dre-margem-valor { -fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold; }
+.dre-margem-percentual { -fx-text-fill: #C8E2D4; -fx-font-size: 10px; }
+.dre-periodo { -fx-text-fill: #A7CEB9; -fx-font-size: 9px; }
+.dre-barra-legenda { -fx-text-fill: #D5E9DE; -fx-font-size: 9px; }
+.dre-barra-valor { -fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold; }
+.dre-card-margem .progress-bar { -fx-pref-height: 7px; -fx-background-radius: 6px; -fx-padding: 0; }
+.dre-barra-receita .bar { -fx-background-color: #00C884; -fx-background-radius: 6px; }
+.dre-barra-custos .bar { -fx-background-color: #FF9D54; -fx-background-radius: 6px; }
+.dre-card-margem .track { -fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 6px; }
+.dre-card-demonstrativo, .dre-card-secundario { -fx-background-color: #FBFDFB; -fx-background-radius: 11px; -fx-border-color: #E6ECE7; -fx-border-radius: 11px; -fx-effect: dropshadow(three-pass-box, rgba(18,55,37,0.05), 9, 0, 0, 1); }
+.dre-card-demonstrativo { -fx-padding: 15px 17px 0 17px; }
+.dre-card-secundario { -fx-padding: 15px; }
+.dre-card-titulo { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #173D30; }
+.dre-card-periodo { -fx-font-size: 9px; -fx-text-fill: #839188; }
+.dre-linha-resultado { -fx-padding: 8px 0; -fx-border-color: #E6ECE7 transparent transparent transparent; -fx-border-width: 1px 0 0 0; }
+.dre-linha-titulo { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #20392C; }
+.dre-linha-subtitulo { -fx-font-size: 8px; -fx-text-fill: #849188; }
+.dre-linha-valor { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #1D3426; }
+.dre-icone-receita, .dre-icone-direto, .dre-icone-rateio { -fx-min-width: 22px; -fx-min-height: 22px; -fx-background-radius: 7px; -fx-alignment: CENTER; -fx-font-weight: bold; }
+.dre-icone-receita { -fx-background-color: #D9F7E8; -fx-text-fill: #009C66; }
+.dre-icone-direto { -fx-background-color: #FFF0DE; -fx-text-fill: #F07800; }
+.dre-icone-rateio { -fx-background-color: #FFF2E2; -fx-text-fill: #ED7700; }
+.dre-badge-rateio { -fx-background-color: #DDF7E9; -fx-background-radius: 12px; -fx-padding: 4px 7px; -fx-text-fill: #008653; -fx-font-size: 8px; -fx-font-weight: bold; }
+.dre-linha-margem { -fx-background-color: #DDF7EA; -fx-background-radius: 0 0 10px 10px; -fx-padding: 11px 0; }
+.dre-linha-margem-titulo, .dre-linha-margem-valor { -fx-text-fill: #00764B; -fx-font-weight: bold; -fx-font-size: 11px; }
+.dre-grafico-custos { -fx-pie-color: #FF7A18, #05B57C; -fx-background-color: transparent; -fx-padding: 0; }
+.dre-grafico-custos .chart-pie.data0 { -fx-pie-color: #FF7A18; }
+.dre-grafico-custos .chart-pie.data1 { -fx-pie-color: #05B57C; }
+.dre-grafico-custos .chart-content { -fx-padding: 0; }
+.dre-grafico-buraco { -fx-fill: #FBFDFB; }
+.dre-grafico-centro { -fx-text-fill: #19382A; -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-alignment: CENTER; -fx-alignment: CENTER; }
+.dre-legenda-diretos { -fx-fill: #FF7A18; }
+.dre-legenda-rateio { -fx-fill: #05B57C; }
+.dre-legenda-nome { -fx-font-size: 8px; -fx-text-fill: #516459; }
+.dre-legenda-valor { -fx-font-size: 8px; -fx-text-fill: #243A2D; -fx-font-weight: bold; }
+.dre-equilibrio-valor { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #173D30; }
+.dre-equilibrio-descricao { -fx-font-size: 8px; -fx-text-fill: #789084; }
+.dre-equilibrio-marca { -fx-font-size: 8px; -fx-text-fill: #254632; -fx-font-weight: bold; }
+.dre-barra-equilibrio { -fx-pref-height: 8px; -fx-background-radius: 8px; -fx-padding: 0; }
+.dre-barra-equilibrio .bar { -fx-background-color: #00B978; -fx-background-radius: 8px; }
+.dre-barra-equilibrio .track { -fx-background-color: #E1EEE7; -fx-background-radius: 8px; }
+.dre-barra-legenda-clara { -fx-font-size: 8px; -fx-text-fill: #8B9B91; }
 .modal-scroll,
 .modal-scroll > .viewport {
     -fx-background-color: transparent;

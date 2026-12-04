@@ -6,6 +6,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.paint.Color;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -83,6 +84,46 @@ public final class JanelaPopup {
         popup.sizeToScene();
         popup.setOnShown(event -> posicionar(popup, owner));
         popup.showAndWait();
+    }
+
+    public static void showModalAndWait(Node source, Parent content) {
+        if (source == null || content == null || source.getScene() == null) return;
+        Window owner = source.getScene().getWindow();
+        StackPane shell = new StackPane(content);
+        shell.getStyleClass().add("modal-shell");
+        Scene scene = new Scene(shell);
+        scene.setFill(Color.TRANSPARENT);
+        scene.getStylesheets().add(JanelaPopup.class.getResource("/css/style.css").toExternalForm());
+        scene.getStylesheets().addAll(source.getScene().getStylesheets());
+        Stage popup = new Stage(javafx.stage.StageStyle.TRANSPARENT);
+        popup.initOwner(owner);
+        popup.initModality(Modality.WINDOW_MODAL);
+        popup.setResizable(false);
+        popup.setScene(scene);
+        popup.sizeToScene();
+        popup.setOnShown(event -> posicionar(popup, owner));
+        popup.showAndWait();
+    }
+
+    public static Stage abrirJanela(Node source, Parent content, String title) {
+        if (source == null || content == null || source.getScene() == null) return null;
+        Window owner = source.getScene().getWindow();
+        Scene scene = new Scene(content);
+        scene.getStylesheets().add(JanelaPopup.class.getResource("/css/style.css").toExternalForm());
+        scene.getStylesheets().addAll(source.getScene().getStylesheets());
+
+        Stage window = new Stage(javafx.stage.StageStyle.DECORATED);
+        window.initOwner(owner);
+        window.initModality(Modality.NONE);
+        window.setTitle(title);
+        window.setResizable(true);
+        window.setMinWidth(480);
+        window.setMinHeight(520);
+        window.setScene(scene);
+        window.sizeToScene();
+        window.setOnShown(event -> posicionar(window, owner));
+        window.show();
+        return window;
     }
 
     public static void close(Node source) {
