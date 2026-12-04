@@ -11,6 +11,7 @@ import org.example.model.DREIndividual;
 import org.example.model.DREItemCusto;
 import org.example.model.StatusLactacao;
 import org.example.service.DREService;
+import org.example.ui.AnimalComboBoxAdapter;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -64,12 +65,7 @@ public class DREController {
 
     @FXML public void initialize() {
         campoAnimal.setItems(FXCollections.observableArrayList(service.listarVacasAtivas()));
-        campoAnimal.setConverter(new StringConverter<>() {
-            @Override public String toString(Animal animal) {
-                return animal == null ? "" : animal.getNome() + (animal.getBrinco() == null ? "" : " · " + animal.getBrinco());
-            }
-            @Override public Animal fromString(String value) { return null; }
-        });
+        campoAnimal.setConverter(new AnimalComboBoxAdapter());
         campoMes.setItems(FXCollections.observableArrayList(java.util.stream.IntStream.rangeClosed(1, 12).boxed().toList()));
         campoMes.setConverter(new StringConverter<>() {
             @Override public String toString(Integer mes) {

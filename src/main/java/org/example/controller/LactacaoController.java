@@ -4,12 +4,12 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.util.StringConverter;
 import org.example.model.Animal;
 import org.example.model.Categoria;
 import org.example.model.Sexo;
 import org.example.model.StatusLactacao;
 import org.example.service.AnimalService;
+import org.example.ui.AnimalComboBoxAdapter;
 
 import java.util.List;
 
@@ -77,14 +77,7 @@ public class LactacaoController {
         ComboBox<Animal> seletor = new ComboBox<>(FXCollections.observableArrayList(disponiveis));
         seletor.setMaxWidth(Double.MAX_VALUE);
         seletor.setPromptText("Selecione uma vaca");
-        seletor.setConverter(new StringConverter<>() {
-            @Override public String toString(Animal animal) {
-                if (animal == null) return "";
-                return animal.getNome() + (animal.getBrinco() == null || animal.getBrinco().isBlank()
-                        ? "" : " (brinco " + animal.getBrinco() + ")");
-            }
-            @Override public Animal fromString(String value) { return null; }
-        });
+        seletor.setConverter(new AnimalComboBoxAdapter());
         Dialog<Animal> dialogo = new Dialog<>();
         dialogo.setTitle("Adicionar vaca à lactação");
         dialogo.setHeaderText("Selecione uma fêmea adulta ativa para iniciar a lactação.");

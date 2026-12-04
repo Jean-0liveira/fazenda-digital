@@ -13,6 +13,7 @@ import org.example.model.TipoCobertura;
 import org.example.service.AnimalService;
 import org.example.service.CoberturaService;
 import org.example.ui.JanelaPopup;
+import org.example.ui.AnimalComboBoxAdapter;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -32,12 +33,7 @@ public class CoberturaFormularioController {
     public void initialize() {
         campoAnimal.setItems(FXCollections.observableArrayList(
                 animalService.listar("", false).stream().filter(a -> a.getSexo() == Sexo.FEMEA).toList()));
-        campoAnimal.setConverter(new StringConverter<>() {
-            @Override public String toString(Animal animal) {
-                return animal == null ? "" : animal.getNome() + (animal.getBrinco() == null ? "" : " — " + animal.getBrinco());
-            }
-            @Override public Animal fromString(String value) { return null; }
-        });
+        campoAnimal.setConverter(new AnimalComboBoxAdapter());
         campoTipo.setItems(FXCollections.observableArrayList(TipoCobertura.values()));
         campoTipo.setConverter(new StringConverter<>() {
             @Override public String toString(TipoCobertura tipo) {

@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import org.example.model.Animal;
 import org.example.model.Despesa;
 import org.example.service.DespesaService;
+import org.example.command.ExcluirDespesaCommand;
 import org.example.ui.JanelaPopup;
 
 import java.io.IOException;
@@ -50,12 +51,17 @@ public class DespesaController {
         filtroAtribuicao.getSelectionModel().selectFirst();
         filtroCategoria.getSelectionModel().selectFirst();
         configurarTabela();
+        observarFiltros();
+        carregarHistorico();
+    }
+
+    private void observarFiltros() {
+        // JavaFX properties notify these observers whenever the user changes a filter.
         filtroInicio.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
         filtroFim.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
         filtroAtribuicao.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
         filtroCategoria.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
         campoBusca.textProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
-        carregarHistorico();
     }
 
     private void configurarTabela() {
@@ -119,7 +125,7 @@ public class DespesaController {
                 "Deseja apagar \"" + despesa.getDescricao() + "\"? As apropriações desta despesa também serão removidas.");
         if (!confirmar) return;
         try {
-            service.excluir(despesa.getId());
+            new ExcluirDespesaCommand(service, despesa.getId()).executar();
             carregarHistorico();
             mensagem.setText("");
         } catch (RuntimeException e) {

@@ -4,11 +4,12 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import javafx.util.StringConverter;
 import org.example.model.Animal;
 import org.example.model.Despesa;
 import org.example.service.DespesaService;
+import org.example.command.RegistrarDespesaCommand;
 import org.example.ui.JanelaPopup;
+import org.example.ui.AnimalComboBoxAdapter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -46,12 +47,7 @@ public class DespesaFormularioController {
             mensagem.setText("Não foi possível carregar os animais. Você ainda pode lançar uma despesa para o rebanho.");
             e.printStackTrace();
         }
-        campoAnimal.setConverter(new StringConverter<>() {
-            @Override public String toString(Animal animal) {
-                return animal == null ? "" : animal.getNome() + (animal.getBrinco() == null ? "" : " - " + animal.getBrinco());
-            }
-            @Override public Animal fromString(String value) { return null; }
-        });
+        campoAnimal.setConverter(new AnimalComboBoxAdapter());
         atualizarAtribuicao();
     }
 
@@ -74,7 +70,7 @@ public class DespesaFormularioController {
             despesa.setCategoria(campoCategoria.getValue());
             despesa.setValor(new BigDecimal(valor));
             despesa.setAnimal(campoAnimal.getValue());
-            service.registrar(despesa, opcaoRebanho.isSelected());
+            new RegistrarDespesaCommand(service, despesa, opcaoRebanho.isSelected()).executar();
             salva = true;
             descricaoSalva = despesa.getDescricao();
             valorSalvo = despesa.getValor();

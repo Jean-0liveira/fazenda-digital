@@ -6,13 +6,13 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.util.StringConverter;
 import javafx.collections.FXCollections;
 import org.example.model.Animal;
 import org.example.model.ColetaTanque;
 import org.example.model.TurnoColeta;
 import org.example.service.ColetaTanqueService;
 import org.example.ui.JanelaPopup;
+import org.example.ui.AnimalComboBoxAdapter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -35,14 +35,7 @@ public class ColetaTanqueFormularioController {
         campoTurno.getItems().setAll(TurnoColeta.values());
         campoTurno.setValue(TurnoColeta.MANHA);
         campoAnimal.setItems(FXCollections.observableArrayList(service.listarVacasEmLactacao()));
-        campoAnimal.setConverter(new StringConverter<>() {
-            @Override public String toString(Animal animal) {
-                if (animal == null) return "";
-                return animal.getNome() + (animal.getBrinco() == null || animal.getBrinco().isBlank()
-                        ? "" : " (" + animal.getBrinco() + ")");
-            }
-            @Override public Animal fromString(String value) { return null; }
-        });
+        campoAnimal.setConverter(new AnimalComboBoxAdapter());
     }
 
     public void carregarColeta(ColetaTanque coleta) {
