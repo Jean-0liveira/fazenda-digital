@@ -47,6 +47,11 @@ public class DespesaController {
         filtroAtribuicao.getSelectionModel().selectFirst();
         filtroCategoria.getSelectionModel().selectFirst();
         configurarTabela();
+        filtroInicio.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        filtroFim.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        filtroAtribuicao.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        filtroCategoria.valueProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
+        campoBusca.textProperty().addListener((obs, anterior, atual) -> recarregarHistoricoAutomatico());
         carregarHistorico();
     }
 
@@ -109,6 +114,12 @@ public class DespesaController {
     }
 
     @FXML private void aplicarFiltros() {
+        try { carregarHistorico(); mensagem.setText(""); }
+        catch (IllegalArgumentException e) { mensagem.setText(e.getMessage()); }
+    }
+
+    private void recarregarHistoricoAutomatico() {
+        if (tabelaDespesas == null) return;
         try { carregarHistorico(); mensagem.setText(""); }
         catch (IllegalArgumentException e) { mensagem.setText(e.getMessage()); }
     }
