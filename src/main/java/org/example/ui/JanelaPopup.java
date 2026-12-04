@@ -105,6 +105,27 @@ public final class JanelaPopup {
         popup.showAndWait();
     }
 
+    public static Stage abrirJanela(Node source, Parent content, String title) {
+        if (source == null || content == null || source.getScene() == null) return null;
+        Window owner = source.getScene().getWindow();
+        Scene scene = new Scene(content);
+        scene.getStylesheets().add(JanelaPopup.class.getResource("/css/style.css").toExternalForm());
+        scene.getStylesheets().addAll(source.getScene().getStylesheets());
+
+        Stage window = new Stage(javafx.stage.StageStyle.DECORATED);
+        window.initOwner(owner);
+        window.initModality(Modality.NONE);
+        window.setTitle(title);
+        window.setResizable(true);
+        window.setMinWidth(480);
+        window.setMinHeight(520);
+        window.setScene(scene);
+        window.sizeToScene();
+        window.setOnShown(event -> posicionar(window, owner));
+        window.show();
+        return window;
+    }
+
     public static void close(Node source) {
         if (source != null && source.getScene() != null
                 && source.getScene().getWindow() instanceof Stage stage) {

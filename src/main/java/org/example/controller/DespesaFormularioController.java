@@ -30,6 +30,7 @@ public class DespesaFormularioController {
     private boolean salva;
     private String descricaoSalva;
     private BigDecimal valorSalvo;
+    private Runnable aoSalvar = () -> { };
 
     @FXML public void initialize() {
         campoCategoria.setItems(FXCollections.observableArrayList("Ração", "Medicamento", "Mão de obra"));
@@ -78,6 +79,7 @@ public class DespesaFormularioController {
             descricaoSalva = despesa.getDescricao();
             valorSalvo = despesa.getValor();
             JanelaPopup.close(botaoSalvar);
+            aoSalvar.run();
         } catch (NumberFormatException e) {
             mensagem.setText("Informe um valor válido, por exemplo R$ 350,80.");
         } catch (IllegalArgumentException e) {
@@ -93,4 +95,5 @@ public class DespesaFormularioController {
     public boolean foiSalva() { return salva; }
     public String getDescricaoSalva() { return descricaoSalva; }
     public BigDecimal getValorSalvo() { return valorSalvo; }
+    public void setAoSalvar(Runnable aoSalvar) { this.aoSalvar = aoSalvar == null ? () -> { } : aoSalvar; }
 }

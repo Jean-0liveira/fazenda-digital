@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.geometry.Pos;
+import javafx.stage.Stage;
 import org.example.model.Animal;
 import org.example.model.Despesa;
 import org.example.service.DespesaService;
@@ -39,6 +40,7 @@ public class DespesaController {
     @FXML private TableColumn<Despesa, Despesa> colunaAcoes;
 
     private final DespesaService service = new DespesaService();
+    private Stage janelaDespesa;
     private final NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
     private final DateTimeFormatter dataFormatada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -144,17 +146,23 @@ public class DespesaController {
     }
 
     @FXML private void novaDespesa() {
+        if (janelaDespesa != null && janelaDespesa.isShowing()) {
+            janelaDespesa.toFront();
+            janelaDespesa.requestFocus();
+            return;
+        }
         try {
             URL recurso = getClass().getResource("/view/despesa-formulario.fxml");
             if (recurso == null) throw new IOException("O arquivo do formulário não está disponível no classpath.");
             FXMLLoader loader = new FXMLLoader(recurso);
             Parent formulario = loader.load();
             DespesaFormularioController controller = loader.getController();
-            JanelaPopup.showModalAndWait(botaoNovaDespesa, formulario);
-            if (controller.foiSalva()) {
+            controller.setAoSalvar(() -> {
                 carregarHistorico();
                 mostrarSucesso(controller.getDescricaoSalva(), controller.getValorSalvo());
-            }
+            });
+            janelaDespesa = JanelaPopup.abrirJanela(botaoNovaDespesa, formulario, "Lançar despesa");
+            if (janelaDespesa != null) janelaDespesa.setOnHidden(event -> janelaDespesa = null);
         } catch (IOException e) {
             e.printStackTrace();
             Throwable causa = e.getCause() == null ? e : e.getCause();
